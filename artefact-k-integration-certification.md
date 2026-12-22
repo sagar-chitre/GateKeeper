@@ -395,11 +395,11 @@ Approved and certified remain different. An adapter or asset may be approved for
 
 ---
 
-## Drafted adapter coverage for review on 22 December 2026
+## Adapter coverage for section 13 categories
 
-**Status of this section:** Drafted for review on 22 December 2026. Not approved. The approved adapter classes above are unchanged. This section does not certify any adapter and does not close open queries.
+**Status of this section:** Review completed by Sagar Chitre on 22 December 2026. The adapter designs are implementation ready. The approved adapter classes above are unchanged. This section does not certify any adapter and does not close open queries. Certification stays implementation-blocked.
 
-`GK-REQ-0009` and blueprint section 13 name tool ecosystems and enterprise categories that artefact K left undesigned beyond the six adapter classes. The drafted adapter designs are in `design-enterprise-adapters.md`:
+`GK-REQ-0009` and blueprint section 13 name tool ecosystems and enterprise categories that artefact K left undesigned beyond the six adapter classes. The adapter designs are in `design-enterprise-adapters.md`:
 
 - `GK-ADP-007` agent platforms
 - `GK-ADP-008` developer platforms

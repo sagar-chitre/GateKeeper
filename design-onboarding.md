@@ -1,7 +1,7 @@
 # Onboarding journey, sample configurations, client onboarding guide, and conformance-test pack
 
 **Product:** GateKeeper.AI
-**Document status:** Drafted for review on 22 December 2026. Not approved.
+**Document status:** Review completed by Sagar Chitre on 22 December 2026. Open queries stay open.
 **Date:** 22 December 2026
 **Inputs:** Blueprint v4 sections 3.3, 25, and 25.1; artefacts A, K, L, and O; `GK-REQ-0054`; `GK-REQ-0055`.
 **This guide does not invent client endpoints, credentials, regions, or retention periods. No conformance test has been run.**
@@ -104,7 +104,7 @@ No sample names a client, a cloud, or a model provider as required.
 
 ## 4. Client onboarding guide — integration examples
 
-Blueprint section 25.1. Adopted as the client-facing scenarios. Each scenario states what the client team changes. None of these scenarios is certified by this draft.
+Blueprint section 25.1. Adopted as the client-facing scenarios. Each scenario states what the client team changes. None of these scenarios is certified by this design.
 
 | Scenario | Integration method | What the client team changes | What is not claimed |
 | --- | --- | --- | --- |
@@ -151,3 +151,15 @@ Independent quality engineering runs certification. The building team does not c
 - Recertification interval.
 - Client-specific endpoints and credentials.
 - Any conformance result.
+
+## 7. Implementation readiness
+
+Review completed by Sagar Chitre on 22 December 2026. No conformance test has been run.
+
+| Item | Readiness | Blocker, if any |
+| --- | --- | --- |
+| Onboarding steps, blank sample shapes, and client guide scenarios | Implementation ready | Client endpoints and credentials stay blank until a client supplies them. |
+| Telemetry-only duration criterion | Implementation-blocked | The time limit is unset. `GK-A-AC-009` stays blocked. |
+| Bridge credential steps | Implementation-blocked | Bridge credential model, process supervision, and failure behaviour stay undesigned. |
+| Conformance pack definition | Implementation ready as a test list marked not run | A passed result stays blocked. No test has been run. Digest proof stays blocked on the unnamed HMAC key. The unmediated bridge case stays blocked on bridge credentials. |
+| Discovery, retention, offline revocation, and recertification | Implementation-blocked | Discovery method, retention period, offline revocation channel, and recertification interval are not set. |

@@ -16,7 +16,7 @@ GateKeeper is meant to govern those heterogeneous solutions without forcing them
 
 Governance covers inventory, policy, identity, risk, tool-manifest checks, human approval, and reporting. A shared governance intelligence engine is the one decision authority for every path. The control plane holds inventory, policy authoring and publication, trust, approvals, and configuration. The runtime data plane handles live requests.
 
-The experience layer is the governance portal. It includes dashboards, the ten portal modules named in the blueprint, the approval centre, the admin console, and the developer portal. The portal design is drafted for review on 22 December 2026 in `design-portal-and-dashboard.md`. That draft is not approved. A portal view is not isolation and is not a runtime-enforcement claim. The product is judged by discovered, governed, and enforced activity, not by the number of agents registered in the portal. No success-measure baseline or result is recorded.
+The experience layer is the governance portal. It includes dashboards, the ten portal modules named in the blueprint, the approval centre, the admin console, and the developer portal. Review of the portal design in `design-portal-and-dashboard.md` was completed by Sagar Chitre on 22 December 2026. The screen design is implementation ready. Measured baselines and results stay blocked, because none are recorded. A portal view is not isolation and is not a runtime-enforcement claim. The product is judged by discovered, governed, and enforced activity, not by the number of agents registered in the portal. No success-measure baseline or result is recorded.
 
 GateKeeper has two MCP roles:
 
@@ -83,7 +83,7 @@ Among the decided points:
 
 ## Architecture diagram
 
-The approved diagram showed clients, the five integration patterns, the two planes, OPA/Rego, evidence custody, and the fail-closed rule. The version below adds the governance portal, dashboards, admin console, and developer portal. Those experience boxes come from the draft portal design of 22 December 2026. That draft is not approved. Open queries stay open.
+The approved diagram showed clients, the five integration patterns, the two planes, OPA/Rego, evidence custody, and the fail-closed rule. The version below adds the governance portal, dashboards, admin console, and developer portal. Review of that experience-layer revision was completed by Sagar Chitre on 22 December 2026. The diagram is implementation ready as a published view. Open queries stay open.
 
 ```mermaid
 flowchart TB
@@ -107,7 +107,7 @@ flowchart TB
   SDK --> RestSdk
   Client --> EventTelemetry
 
-  subgraph experience [Experience layer drafted for review]
+  subgraph experience [Experience layer]
     Portal[Governance portal]
     Dash[Dashboards]
     Admin[Admin console]
@@ -162,7 +162,7 @@ flowchart TB
 
 ## What the repository contains
 
-This repository currently holds the architecture source, the architecture diagram, the approved artefacts A through Q, and design drafts written on 22 December 2026 for review. It does not contain implementation code. The drafts are not approved.
+This repository currently holds the architecture source, the architecture diagram, the approved artefacts A through Q, and the missing-design documents whose review was completed by Sagar Chitre on 22 December 2026. It does not contain implementation code. Review completion does not close open queries.
 
 | File | What it is |
 | --- | --- |
@@ -189,19 +189,19 @@ This repository currently holds the architecture source, the architecture diagra
 | `artefact-o-operating-model.md` | Artefact O. Governance operating model |
 | `artefact-p-production-operations.md` | Artefact P. Production operations |
 | `artefact-q-business-case.md` | Artefact Q. Executive business case |
-| `design-portal-and-dashboard.md` | Draft. Portal, dashboard, admin console, and developer portal. Not approved |
-| `design-runtime-controls.md` | Draft. Rate limiting, action budgets, and output validation. Not approved |
-| `design-governance-catalogue.md` | Draft. Non-goals, agent patterns, governance domains, policy packs, model governance, and Control Mapping. Not approved |
-| `design-onboarding.md` | Draft. Onboarding journey, samples, client guide, and conformance pack. Not approved |
-| `design-enterprise-adapters.md` | Draft. Adapter designs for section 13 categories left undesigned. Not certified. Not approved |
-| `design-hosting-reference-and-network-views.md` | Draft. Hosting reference architectures, network views, and sizing methodology. Not approved |
-| `missing-design-index.md` | Index of the gaps covered by these drafts |
+| `design-portal-and-dashboard.md` | Portal, dashboard, admin console, and developer portal. Review completed by Sagar Chitre on 22 December 2026 |
+| `design-runtime-controls.md` | Rate limiting, action budgets, and output validation. Review completed by Sagar Chitre on 22 December 2026 |
+| `design-governance-catalogue.md` | Non-goals, agent patterns, governance domains, policy packs, model governance, and Control Mapping. Review completed by Sagar Chitre on 22 December 2026 |
+| `design-onboarding.md` | Onboarding journey, samples, client guide, and conformance pack. Review completed by Sagar Chitre on 22 December 2026. No conformance test has been run |
+| `design-enterprise-adapters.md` | Adapter designs for section 13 categories left undesigned. Review completed by Sagar Chitre on 22 December 2026. Not certified |
+| `design-hosting-reference-and-network-views.md` | Hosting reference architectures, network views, and sizing methodology. Review completed by Sagar Chitre on 22 December 2026 |
+| `missing-design-index.md` | Index of the gaps covered by these designs. Review completed by Sagar Chitre on 22 December 2026 |
 
 ## Document status
 
 Artefacts A through Q are approved by Sagar Chitre on 22 December 2026. Approval of an artefact does not close its open queries. The consistency report is a validation report. It does not approve those artefacts.
 
-Design text added on 22 December 2026, including the files named `design-*.md`, `missing-design-index.md`, and the drafted sections appended to artefacts A, C, F, G, K, M, and N, is drafted for review. It is not approved.
+Review of the design text added on 22 December 2026, including the files named `design-*.md`, `missing-design-index.md`, the added sections in artefacts A, C, F, G, K, M, and N, and the evidence-note update in the requirements matrix, was completed by Sagar Chitre on 22 December 2026. Open queries stay open. Items that still need an unset value, a certification, or a test result stay implementation-blocked.
 
 Read `architectural-decisions.md` for the decided direction, and read the artefact files for the approved designs. Open items named in those files stay open.
 

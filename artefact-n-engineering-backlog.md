@@ -10,7 +10,7 @@
 
 Identifiers: `GK-N-EP`, `GK-N-FEAT`, `GK-N-STY`.
 
-**Counts:** 17 epics, 26 features, 52 stories in the approved backlog. A drafted addition for review on 22 December 2026 adds further epics and stories. That addition is not approved. See section 6.
+**Counts:** 17 epics, 26 features, 52 stories in the approved backlog. Section 6 adds further epics and stories. Review of that addition was completed by Sagar Chitre on 22 December 2026.
 
 ---
 
@@ -377,9 +377,9 @@ GK-ADR-032 is approved. That approval does not approve this artefact. GK-ADR-036
 
 ---
 
-## 6. Drafted backlog addition for review on 22 December 2026
+## 6. Backlog addition
 
-**Status of this section:** Drafted for review on 22 December 2026. Not approved. Sections 1 to 5 remain the approved backlog. This section does not close open queries. A story that needs an unset value is blocked.
+**Status of this section:** Review completed by Sagar Chitre on 22 December 2026. Sections 1 to 5 remain the approved backlog. This section does not close open queries. A story that needs an unset value is implementation-blocked.
 
 The approved backlog had no portal, onboarding-product, compliance-mapping, rate-limit, action-budget, output-validation, policy-pack, or model-governance story. Frontend engineers are in the artefact M staffing table. These stories do not name a client language. Portal implementation uses React + TypeScript only as the blueprint section 11 design basis. `GK-ADR-027` still leaves the core stack unselected.
 
@@ -389,33 +389,33 @@ Trace: `GK-REQ-0052`, `GK-REQ-0206`, `GK-M-WS-005`, `design-portal-and-dashboard
 
 | Story | Build intent | Acceptance | Status |
 | --- | --- | --- | --- |
-| GK-N-STY-053 | Implement the ten portal modules in `GK-PORTAL-001` to `GK-PORTAL-010`. Each module shows the fields that draft names and denies cross-tenant reads. | Each module is present. A cross-tenant read is denied. No module labels an uncontrolled path runtime-enforced. | ready to build against the drafted design. The design is not approved. |
-| GK-N-STY-054 | Show the twelve success measures and the ten programme gates. Display baseline and result as missing. Do not display a registered-agent count as success. | Each measure shows Missing for baseline and result. Each gate shows not passed. | ready to build for the display rule. Measured values stay absent. |
-| GK-N-STY-055 | Provide the admin console commands in the portal draft: tenant configuration, integration registration, and distribution of an already signed bundle. | An unsigned bundle is not activated from the console. | ready to build |
-| GK-N-STY-056 | Provide the developer portal: onboarding steps, blank sample shapes, and the conformance pack marked not run. | The developer portal does not issue a runtime-enforced label and does not require a client stack. | ready to build |
+| GK-N-STY-053 | Implement the ten portal modules in `GK-PORTAL-001` to `GK-PORTAL-010`. Each module shows the fields that design names and denies cross-tenant reads. | Each module is present. A cross-tenant read is denied. No module labels an uncontrolled path runtime-enforced. | implementation ready. Review completed by Sagar Chitre on 22 December 2026. |
+| GK-N-STY-054 | Show the twelve success measures and the ten programme gates. Display baseline and result as missing. Do not display a registered-agent count as success. | Each measure shows Missing for baseline and result. Each gate shows not passed. | implementation ready for the display rule. Measured values stay absent, so a measured result stays implementation-blocked. |
+| GK-N-STY-055 | Provide the admin console commands in the portal design: tenant configuration, integration registration, and distribution of an already signed bundle. | An unsigned bundle is not activated from the console. | implementation ready |
+| GK-N-STY-056 | Provide the developer portal: onboarding steps, blank sample shapes, and the conformance pack marked not run. | The developer portal does not issue a runtime-enforced label and does not require a client stack. | implementation ready |
 
 ### GK-N-EP-019 — Runtime limits and output validation
 
 | Story | Build intent | Acceptance | Status |
 | --- | --- | --- | --- |
-| GK-N-STY-057 | Enforce a configured rate limit on a controlled path. | An exceeded configured rate is not `ALLOW`. | blocked until a rate value is configured. No rate is invented. |
-| GK-N-STY-058 | Enforce a configured action budget on a controlled path. | An exceeded configured budget is not `ALLOW`. | blocked until a budget value is configured. No budget is invented. |
-| GK-N-STY-059 | Validate a tool output against the approved output schema where that schema is available. | A failed schema check is not reported as successful governed execution. | ready to build for the schema-available case. The no-schema rule stays open. |
+| GK-N-STY-057 | Enforce a configured rate limit on a controlled path. | An exceeded configured rate is not `ALLOW`. | implementation-blocked until a rate value is configured. No rate is invented. The control rule itself is implementation ready. |
+| GK-N-STY-058 | Enforce a configured action budget on a controlled path. | An exceeded configured budget is not `ALLOW`. | implementation-blocked until a budget value is configured. No budget is invented. The control rule itself is implementation ready. |
+| GK-N-STY-059 | Validate a tool output against the approved output schema where that schema is available. | A failed schema check is not reported as successful governed execution. | implementation ready for the schema-available case. The no-schema rule stays implementation-blocked. |
 
 ### GK-N-EP-020 — Catalogue, packs, mapping, and model governance
 
 | Story | Build intent | Acceptance | Status |
 | --- | --- | --- | --- |
-| GK-N-STY-060 | Store and apply policy packs `GK-PACK-001` to `GK-PACK-005` under the approved publication rules. | An unsigned pack bundle is not activated. A narrower pack does not override a mandatory enterprise control without a governed exception. | ready to build for lifecycle rules. Numeric thresholds stay unset. |
-| GK-N-STY-061 | Store Control Mapping records `GK-G-ENT-012` with the artefact O status values. | Missing evidence is stored as `gap`, not as compliance. | ready to build. No framework assessment is claimed. |
-| GK-N-STY-062 | Record model provider, model identifier, and change where those facts are observable. | An unobserved model identity is recorded as not observed. No model identifier is invented. | ready to build |
+| GK-N-STY-060 | Store and apply policy packs `GK-PACK-001` to `GK-PACK-005` under the approved publication rules. | An unsigned pack bundle is not activated. A narrower pack does not override a mandatory enterprise control without a governed exception. | implementation ready for lifecycle rules. Numeric thresholds stay unset and implementation-blocked. |
+| GK-N-STY-061 | Store Control Mapping records `GK-G-ENT-012` with the artefact O status values. | Missing evidence is stored as `gap`, not as compliance. | implementation ready. No framework assessment is claimed. |
+| GK-N-STY-062 | Record model provider, model identifier, and change where those facts are observable. | An unobserved model identity is recorded as not observed. No model identifier is invented. | implementation ready |
 
 ### GK-N-EP-021 — Onboarding product and additional adapters
 
 | Story | Build intent | Acceptance | Status |
 | --- | --- | --- | --- |
-| GK-N-STY-063 | Implement onboarding steps `GK-ONB-001` to `GK-ONB-011` and sample shapes `GK-SAMP-001` to `GK-SAMP-005`. | Samples contain no client credential or endpoint value. Telemetry-only duration stays unset. | ready to build except the duration criterion, which stays blocked. |
-| GK-N-STY-064 | Run conformance pack `GK-CONF-001` to `GK-CONF-010`. | Independent quality engineering records the result. | ready to run as a test activity. No result exists yet. Digest and bridge-credential cases stay blocked on those open items. |
-| GK-N-STY-065 | Provide optional adapters `GK-ADP-007` to `GK-ADP-011` for agent platforms, developer platforms, data platforms, SOAR, and vulnerability management. | Governance works with each adapter absent. No adapter is certified by this story. | ready to build as optional adapters. Certification stays unclaimed. |
+| GK-N-STY-063 | Implement onboarding steps `GK-ONB-001` to `GK-ONB-011` and sample shapes `GK-SAMP-001` to `GK-SAMP-005`. | Samples contain no client credential or endpoint value. Telemetry-only duration stays unset. | implementation ready except the duration criterion, which stays implementation-blocked because the time limit is unset. |
+| GK-N-STY-064 | Run conformance pack `GK-CONF-001` to `GK-CONF-010`. | Independent quality engineering records the result. | implementation-blocked for a passed result. No result exists. Digest and bridge-credential cases stay blocked on those open items. |
+| GK-N-STY-065 | Provide optional adapters `GK-ADP-007` to `GK-ADP-011` for agent platforms, developer platforms, data platforms, SOAR, and vulnerability management. | Governance works with each adapter absent. No adapter is certified by this story. | implementation ready as optional adapters. Certification stays implementation-blocked. |
 
-**Drafted addition counts:** 4 epics, 13 stories. These counts are not part of the approved backlog totals until this section is approved.
+**Addition counts:** 4 epics, 13 stories. Review of this section was completed by Sagar Chitre on 22 December 2026.

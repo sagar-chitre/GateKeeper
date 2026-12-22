@@ -345,11 +345,11 @@ These are required failure behaviours, not optional tests.
 
 ---
 
-## 11. Drafted evidence added for review on 22 December 2026
+## 11. Evidence added on 22 December 2026
 
-**Status of this section:** Drafted for review on 22 December 2026. Not approved. Sections 1 to 10 remain the approved catalogue. Approval of those sections does not approve this section. This section does not close open queries.
+**Status of this section:** Review completed by Sagar Chitre on 22 December 2026. Sections 1 to 10 remain the approved catalogue. This section does not close open queries.
 
-The matrix marked several rows confirmed and named artefact A as the evidence. The approved catalogue did not contain that evidence. This section adds it. Fuller screen, onboarding, and catalogue design is in the drafted design documents named below.
+The matrix marked several rows confirmed and named artefact A as the evidence. The approved catalogue did not contain that evidence. This section adds it. Fuller screen, onboarding, and catalogue design is in the design documents named below.
 
 ### 11.1 Non-goals
 
@@ -360,6 +360,8 @@ The matrix marked several rows confirmed and named artefact A as the evidence. T
 - Do not claim transparent governance of traffic that bypasses integration or enforcement points.
 - Do not replace enterprise IAM, SIEM, GRC, secrets management, or data-loss prevention.
 - Do not depend on an LLM for final allow or deny decisions for privileged actions.
+
+Review of this non-goals list was completed by Sagar Chitre on 22 December 2026. The list is implementation ready.
 
 ### 11.2 Agent-pattern coverage
 
@@ -376,18 +378,20 @@ The matrix marked several rows confirmed and named artefact A as the evidence. T
 | Embedded | Managed bridge where a remote gateway cannot see the call | Unmediated embedded calls are uncovered |
 | Autonomous | High autonomy with no human approval must use a controlled path | Action-budget values are not invented here |
 
+Review of this pattern table was completed by Sagar Chitre on 22 December 2026. The table is implementation ready. Action-budget values stay unset.
+
 ### 11.3 Portal modules
 
-`GK-REQ-0052`, `GK-REQ-0206`. The ten modules are specified in `design-portal-and-dashboard.md`: executive governance command centre, AI asset registry, policy centre, MCP registry, approval centre, risk centre, runtime operations, audit and evidence centre, incident centre, and administration. The admin console, dashboards, and developer portal are specified in that same draft. That draft is not approved.
+`GK-REQ-0052`, `GK-REQ-0206`. The ten modules are specified in `design-portal-and-dashboard.md`: executive governance command centre, AI asset registry, policy centre, MCP registry, approval centre, risk centre, runtime operations, audit and evidence centre, incident centre, and administration. The admin console, dashboards, and developer portal are specified in that same document. Review was completed by Sagar Chitre on 22 December 2026. The module design is implementation ready.
 
 ### 11.4 Onboarding
 
-`GK-REQ-0054`, `GK-REQ-0055`. The step list, sample-configuration shapes, client onboarding guide, and conformance-test pack are in `design-onboarding.md`. Client-specific values are not filled in. The telemetry-only time limit stays unset. `GK-A-AC-009` stays blocked.
+`GK-REQ-0054`, `GK-REQ-0055`. The step list, sample-configuration shapes, client onboarding guide, and conformance-test pack are in `design-onboarding.md`. Review was completed by Sagar Chitre on 22 December 2026. The journey design is implementation ready. Client-specific values are not filled in. The telemetry-only time limit stays unset. `GK-A-AC-009` stays blocked. No conformance test has been run.
 
 ### 11.5 Governance domain catalogue
 
-`GK-REQ-0057`. The twelve domains, with controls, policy inputs, enforcement points, evidence, and accountable owners, are in `design-governance-catalogue.md`. Model governance applies where model identity and change are observable.
+`GK-REQ-0057`. The twelve domains, with controls, policy inputs, enforcement points, evidence, and accountable owners, are in `design-governance-catalogue.md`. Review was completed by Sagar Chitre on 22 December 2026. The domain catalogue is implementation ready. Model governance applies where model identity and change are observable. Numeric thresholds stay blocked.
 
 ### 11.6 Success-measure catalogue
 
-`GK-REQ-0012`. The twelve measures are `GK-Q-OUT-001` to `GK-Q-OUT-012` in artefact Q. Coverage uses discovered activity. No measure has a recorded baseline or result. `GK-REQ-0138` stays a gap because the discovery method is unspecified. The dashboard tracking rule is in `design-portal-and-dashboard.md`.
+`GK-REQ-0012`. The twelve measures are `GK-Q-OUT-001` to `GK-Q-OUT-012` in artefact Q. Coverage uses discovered activity. No measure has a recorded baseline or result. `GK-REQ-0138` stays a gap because the discovery method is unspecified. The dashboard tracking rule is in `design-portal-and-dashboard.md`. Review was completed by Sagar Chitre on 22 December 2026. Displaying a missing baseline and a missing result is implementation ready. A measured result stays blocked.

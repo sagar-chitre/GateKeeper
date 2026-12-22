@@ -510,9 +510,9 @@ Artefact C is the approved protocol source for MCP revisions stored on an integr
 
 ---
 
-## Drafted Control Mapping entity for review on 22 December 2026
+## Control Mapping entity
 
-**Status of this section:** Drafted for review on 22 December 2026. Not approved. Sections 1 to 10 remain the approved data model. This section does not close open queries.
+**Status of this section:** Review completed by Sagar Chitre on 22 December 2026. The entity design is implementation ready. Sections 1 to 10 remain the approved data model. This section does not close open queries. No framework is assessed.
 
 `GK-REQ-0072` requires Control Mapping in the domain model. Blueprint section 10 names framework, requirement, control, test, and evidence references. The approved entity list stopped at evidence, `GK-G-ENT-011`.
 
@@ -530,4 +530,4 @@ Artefact C is the approved protocol source for MCP revisions stored on an integr
 | `mappingAuthor` | Author role |
 | `mappingStatus` | `unassessed`, `assessed-applicable`, `assessed-not-applicable`, or `gap` |
 
-Mapping rules stay those in artefact O, `GK-O-MAP-001`. No framework is assessed by this draft. Retention period, key ownership, residency, and the exact storage product stay open. The fuller statement is `design-governance-catalogue.md`.
+Mapping rules stay those in artefact O, `GK-O-MAP-001`. No framework is assessed. A completed framework assessment stays implementation-blocked. Retention period, key ownership, residency, and the exact storage product stay open. The fuller statement is `design-governance-catalogue.md`.

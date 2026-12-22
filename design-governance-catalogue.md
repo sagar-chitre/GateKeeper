@@ -1,7 +1,7 @@
 # Governance catalogue, policy packs, model governance, and Control Mapping
 
 **Product:** GateKeeper.AI
-**Document status:** Drafted for review on 22 December 2026. Not approved.
+**Document status:** Review completed by Sagar Chitre on 22 December 2026. Open queries stay open.
 **Date:** 22 December 2026
 **Inputs:** Blueprint v4 sections 1.2, 3.1, 6, 10, 14, and 26; artefacts A, F, G, and O; `architectural-decisions.md`; matrix rows `GK-REQ-0005`, `GK-REQ-0007`, `GK-REQ-0057`, `GK-REQ-0059`, `GK-REQ-0072`.
 **This document does not assess a regulatory framework and does not invent a risk threshold.**
@@ -123,7 +123,7 @@ OPA/Rego remains the selected engine. This pack model does not select Cedar.
 
 ## 5. Control Mapping entity
 
-Blueprint section 10 lists Control Mapping with framework, requirement, control, test, and evidence references. `GK-REQ-0072`. Artefact O defines the mapping method `GK-O-MAP-001` and the status values. This draft adds the entity. It does not assess any framework.
+Blueprint section 10 lists Control Mapping with framework, requirement, control, test, and evidence references. `GK-REQ-0072`. Artefact O defines the mapping method `GK-O-MAP-001` and the status values. This design adds the entity. It does not assess any framework.
 
 **Identifier:** `GK-G-ENT-012` — Control Mapping.
 
@@ -175,3 +175,16 @@ Continuous revalidation of source, dependencies, vulnerabilities, and observed b
 - UK sector set.
 - Model identifiers that are not observable.
 - Core database product.
+
+## 8. Implementation readiness
+
+Review completed by Sagar Chitre on 22 December 2026. No framework has been assessed.
+
+| Item | Readiness | Blocker, if any |
+| --- | --- | --- |
+| Non-goals, agent-pattern coverage, twelve governance domains, policy-pack names and lifecycle, Control Mapping fields, and manifest change classes | Implementation ready | None for those designs. |
+| Model governance where identity and change are observable | Implementation ready | An unobserved model identifier stays unset. It is not invented. |
+| Numeric risk thresholds, rate limits, action budgets, and cost budgets | Implementation-blocked | No numeric value is stated. |
+| Periodic recertification interval | Implementation-blocked | The interval is not set. |
+| Framework assessment and UK sector set | Implementation-blocked | No framework has been assessed. The UK sector set is not named. |
+| Core database product | Implementation-blocked | `GK-ADR-027` leaves the core stack unselected. |

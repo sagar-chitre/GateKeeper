@@ -1,7 +1,7 @@
 # Enterprise adapter designs for section 13 categories left undesigned
 
 **Product:** GateKeeper.AI
-**Document status:** Drafted for review on 22 December 2026. Not approved.
+**Document status:** Review completed by Sagar Chitre on 22 December 2026. Open queries stay open.
 **Date:** 22 December 2026
 **Inputs:** Blueprint v4 section 13; artefact K; `GK-REQ-0009`; `GK-REQ-0117`; `GK-ADR-016`.
 **These are adapter designs only. No adapter is certified. No named product is mandatory.**
@@ -12,7 +12,7 @@ Identifiers: `GK-ADP`.
 
 ## 1. Rules
 
-Artefact K already designs identity, SIEM, ITSM, secrets, GRC, and DLP. This draft designs the section 13 categories the approved set left undesigned.
+Artefact K already designs identity, SIEM, ITSM, secrets, GRC, and DLP. This document designs the section 13 categories the approved set left undesigned.
 
 - GateKeeper complements those systems. It does not replace them. `GK-ADR-016`.
 - Named products are examples.
@@ -91,7 +91,7 @@ Artefact K already designs identity, SIEM, ITSM, secrets, GRC, and DLP. This dra
 
 ## 7. Messaging and SaaS tool ecosystems
 
-`GK-REQ-0009` also names messaging systems, enterprise SaaS, internal services, and legacy tools. Those tools are governed through the five approved patterns, the same way as data platforms: MCP, controlled adapter or proxy, REST or SDK, or telemetry. No messaging product or SaaS product is named as mandatory. A direct unmanaged call is not governed execution. No product-specific messaging adapter is certified by this draft.
+`GK-REQ-0009` also names messaging systems, enterprise SaaS, internal services, and legacy tools. Those tools are governed through the five approved patterns, the same way as data platforms: MCP, controlled adapter or proxy, REST or SDK, or telemetry. No messaging product or SaaS product is named as mandatory. A direct unmanaged call is not governed execution. No product-specific messaging adapter is certified by this design.
 
 ---
 
@@ -101,3 +101,14 @@ Artefact K already designs identity, SIEM, ITSM, secrets, GRC, and DLP. This dra
 - Bridge credentials for stdio tool paths.
 - Residency regions.
 - Vulnerability severity times and SBOM.
+
+## 9. Implementation readiness
+
+Review completed by Sagar Chitre on 22 December 2026. No adapter is certified.
+
+| Item | Readiness | Blocker, if any |
+| --- | --- | --- |
+| Adapter designs `GK-ADP-007` to `GK-ADP-011`, and the rule that messaging, SaaS, internal, and legacy tools use the five approved patterns | Implementation ready as optional adapter designs | None for the design. |
+| Certification of a named platform or product | Implementation-blocked | No path has been certified. `GK-REQ-0117` stays a gap. |
+| stdio tool paths that need bridge credentials | Implementation-blocked | Bridge credentials stay undesigned. |
+| Residency, vulnerability severity times, and SBOM | Implementation-blocked | No region, severity time, or SBOM is stated. |

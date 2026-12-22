@@ -1,7 +1,7 @@
 # GateKeeper architecture diagram
 
 **Date:** 22 December 2026
-**Status:** The approved drawing used the architectural decisions and artefacts A through Q. On 22 December 2026 the diagram was revised for review to include the experience layer. That revision is drafted for review and is not approved. Approval of the earlier documents does not close their open queries. Open queries stay open. This diagram does not invent values for them.
+**Status:** The approved drawing used the architectural decisions and artefacts A through Q. On 22 December 2026 the diagram was revised to include the experience layer. Review of that revision was completed by Sagar Chitre on 22 December 2026. The diagram is implementation ready as a published view. Approval of the earlier documents does not close their open queries. Open queries stay open. This diagram does not invent values for them.
 
 The diagram shows clients, the five integration patterns, the governance portal, dashboards, the admin console, the developer portal, the Governance MCP Server, the MCP Gateway, the managed bridge, the control plane, the runtime data plane, OPA/Rego policy decision, evidence custody, and the fail-closed rule. The portal boxes are views and commands. They do not enforce tool traffic.
 
@@ -29,7 +29,7 @@ flowchart TB
   SDK --> RestSdk
   Client --> EventTelemetry
 
-  subgraph experience [Experience layer drafted for review]
+  subgraph experience [Experience layer]
     Portal[Governance portal]
     Dash[Dashboards]
     Admin[Admin console]

@@ -250,23 +250,23 @@ Section 30 additions that the programme still owes:
 
 Artefacts I and J cover part of hosting and runbook content. They are approved. Approval of those artefacts does not close their open queries, and they do not complete the section 30 set.
 
-### Drafted section 30 traces for review on 22 December 2026
+### Section 30 traces
 
-**Status:** Drafted for review on 22 December 2026. Not approved. This note does not claim the section 30 set is approved or that any programme gate has passed.
+**Status:** Review completed by Sagar Chitre on 22 December 2026. This note does not claim that any programme gate has passed. Design items that are complete are implementation ready. Items that still need an unset value stay implementation-blocked.
 
-| Section 30 item | Drafted location | Still open |
+| Section 30 item | Location | Still open |
 | --- | --- | --- |
-| Hosting reference architectures | `design-hosting-reference-and-network-views.md`, `GK-HRA-001` to `GK-HRA-004` | Regions, key ownership |
-| Network and sequence diagrams | Sequence views remain in artefact B. Network views `GK-NET-001` to `GK-NET-005` are in the hosting draft. | Bridge credentials |
-| Client onboarding guide | `design-onboarding.md` | Client-specific values, telemetry time limit |
-| Governance catalogue and policy-pack model | `design-governance-catalogue.md` | Numeric thresholds |
+| Hosting reference architectures | `design-hosting-reference-and-network-views.md`, `GK-HRA-001` to `GK-HRA-004`. Description is implementation ready. | Regions, key ownership |
+| Network and sequence diagrams | Sequence views remain in artefact B. Network views `GK-NET-001` to `GK-NET-005` are in the hosting design. | Bridge credentials |
+| Client onboarding guide | `design-onboarding.md`. Guide design is implementation ready. | Client-specific values, telemetry time limit |
+| Governance catalogue and policy-pack model | `design-governance-catalogue.md`. Catalogue and pack lifecycle are implementation ready. | Numeric thresholds |
 | SaaS and self-hosted maintenance | Artefact P | Support window, key ownership, SBOM |
-| Small-footprint profiles and sizing methodology | Profiles in artefact I. Methodology in the hosting draft. | Workload inputs. No sizing number. |
+| Small-footprint profiles and sizing methodology | Profiles in artefact I. Methodology in the hosting design. | Workload inputs. No sizing number. |
 | Provider and client RACI | Artefact O section 4 | Unchanged |
 | Product editions and commercial packaging | Artefact Q | No price |
 | Runbooks | Artefact J and artefact P | Retention, key ownership, backup frequency, RPO data-class scope |
 
-Portal foundation in `GK-M-WS-005` now traces to `design-portal-and-dashboard.md` and to drafted backlog stories `GK-N-STY-053` to `GK-N-STY-056`. `GK-M-GATE-003` has not passed.
+Portal foundation in `GK-M-WS-005` now traces to `design-portal-and-dashboard.md` and to backlog stories `GK-N-STY-053` to `GK-N-STY-056`. Those portal stories are implementation ready. `GK-M-GATE-003` has not passed.
 
 ---
 
@@ -307,12 +307,12 @@ Independent QE remains independent of the build workstreams even though its indi
 | Shared-role FTE | Not stated. |
 | Workload throughput, concurrency, retention, and availability inputs | Missing. Capacity and sizing stay unquantified. |
 | Privileged-action catalogue | Principle decided. Catalogue still open. |
-
-Drafted correction for review on 22 December 2026, not approved: the row above is stale against the later approved statement. `GK-ADR-036` approved the starter privileged-action catalogue. Further action names are not invented. The approved row is left in place and is not treated as reopening that decision.
 | Telemetry-only time limit | Unset. |
 | Retention periods | Open. |
 | Residency regions and key ownership | Open. |
 | Validated NFR results | Not produced. Planning targets remain unvalidated. |
+
+Correction, review completed by Sagar Chitre on 22 December 2026: the privileged-action catalogue row above is stale against the later approved statement. `GK-ADR-036` approved the starter privileged-action catalogue. Further action names are not invented. The approved row is left in place and is not treated as reopening that decision.
 
 ---
 

@@ -565,12 +565,12 @@ No control in this artefact requires the client to adopt a particular language, 
 
 ---
 
-## Drafted control evidence for review on 22 December 2026
+## Control evidence for action budgets and policy packs
 
-**Status of this section:** Drafted for review on 22 December 2026. Not approved. Sections 1 to 15 remain the approved control design. This section does not close open queries.
+**Status of this section:** Review completed by Sagar Chitre on 22 December 2026. Sections 1 to 15 remain the approved control design. This section does not close open queries.
 
 `GK-REQ-0103` requires action budgets. `GK-REQ-0059` requires a policy-pack model. The approved control design did not specify either.
 
-- Action budgets: `design-runtime-controls.md`, `GK-RTC-002`. A configured budget that is exceeded is not `ALLOW` on a controlled path. No numeric budget is invented.
-- Policy packs: `design-governance-catalogue.md`, `GK-PACK-001` to `GK-PACK-005`. Packs are baseline enterprise, regulated or high-risk, developer sandbox, production, and restricted data. Packs are validated, versioned, testable, reviewable, and reversible. More specific policy may add restrictions and must not override mandatory enterprise controls unless a governed exception is approved. OPA/Rego remains the selected engine. An unsigned bundle must not be activated.
+- Action budgets: `design-runtime-controls.md`, `GK-RTC-002`. The control rule is implementation ready. A configured budget that is exceeded is not `ALLOW` on a controlled path. No numeric budget is invented. Enforcing a numeric budget stays implementation-blocked until a budget is set.
+- Policy packs: `design-governance-catalogue.md`, `GK-PACK-001` to `GK-PACK-005`. The pack lifecycle is implementation ready. Packs are baseline enterprise, regulated or high-risk, developer sandbox, production, and restricted data. Packs are validated, versioned, testable, reviewable, and reversible. More specific policy may add restrictions and must not override mandatory enterprise controls unless a governed exception is approved. OPA/Rego remains the selected engine. An unsigned bundle must not be activated. Numeric thresholds stay implementation-blocked.
 - Change classes remain `metadata-only`, `functional-or-permission`, and `suspicious`, as already stated in `GK-F-CTL-004`.

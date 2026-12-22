@@ -1,7 +1,7 @@
 # Hosting reference architectures and network views
 
 **Product:** GateKeeper.AI
-**Document status:** Drafted for review on 22 December 2026. Not approved.
+**Document status:** Review completed by Sagar Chitre on 22 December 2026. Open queries stay open.
 **Date:** 22 December 2026
 **Inputs:** Blueprint v4 sections 24 and 30; artefacts B, I, and O; `GK-ADR-039`; `GK-REQ-0189`; `GK-REQ-0196`.
 **No region, key owner, sizing number, or offline revocation channel is invented.**
@@ -138,7 +138,7 @@ Sizing method, with no numbers:
 4. Size the control plane, gateway, and evidence path separately, because they scale independently. `GK-REQ-0159`.
 5. Do not publish a CPU, memory, or instance count before those inputs exist.
 
-No sizing number is stated in this draft.
+No sizing number is stated in this design.
 
 ---
 
@@ -166,3 +166,15 @@ No sizing number is stated in this draft.
 - Isolation test bar.
 - Workload inputs and sizing numbers.
 - Bridge credentials.
+
+## 7. Implementation readiness
+
+Review completed by Sagar Chitre on 22 December 2026. No sizing number is stated. No gate has passed.
+
+| Item | Readiness | Blocker, if any |
+| --- | --- | --- |
+| Hosting reference architectures `GK-HRA-001` to `GK-HRA-004` | Implementation ready as placement and connectivity descriptions | Region and key-ownership values stay blocked. They are not set. |
+| Network views `GK-NET-001` to `GK-NET-005` | Implementation ready | The bridge view stays blocked for credential behaviour. Bridge credentials are undesigned. |
+| Sizing methodology | Implementation ready as the method | Sizing numbers stay blocked until workload inputs exist. |
+| Disconnected operation | Implementation-blocked for revocation | The offline revocation channel stays undesigned. Fail-closed degraded behaviour stays as approved. |
+| Isolation production claim | Implementation-blocked | The isolation test bar is not stated. |

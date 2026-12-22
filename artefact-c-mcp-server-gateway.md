@@ -464,14 +464,14 @@ For a `tools/call` that GateKeeper refuses, the proposed product mapping, which 
 
 ---
 
-## Drafted runtime-control evidence for review on 22 December 2026
+## Runtime-control evidence
 
-**Status of this section:** Drafted for review on 22 December 2026. Not approved. The approved gateway design above is unchanged. This section does not close open queries.
+**Status of this section:** Review completed by Sagar Chitre on 22 December 2026. The approved gateway design above is unchanged. This section does not close open queries.
 
-`GK-REQ-0053` requires authentication, authorisation, validation, rate limiting, approval interception, execution, and output controls. Artefact C already designs authentication, argument validation, approval interception, and execution. Rate limiting and output validation were named only. The drafted design is `design-runtime-controls.md`.
+`GK-REQ-0053` requires authentication, authorisation, validation, rate limiting, approval interception, execution, and output controls. Artefact C already designs authentication, argument validation, approval interception, and execution. Rate limiting and output validation were named only. The design is `design-runtime-controls.md`.
 
-- Rate limiting: `GK-RTC-001`. Numeric rates are unset. An exceeded configured rate is not `ALLOW`.
-- Output validation: `GK-RTC-003`. Validate against the approved output schema where that schema is available. Behaviour when no output schema is available stays open.
-- Action budgets are designed in the same draft as `GK-RTC-002`. Numeric budgets are unset.
+- Rate limiting: `GK-RTC-001`. The control rule is implementation ready. Numeric rates are unset, so enforcing a numeric rate stays implementation-blocked. An exceeded configured rate is not `ALLOW`.
+- Output validation: `GK-RTC-003`. Validation against an approved output schema is implementation ready. Behaviour when no output schema is available stays implementation-blocked.
+- Action budgets are designed as `GK-RTC-002`. The control rule is implementation ready. Numeric budgets are unset, so enforcing a numeric budget stays implementation-blocked.
 - No new MCP error code is allocated. The proposed `isError` mapping stays open under `GK-C-OQ-001`.
 - Gateway enforcement scope stays `tools/list` and `tools/call`.

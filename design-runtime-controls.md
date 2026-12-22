@@ -1,7 +1,7 @@
 # Runtime controls: rate limiting, action budgets, and output validation
 
 **Product:** GateKeeper.AI
-**Document status:** Drafted for review on 22 December 2026. Not approved.
+**Document status:** Review completed by Sagar Chitre on 22 December 2026. Open queries stay open.
 **Date:** 22 December 2026
 **Inputs:** Blueprint v4 sections 4, 4.2, 6, and 7; artefact C; artefact F; artefact H; `architectural-decisions.md`.
 **This document does not invent a rate, a budget, an error code, or an HMAC key.**
@@ -81,7 +81,7 @@ Mandatory checks fail closed. `GK-ADR-023`.
 
 ## 5. Placement in the gateway call
 
-Artefact C section 7.4 remains the call sequence. This draft adds two product checks to that sequence. It does not change the approved protocol behaviour.
+Artefact C section 7.4 remains the call sequence. This design adds two product checks to that sequence. It does not change the approved protocol behaviour.
 
 - Before step 10, evaluate rate limit and action budget when those checks are configured.
 - Step 11 is the output validation in section 4 of this document.
@@ -111,3 +111,16 @@ Argument validation remains artefact C step 6. That step is not redesigned here.
 - Output-validation rule when no output schema is available.
 - Unnamed gateway error codes.
 - HMAC key, key owner, and key store.
+
+## 8. Implementation readiness
+
+Review completed by Sagar Chitre on 22 December 2026. No test has been run.
+
+| Item | Readiness | Blocker, if any |
+| --- | --- | --- |
+| Rate-limit control rule, including fail closed when configured state cannot be read, and recording an unset ceiling | Implementation ready | Enforcing a numeric rate stays blocked until a rate is set. No rate is stated. |
+| Action-budget control rule | Implementation ready | Enforcing a numeric budget stays blocked until a budget and window are set. None are stated. |
+| Output validation against an approved output schema | Implementation ready | None for that case. |
+| Output validation when no output schema is available | Implementation-blocked | The unavailable-schema rule is not stated. |
+| Product denial mapping and gateway error codes | Implementation-blocked | `GK-C-OQ-001` and the unnamed error codes stay open. |
+| Digest proof that needs the HMAC key | Implementation-blocked | HMAC key, key owner, and key store stay unnamed. |
