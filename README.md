@@ -16,6 +16,8 @@ GateKeeper is meant to govern those heterogeneous solutions without forcing them
 
 Governance covers inventory, policy, identity, risk, tool-manifest checks, human approval, and reporting. A shared governance intelligence engine is the one decision authority for every path. The control plane holds inventory, policy authoring and publication, trust, approvals, and configuration. The runtime data plane handles live requests.
 
+The experience layer is the governance portal. It includes dashboards, the ten portal modules named in the blueprint, the approval centre, the admin console, and the developer portal. The portal design is drafted for review on 22 December 2026 in `design-portal-and-dashboard.md`. That draft is not approved. A portal view is not isolation and is not a runtime-enforcement claim. The product is judged by discovered, governed, and enforced activity, not by the number of agents registered in the portal. No success-measure baseline or result is recorded.
+
 GateKeeper has two MCP roles:
 
 - The Governance MCP Server is for pull and query. A successful query is advisory.
@@ -81,7 +83,7 @@ Among the decided points:
 
 ## Architecture diagram
 
-This diagram shows only what the approved architectural decisions and artefacts A through Q already decide. Open queries stay open.
+The approved diagram showed clients, the five integration patterns, the two planes, OPA/Rego, evidence custody, and the fail-closed rule. The version below adds the governance portal, dashboards, admin console, and developer portal. Those experience boxes come from the draft portal design of 22 December 2026. That draft is not approved. Open queries stay open.
 
 ```mermaid
 flowchart TB
@@ -105,6 +107,13 @@ flowchart TB
   SDK --> RestSdk
   Client --> EventTelemetry
 
+  subgraph experience [Experience layer drafted for review]
+    Portal[Governance portal]
+    Dash[Dashboards]
+    Admin[Admin console]
+    DevPortal[Developer portal]
+  end
+
   subgraph control [Control plane]
     GovMCP[Governance MCP Server]
     REST[REST API]
@@ -113,6 +122,12 @@ flowchart TB
       OPA[OPA/Rego policy decision]
     end
   end
+
+  Portal --> Dash
+  Portal --> Admin
+  Portal --> DevPortal
+  Portal --> GovMCP
+  Portal --> REST
 
   subgraph data [Runtime data plane]
     Gateway[MCP Gateway]
@@ -147,7 +162,7 @@ flowchart TB
 
 ## What the repository contains
 
-This repository currently holds the architecture source, the architecture diagram, and the approved artefacts A through Q. It does not contain implementation code.
+This repository currently holds the architecture source, the architecture diagram, the approved artefacts A through Q, and design drafts written on 22 December 2026 for review. It does not contain implementation code. The drafts are not approved.
 
 | File | What it is |
 | --- | --- |
@@ -174,10 +189,19 @@ This repository currently holds the architecture source, the architecture diagra
 | `artefact-o-operating-model.md` | Artefact O. Governance operating model |
 | `artefact-p-production-operations.md` | Artefact P. Production operations |
 | `artefact-q-business-case.md` | Artefact Q. Executive business case |
+| `design-portal-and-dashboard.md` | Draft. Portal, dashboard, admin console, and developer portal. Not approved |
+| `design-runtime-controls.md` | Draft. Rate limiting, action budgets, and output validation. Not approved |
+| `design-governance-catalogue.md` | Draft. Non-goals, agent patterns, governance domains, policy packs, model governance, and Control Mapping. Not approved |
+| `design-onboarding.md` | Draft. Onboarding journey, samples, client guide, and conformance pack. Not approved |
+| `design-enterprise-adapters.md` | Draft. Adapter designs for section 13 categories left undesigned. Not certified. Not approved |
+| `design-hosting-reference-and-network-views.md` | Draft. Hosting reference architectures, network views, and sizing methodology. Not approved |
+| `missing-design-index.md` | Index of the gaps covered by these drafts |
 
 ## Document status
 
 Artefacts A through Q are approved by Sagar Chitre on 22 December 2026. Approval of an artefact does not close its open queries. The consistency report is a validation report. It does not approve those artefacts.
+
+Design text added on 22 December 2026, including the files named `design-*.md`, `missing-design-index.md`, and the drafted sections appended to artefacts A, C, F, G, K, M, and N, is drafted for review. It is not approved.
 
 Read `architectural-decisions.md` for the decided direction, and read the artefact files for the approved designs. Open items named in those files stay open.
 

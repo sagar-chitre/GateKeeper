@@ -562,3 +562,15 @@ No control in this artefact requires the client to adopt a particular language, 
 | Artefact C product tool names | Still proposed. |
 | Artefacts B–E | Approved. Approval does not close their open queries. |
 | Contract `0.1.0` | Artefact D is approved. Approval of artefact D does not close open queries that still name contract `0.1.0`. |
+
+---
+
+## Drafted control evidence for review on 22 December 2026
+
+**Status of this section:** Drafted for review on 22 December 2026. Not approved. Sections 1 to 15 remain the approved control design. This section does not close open queries.
+
+`GK-REQ-0103` requires action budgets. `GK-REQ-0059` requires a policy-pack model. The approved control design did not specify either.
+
+- Action budgets: `design-runtime-controls.md`, `GK-RTC-002`. A configured budget that is exceeded is not `ALLOW` on a controlled path. No numeric budget is invented.
+- Policy packs: `design-governance-catalogue.md`, `GK-PACK-001` to `GK-PACK-005`. Packs are baseline enterprise, regulated or high-risk, developer sandbox, production, and restricted data. Packs are validated, versioned, testable, reviewable, and reversible. More specific policy may add restrictions and must not override mandatory enterprise controls unless a governed exception is approved. OPA/Rego remains the selected engine. An unsigned bundle must not be activated.
+- Change classes remain `metadata-only`, `functional-or-permission`, and `suspicious`, as already stated in `GK-F-CTL-004`.

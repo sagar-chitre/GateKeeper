@@ -1,9 +1,9 @@
 # GateKeeper architecture diagram
 
 **Date:** 22 December 2026
-**Status:** Drawn from the approved architectural decisions and artefacts A through Q. Approval of those documents does not close their open queries. Open queries stay open. This diagram does not invent values for them.
+**Status:** The approved drawing used the architectural decisions and artefacts A through Q. On 22 December 2026 the diagram was revised for review to include the experience layer. That revision is drafted for review and is not approved. Approval of the earlier documents does not close their open queries. Open queries stay open. This diagram does not invent values for them.
 
-The diagram shows only what those documents already decide: clients, the five integration patterns, the Governance MCP Server, the MCP Gateway, the managed bridge, the control plane, the runtime data plane, OPA/Rego policy decision, evidence custody, and the fail-closed rule.
+The diagram shows clients, the five integration patterns, the governance portal, dashboards, the admin console, the developer portal, the Governance MCP Server, the MCP Gateway, the managed bridge, the control plane, the runtime data plane, OPA/Rego policy decision, evidence custody, and the fail-closed rule. The portal boxes are views and commands. They do not enforce tool traffic.
 
 A native MCP query is advisory. Gateway-routed enforcement applies only to traffic that reaches the MCP Gateway. A remote HTTP gateway does not intercept unmediated stdio. The managed bridge enforces only traffic it mediates. REST API and language SDK checks can be skipped. Event or webhook telemetry does not prevent execution. Mandatory checks fail closed. If identity, audience, scope, policy, or manifest checks cannot be completed, the governed action is not allowed.
 
@@ -29,6 +29,13 @@ flowchart TB
   SDK --> RestSdk
   Client --> EventTelemetry
 
+  subgraph experience [Experience layer drafted for review]
+    Portal[Governance portal]
+    Dash[Dashboards]
+    Admin[Admin console]
+    DevPortal[Developer portal]
+  end
+
   subgraph control [Control plane]
     GovMCP[Governance MCP Server]
     REST[REST API]
@@ -37,6 +44,12 @@ flowchart TB
       OPA[OPA/Rego policy decision]
     end
   end
+
+  Portal --> Dash
+  Portal --> Admin
+  Portal --> DevPortal
+  Portal --> GovMCP
+  Portal --> REST
 
   subgraph data [Runtime data plane]
     Gateway[MCP Gateway]

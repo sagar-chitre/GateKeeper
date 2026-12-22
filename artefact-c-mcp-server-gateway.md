@@ -461,3 +461,17 @@ For a `tools/call` that GateKeeper refuses, the proposed product mapping, which 
 | GK-ADR-044 | Approved by Sagar Chitre on 22 December 2026. A protocol-valid out-of-scope method is rejected by the gateway and is not forwarded. The error code stays unnamed until a citation names one. The exchange is not described as enforced. This artefact is approved. Approval of this artefact does not close its open queries. |
 | Telemetry-only time limit | Unset. |
 | Proposed product tool names | Still proposed. Approval of artefact C does not close GK-C-OQ-001. |
+
+---
+
+## Drafted runtime-control evidence for review on 22 December 2026
+
+**Status of this section:** Drafted for review on 22 December 2026. Not approved. The approved gateway design above is unchanged. This section does not close open queries.
+
+`GK-REQ-0053` requires authentication, authorisation, validation, rate limiting, approval interception, execution, and output controls. Artefact C already designs authentication, argument validation, approval interception, and execution. Rate limiting and output validation were named only. The drafted design is `design-runtime-controls.md`.
+
+- Rate limiting: `GK-RTC-001`. Numeric rates are unset. An exceeded configured rate is not `ALLOW`.
+- Output validation: `GK-RTC-003`. Validate against the approved output schema where that schema is available. Behaviour when no output schema is available stays open.
+- Action budgets are designed in the same draft as `GK-RTC-002`. Numeric budgets are unset.
+- No new MCP error code is allocated. The proposed `isError` mapping stays open under `GK-C-OQ-001`.
+- Gateway enforcement scope stays `tools/list` and `tools/call`.

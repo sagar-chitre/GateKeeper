@@ -392,3 +392,19 @@ Approved and certified remain different. An adapter or asset may be approved for
 | Contract `0.1.0` | Artefact D is approved. Approval of artefact D does not close open queries that still name contract `0.1.0`. |
 | Telemetry-only time limit | Unset. |
 | Earlier artefacts | Approved. Approval does not close their open queries. |
+
+---
+
+## Drafted adapter coverage for review on 22 December 2026
+
+**Status of this section:** Drafted for review on 22 December 2026. Not approved. The approved adapter classes above are unchanged. This section does not certify any adapter and does not close open queries.
+
+`GK-REQ-0009` and blueprint section 13 name tool ecosystems and enterprise categories that artefact K left undesigned beyond the six adapter classes. The drafted adapter designs are in `design-enterprise-adapters.md`:
+
+- `GK-ADP-007` agent platforms
+- `GK-ADP-008` developer platforms
+- `GK-ADP-009` data platforms
+- `GK-ADP-010` SOAR
+- `GK-ADP-011` vulnerability management
+
+Messaging, enterprise SaaS, internal services, and legacy tools are governed through the five approved patterns. No named product is mandatory. No certification is claimed. `GK-REQ-0117` stays open until a platform path is certified.

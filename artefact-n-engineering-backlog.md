@@ -10,7 +10,7 @@
 
 Identifiers: `GK-N-EP`, `GK-N-FEAT`, `GK-N-STY`.
 
-**Counts:** 17 epics, 26 features, 52 stories.
+**Counts:** 17 epics, 26 features, 52 stories in the approved backlog. A drafted addition for review on 22 December 2026 adds further epics and stories. That addition is not approved. See section 6.
 
 ---
 
@@ -374,3 +374,48 @@ Proving tests: GK-L-NEG-010, GK-L-NEG-011, GK-K-CERT-001 to GK-K-CERT-012.
 ## 5. Decisions left unlocked
 
 GK-ADR-032 is approved. That approval does not approve this artefact. GK-ADR-036 is approved and does not approve this artefact. GK-ADR-037 is approved and does not approve this artefact. Bridge credential model, process supervision, and failure behaviour stay to be designed. Credentials are not invented. GK-ADR-040 is approved by Sagar Chitre on 22 December 2026 and does not approve this artefact. The exact offline revocation channel stays undesigned. GK-ADR-035 is approved by Sagar Chitre on 22 December 2026. That approval does not approve this artefact. On 22 December 2026 Sagar Chitre selected OPA/Rego. Cedar is not selected. The selected policy ownership, testing, and approval model is: the platform operator authors, tests, and publishes after the risk owner approves. GK-ADR-038 is approved by Sagar Chitre on 22 December 2026. GK-ADR-041 is approved by Sagar Chitre on 22 December 2026 and does not approve any artefact. On 22 December 2026 Sagar Chitre chose that coverage evidence-record uses the artefact D evidence-reference fields. The concrete canonical form version `0.1.0` is published for the named parameter-binding, manifest-baseline, and evidence-record fields. Evidence-record members, named as artefact D already names the evidence-reference fields: requestRef; decisionRef; approvalRef; executionRef; verificationRef; requestedAt; decidedAt; approvedAt; executedAt; outcomeStatus; recordDigest; chainRef; custodyAcknowledged. RFC 8785, SHA-256, and HMAC-SHA-256 stay chosen. The HMAC key stays unnamed. The published lists cover every named coverage. GK-ADR-038 is approved by Sagar Chitre on 22 December 2026. That approval does not approve any artefact. GK-ADR-042 is approved by Sagar Chitre on 22 December 2026. The published operation list is approved: in scope on both MCP 2026-07-28 and legacy 2025-11-25 are `tools/list` and `tools/call`, including baseline comparison, for traffic through the gateway or the bridge; out of scope and not enforced, as published in artefact C. That approval does not approve artefact C. On 22 December 2026 Sagar Chitre approved GK-ADR-044. A protocol-valid out-of-scope method is rejected by the gateway. It is not forwarded. The error code for that rejection stays unnamed until a citation names one. The exchange is not described as enforced. The unknown-method rule stays separate from this rejection. The 2026-07-28 unknown-method response is not applied to this out-of-scope case and is not copied onto 2025-11-25. The 2025-11-25 unknown-method code stays unnamed. The credential rules are approved. On 22 December 2026 Sagar Chitre chose MCP Bearer for the HTTP hop and RFC 8693 for downstream exchange. Proof-of-possession is not applicable to that named bearer credential type. DPoP and mutual TLS are not required. RFC 6750 and RFC 8693 are the cited mechanisms. On 22 December 2026 Sagar Chitre named the stdio or bridge credential type Environment-retrieved stdio credential. This name is Sagar Chitre's choice. MCP says STDIO implementations should retrieve credentials from the environment and does not itself name this type. Proof-of-possession is not applicable to this named type. The HTTP hop stays MCP Bearer. Proof-of-possession is not applicable to that bearer credential type. Downstream exchange stays RFC 8693. GK-ADR-041 is approved by Sagar Chitre on 22 December 2026. That approval does not approve artefact F. Artefact F is approved. Approval of artefact F does not close its open queries. Retention, key ownership, residency, the exact storage product, telemetry time limit, capacity inputs, and the core stack remain open. Earlier artefacts are approved. Approval of those artefacts does not close their open queries.
+
+---
+
+## 6. Drafted backlog addition for review on 22 December 2026
+
+**Status of this section:** Drafted for review on 22 December 2026. Not approved. Sections 1 to 5 remain the approved backlog. This section does not close open queries. A story that needs an unset value is blocked.
+
+The approved backlog had no portal, onboarding-product, compliance-mapping, rate-limit, action-budget, output-validation, policy-pack, or model-governance story. Frontend engineers are in the artefact M staffing table. These stories do not name a client language. Portal implementation uses React + TypeScript only as the blueprint section 11 design basis. `GK-ADR-027` still leaves the core stack unselected.
+
+### GK-N-EP-018 — Portal and experience
+
+Trace: `GK-REQ-0052`, `GK-REQ-0206`, `GK-M-WS-005`, `design-portal-and-dashboard.md`.
+
+| Story | Build intent | Acceptance | Status |
+| --- | --- | --- | --- |
+| GK-N-STY-053 | Implement the ten portal modules in `GK-PORTAL-001` to `GK-PORTAL-010`. Each module shows the fields that draft names and denies cross-tenant reads. | Each module is present. A cross-tenant read is denied. No module labels an uncontrolled path runtime-enforced. | ready to build against the drafted design. The design is not approved. |
+| GK-N-STY-054 | Show the twelve success measures and the ten programme gates. Display baseline and result as missing. Do not display a registered-agent count as success. | Each measure shows Missing for baseline and result. Each gate shows not passed. | ready to build for the display rule. Measured values stay absent. |
+| GK-N-STY-055 | Provide the admin console commands in the portal draft: tenant configuration, integration registration, and distribution of an already signed bundle. | An unsigned bundle is not activated from the console. | ready to build |
+| GK-N-STY-056 | Provide the developer portal: onboarding steps, blank sample shapes, and the conformance pack marked not run. | The developer portal does not issue a runtime-enforced label and does not require a client stack. | ready to build |
+
+### GK-N-EP-019 — Runtime limits and output validation
+
+| Story | Build intent | Acceptance | Status |
+| --- | --- | --- | --- |
+| GK-N-STY-057 | Enforce a configured rate limit on a controlled path. | An exceeded configured rate is not `ALLOW`. | blocked until a rate value is configured. No rate is invented. |
+| GK-N-STY-058 | Enforce a configured action budget on a controlled path. | An exceeded configured budget is not `ALLOW`. | blocked until a budget value is configured. No budget is invented. |
+| GK-N-STY-059 | Validate a tool output against the approved output schema where that schema is available. | A failed schema check is not reported as successful governed execution. | ready to build for the schema-available case. The no-schema rule stays open. |
+
+### GK-N-EP-020 — Catalogue, packs, mapping, and model governance
+
+| Story | Build intent | Acceptance | Status |
+| --- | --- | --- | --- |
+| GK-N-STY-060 | Store and apply policy packs `GK-PACK-001` to `GK-PACK-005` under the approved publication rules. | An unsigned pack bundle is not activated. A narrower pack does not override a mandatory enterprise control without a governed exception. | ready to build for lifecycle rules. Numeric thresholds stay unset. |
+| GK-N-STY-061 | Store Control Mapping records `GK-G-ENT-012` with the artefact O status values. | Missing evidence is stored as `gap`, not as compliance. | ready to build. No framework assessment is claimed. |
+| GK-N-STY-062 | Record model provider, model identifier, and change where those facts are observable. | An unobserved model identity is recorded as not observed. No model identifier is invented. | ready to build |
+
+### GK-N-EP-021 — Onboarding product and additional adapters
+
+| Story | Build intent | Acceptance | Status |
+| --- | --- | --- | --- |
+| GK-N-STY-063 | Implement onboarding steps `GK-ONB-001` to `GK-ONB-011` and sample shapes `GK-SAMP-001` to `GK-SAMP-005`. | Samples contain no client credential or endpoint value. Telemetry-only duration stays unset. | ready to build except the duration criterion, which stays blocked. |
+| GK-N-STY-064 | Run conformance pack `GK-CONF-001` to `GK-CONF-010`. | Independent quality engineering records the result. | ready to run as a test activity. No result exists yet. Digest and bridge-credential cases stay blocked on those open items. |
+| GK-N-STY-065 | Provide optional adapters `GK-ADP-007` to `GK-ADP-011` for agent platforms, developer platforms, data platforms, SOAR, and vulnerability management. | Governance works with each adapter absent. No adapter is certified by this story. | ready to build as optional adapters. Certification stays unclaimed. |
+
+**Drafted addition counts:** 4 epics, 13 stories. These counts are not part of the approved backlog totals until this section is approved.

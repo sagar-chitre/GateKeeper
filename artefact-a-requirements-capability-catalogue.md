@@ -342,3 +342,52 @@ These are required failure behaviours, not optional tests.
 | Functional requirements | 35 |
 | Acceptance criteria | 28 |
 | Blocked acceptance criteria | 1 |
+
+---
+
+## 11. Drafted evidence added for review on 22 December 2026
+
+**Status of this section:** Drafted for review on 22 December 2026. Not approved. Sections 1 to 10 remain the approved catalogue. Approval of those sections does not approve this section. This section does not close open queries.
+
+The matrix marked several rows confirmed and named artefact A as the evidence. The approved catalogue did not contain that evidence. This section adds it. Fuller screen, onboarding, and catalogue design is in the drafted design documents named below.
+
+### 11.1 Non-goals
+
+`GK-REQ-0005`, `GK-REQ-0014`. Blueprint section 1.2.
+
+- Do not dictate how an organisation builds its agents or which model or framework it uses.
+- Do not guarantee that prompt injection or model manipulation can be eliminated. Limit the actions a compromised or manipulated agent can perform.
+- Do not claim transparent governance of traffic that bypasses integration or enforcement points.
+- Do not replace enterprise IAM, SIEM, GRC, secrets management, or data-loss prevention.
+- Do not depend on an LLM for final allow or deny decisions for privileged actions.
+
+### 11.2 Agent-pattern coverage
+
+`GK-REQ-0007`. Blueprint section 3.1. No agent architecture is required.
+
+| Pattern | Governance approach | Limit |
+| --- | --- | --- |
+| Single agent | Register and integrate by one of the five approved patterns | Registration is not enforcement |
+| Multi-agent | Register each agent identity | One agent’s query does not enforce another agent’s tool call |
+| Supervisor/worker | Register supervisor and worker identities | A supervisor query is advisory unless execution is controlled |
+| Hierarchical | Same identity and path rules | Hierarchy is not an enforcement claim |
+| Event-driven | Event or webhook telemetry may be used | Events do not prevent execution |
+| Workflow | Govern a tool invocation only on the path that invocation uses | A workflow engine is not itself a controlled path |
+| Embedded | Managed bridge where a remote gateway cannot see the call | Unmediated embedded calls are uncovered |
+| Autonomous | High autonomy with no human approval must use a controlled path | Action-budget values are not invented here |
+
+### 11.3 Portal modules
+
+`GK-REQ-0052`, `GK-REQ-0206`. The ten modules are specified in `design-portal-and-dashboard.md`: executive governance command centre, AI asset registry, policy centre, MCP registry, approval centre, risk centre, runtime operations, audit and evidence centre, incident centre, and administration. The admin console, dashboards, and developer portal are specified in that same draft. That draft is not approved.
+
+### 11.4 Onboarding
+
+`GK-REQ-0054`, `GK-REQ-0055`. The step list, sample-configuration shapes, client onboarding guide, and conformance-test pack are in `design-onboarding.md`. Client-specific values are not filled in. The telemetry-only time limit stays unset. `GK-A-AC-009` stays blocked.
+
+### 11.5 Governance domain catalogue
+
+`GK-REQ-0057`. The twelve domains, with controls, policy inputs, enforcement points, evidence, and accountable owners, are in `design-governance-catalogue.md`. Model governance applies where model identity and change are observable.
+
+### 11.6 Success-measure catalogue
+
+`GK-REQ-0012`. The twelve measures are `GK-Q-OUT-001` to `GK-Q-OUT-012` in artefact Q. Coverage uses discovered activity. No measure has a recorded baseline or result. `GK-REQ-0138` stays a gap because the discovery method is unspecified. The dashboard tracking rule is in `design-portal-and-dashboard.md`.
