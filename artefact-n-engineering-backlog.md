@@ -1,0 +1,376 @@
+# Artefact N — Engineering Backlog
+
+**Product:** GateKeeper.AI
+**Document status:** Draft for artefact N approval. Not an approved backlog.
+**Date:** 22 December 2026
+**Requirements baseline:** Approved on 22 December 2026 by the enterprise architect, Sagar Chitre.
+**Inputs:** Draft artefacts and decision records under `/cursor/stores/bc-9c84182a-9c76-4cf9-8b66-d3e064b25399/docs/`, including artefact M.
+**Draft status of inputs:** Earlier artefacts remain drafts. This backlog uses them and does not treat them as approved.
+**This artefact does not produce artefacts O–Q or implementation code.**
+
+Identifiers: `GK-N-EP`, `GK-N-FEAT`, `GK-N-STY`.
+
+**Counts:** 17 epics, 26 features, 52 stories.
+
+---
+
+## 1. Purpose and constraints
+
+This backlog is specific enough to build from. It names inputs, outputs, decision values, labels, and the test that will prove each story. It does not contain implementation code.
+
+- The GateKeeper core implementation language, framework, database, and cloud are unselected. GK-ADR-027 treats blueprint section 11 as a recommendation. Section 11 remains unselected.
+- No client language, framework, model provider, cloud, agent architecture, or deployment model is mandatory. GK-ADR-010.
+- No MCP method is invented. Proposed product tool names in draft artefact C are invoked through `tools/call`. They are not MCP methods and they are not locked. GK-ADR-031.
+- Confirmed gateway enforcement scope is `tools/list` and `tools/call` for traffic that reaches the gateway. Wider method scope stays proposed under GK-ADR-042.
+- A story that depends on an open decision is **blocked**. The open decision is not invented to make the story look ready.
+- Blocked items: enforcement threshold, telemetry time limit, digest algorithm, policy engine, token exchange, bridge credentials, gateway method scope beyond `tools/list` and `tools/call`, evidence custody, disconnected revocation, retention, key ownership, residency, and missing capacity inputs.
+- Draft contract version `0.1.0` is the build input. It is not an approved contract.
+
+### Definition of Done
+
+A story is done only when all of the following are true:
+
+1. Acceptance criteria for that story pass, and the named test evidence exists.
+2. Honest enforcement labels are recorded. A query, SDK, or telemetry path is labelled with `enforcementClaim` of `none`. Runtime enforcement is recorded only for a controlled path that received the traffic. GK-ADR-021.
+3. Fail-closed negative tests for the story’s mandatory checks pass. Missing context or an incomplete mandatory check returns `INDETERMINATE` or denial. `INDETERMINATE` does not become `ALLOW`. GK-ADR-023, GK-REQ-0098.
+4. Where the story touches a production governed path, evidence integrity tests pass. Tamper is detected. Required evidence that was not handed off is not reported as successful governed execution. GK-ADR-024.
+5. Where the story touches MCP, protocol conformance passes for MCP 2026-07-28 and dual-era 2025-11-25. GK-ADR-030. The story uses only methods, headers, and session features that the named revision defines. No invented method, header, or session feature is used.
+6. Cross-tenant denial holds for records the story stores or returns. GK-ADR-011.
+7. Independent quality engineering reviews the evidence. The building team does not certify its own story. GK-REQ-0201.
+8. A blocked story is not marked done. A partial build that invents a blocked decision is not done.
+
+---
+
+## 2. Backlog
+
+Status values: **ready to build** means the required decision exists. **blocked** means an open decision or missing input still prevents completion. Ready to build does not mean the story is done. Draft inputs remain drafts.
+
+Stories name behaviour. They do not name a core language, a client framework, a model provider, a cloud, an agent architecture, or a deployment model.
+
+### GK-N-EP-001 — Shared governance engine
+
+Trace: GK-REQ-0022, GK-REQ-0066, GK-REQ-0098, GK-ADR-001, GK-ADR-023, GK-B-CMP-004, GK-E-SVC-007.
+Proving tests: GK-L-TST-017, GK-L-NEG-001.
+
+#### GK-N-FEAT-001 — One decision contract
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-001 | Implement one decision function used by the Governance MCP Server, the gateway, the bridge, and REST. Accept a draft GIC decision request for contract `0.1.0`: contract version, principal context, asset context, action context, and data context. Return exactly one of `ALLOW`, `DENY`, `REQUIRE_HITL`, `QUARANTINE`, or `INDETERMINATE`, with policy version, reason codes, obligations, expiry, correlation identifier, governance mode, and `enforcementClaim`. The same request and the same activated policy version produce the same decision value on each path. | Paired records for the same input show the same decision value and policy version. The response carries one decision value and the draft `GK-D-SCH-002` fields. A query or REST response uses `enforcementClaim` of `none`. | GK-REQ-0022, GK-REQ-0066, GK-REQ-0069, GK-D-SCH-002, GK-E-SVC-007 | GK-L-TST-017 | ready to build against draft contract `0.1.0`. The contract is not approved. |
+| GK-N-STY-002 | When required principal, asset, action, or data context is missing, return `INDETERMINATE` and record the missing-context reason. When identity, policy, or manifest validation cannot complete, return `INDETERMINATE` or `DENY`. A controlled path does not execute the call. | Fail-closed records show the decision is `INDETERMINATE` or `DENY`. A later mapping of either result to `ALLOW` fails the test. | GK-REQ-0098, GK-ADR-023, GK-D-NEG-001, GK-D-NEG-002 | GK-L-NEG-001, GK-L-TST-012 | ready to build |
+
+#### GK-N-FEAT-002 — Engine selection boundary
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-003 | Keep the decision interface independent of a named policy-engine product. The interface accepts the draft GIC request and returns the decision contract in GK-N-STY-001. Engine-specific packaging, storage, and evaluation syntax wait for the engine decision. An LLM recommendation may be recorded as advice. It is not the privileged result. | Design review shows the decision path is policy. GK-L-TST-014 passes for the interface: a model recommendation that disagrees with policy is not the final result. No engine product is recorded as selected. | GK-REQ-0082, GK-ADR-035, GK-ADR-005 | GK-L-TST-014 | blocked on GK-ADR-035 for engine-specific build. The interface in GK-N-STY-001 stays usable without naming the engine. |
+
+### GK-N-EP-002 — Governance MCP Server
+
+Trace: GK-REQ-0021, GK-REQ-0029, GK-ADR-003, GK-ADR-030, GK-ADR-031, GK-E-SVC-002, draft artefact C.
+Proving tests: GK-L-TST-001, GK-L-TST-005, GK-L-NEG-010.
+
+#### GK-N-FEAT-003 — Dual-era query server
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-004 | Serve MCP 2026-07-28. Accept the per-request protocol version. Implement `server/discover`. Return `UnsupportedProtocolVersionError` for an unsupported version. Do not require `initialize`. On Streamable HTTP, require `MCP-Protocol-Version`, `Mcp-Method`, and `Mcp-Name` where the revision requires them. Treat the body as the source of truth. Reject a header and body mismatch with `HeaderMismatch`. Reject an invalid `Origin`. Closing a request-scoped stream cancels that request. Do not offer `Last-Event-ID` resumability. | Protocol transcripts name revision 2026-07-28. Unsupported version, missing or mismatched headers, and invalid `Origin` are rejected. No `initialize` exchange is required. | GK-REQ-0153, GK-REQ-0161, GK-REQ-0162, GK-ADR-030, draft artefact C section 6.1 | GK-L-TST-001, GK-L-TST-002, GK-L-TST-004 | ready to build |
+| GK-N-STY-005 | Serve dual-era MCP 2025-11-25 with that revision’s `initialize` handshake and `notifications/initialized`. Where the server assigns a session, require `MCP-Session-Id` on later requests. An unsupported version header is HTTP `400`. Disconnection is not cancellation. Cancellation uses `notifications/cancelled`. Do not apply 2026-07-28 `_meta` or session assumptions to this era, and do not apply this era’s session rules to a 2026-07-28 request. | Two transcripts, one per era. Era-mismatch records show the other era’s rules were not applied. | GK-REQ-0153, GK-REQ-0161, GK-REQ-0162, GK-ADR-030, GK-C-FLOW-011, draft artefact C section 6.2 | GK-L-TST-005, GK-L-TST-006, GK-L-TST-007, GK-L-NEG-009 | ready to build |
+| GK-N-STY-051 | Where the Governance MCP Server offers stdio, accept newline-delimited JSON-RPC and use `notifications/cancelled` for cancellation. Do not require HTTP headers on stdio. Do not copy HTTP bearer-token rules onto stdio. | stdio transcript shows newline-delimited JSON-RPC and cancellation by `notifications/cancelled`. | GK-REQ-0153, draft artefact C | GK-L-TST-009 | ready to build for the transport. Bridge credentials remain blocked under GK-N-STY-015. |
+
+#### GK-N-FEAT-004 — Advisory product tools
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-006 | Expose governance queries as product tools invoked by `tools/call`. Draft names GK-C-TOOL-001 to GK-C-TOOL-010 remain proposed. Map tool arguments to principal, asset, action, and data. Return a protocol-valid tool result whose decision response sets `enforcementClaim` to `none` and mode to `advisory`. A successful query does not prove that a later tool call was intercepted. | A successful query result is labelled advisory with `enforcementClaim` of `none`. Certification fails if that path is labelled runtime-enforced. Tests do not cite the product names as MCP methods. | GK-REQ-0021, GK-REQ-0029, GK-ADR-031, GK-D-PAT-001, GK-C-TOOL-001 to GK-C-TOOL-010 | GK-L-NEG-010, GK-L-TST-010 | ready to build. Product names remain proposed. |
+| GK-N-STY-007 | Reject a request whose contract version is not `0.1.0`. Do not evaluate that request as draft contract `0.1.0`. Reject a missing or invalid caller identity before the decision function runs. | An unsupported contract version is rejected and is not evaluated as `0.1.0`. An invalid identity does not produce `ALLOW`. | GK-REQ-0067, GK-D-NEG-004, GK-E-SVC-002, GK-F-CTL-001 | Draft contract negative GK-D-NEG-004, plus GK-L-TST-016 and GK-L-NEG-001 | ready to build against the draft contract. Draft artefact L has no separate identifier for the contract-version rejection. |
+
+### GK-N-EP-003 — MCP Gateway
+
+Trace: GK-REQ-0023, GK-REQ-0027, GK-REQ-0045, GK-ADR-003, GK-ADR-004, GK-ADR-008, GK-E-SVC-003, GK-B-CMP-003.
+Proving tests: GK-L-TST-003, GK-L-TST-011, GK-L-NEG-002, GK-L-NEG-007.
+
+#### GK-N-FEAT-005 — Controlled tool path
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-008 | For traffic that reaches the gateway, intercept `tools/list` and `tools/call`. Obtain the shared-engine decision before downstream execution. On `ALLOW`, forward the call with a separately managed downstream credential. On `DENY`, `QUARANTINE`, `REQUIRE_HITL`, or `INDETERMINATE`, do not call downstream. Record `gateway-enforced` and `enforcementClaim` of `controlled-path-only` only when this gateway received the call and the path is controlled. Support both MCP revisions on this path under the rules in GK-N-STY-048. | A matching allow produces downstream execution and the controlled-path label. A non-allow decision produces no downstream call. Methods outside `tools/list` and `tools/call` are not claimed as enforced. | GK-REQ-0023, GK-REQ-0045, GK-D-PAT-002, GK-D-NEG-008 | GK-L-TST-003, GK-L-TST-011, GK-L-TST-012 | ready to build for the confirmed method scope |
+| GK-N-STY-009 | Do not forward the inbound bearer token to the downstream server. On an HTTP path that uses authorization, validate that the token audience is GateKeeper. The downstream call uses a separately managed credential. | Downstream observation shows the inbound bearer token is absent. A wrong audience is denied. | GK-REQ-0143, GK-REQ-0044, GK-ADR-004, GK-C-FLOW-013 | GK-L-NEG-002, GK-L-TST-026 | ready to build for the non-passthrough rule. Token exchange remains blocked under GK-N-STY-021. |
+| GK-N-STY-048 | Make the gateway dual-era. Present one era to the client and one era to the downstream server only when both sides support a compatible revision. Do not translate a 2026-07-28 client onto a 2025-11-25 session. Do not require a 2025-11-25 client to send 2026-07-28 metadata. If the downstream server’s era cannot be determined safely, do not forward the call. Apply the Streamable HTTP and cancellation rules of the revision in use: 2026-07-28 stream close cancels the request and does not offer `Last-Event-ID` resumability; 2025-11-25 disconnection is not cancellation, and cancellation uses `notifications/cancelled`. | Era transcripts match the revision in use. An unknown downstream era produces no forwarded call. Cancellation records follow the revision under test. | GK-REQ-0153, GK-REQ-0161, GK-REQ-0162, GK-ADR-030, draft artefact C sections 6 and 8 | GK-L-TST-004, GK-L-TST-006, GK-L-TST-007, GK-L-NEG-009 | ready to build |
+
+#### GK-N-FEAT-006 — Gateway limits
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-010 | If identity, audience, scope, policy, or manifest checks cannot complete, do not call downstream. Return `INDETERMINATE` or `DENY`. | Fail-closed gateway records show no downstream call and a decision other than `ALLOW`. | GK-REQ-0098, GK-C-FLOW-012, GK-ADR-023 | GK-L-NEG-001, GK-L-TST-033 | ready to build |
+| GK-N-STY-011 | Record coverage for traffic the gateway does not receive. A direct call is denied by a downstream ACL, egress control, workload identity, or managed bridge, or it is reported as an uncovered path. The coverage report does not count that call as gateway-enforced. | Bypass test reports denial by an external control, or an uncovered path. The call is absent from the gateway-enforced count. | GK-REQ-0027, GK-ADR-008, GK-C-FLOW-018 | GK-L-NEG-007, GK-L-TST-030 | ready to build |
+| GK-N-STY-012 | Leave resources, prompts, subscriptions, and multi round-trip handling outside a claimed enforcement scope until GK-ADR-042 is approved. If the gateway offers those protocol features, record the offered behaviour for the named revision. Do not describe that behaviour as gateway-enforced. | Enforcement-scope statement limits the claim to `tools/list` and `tools/call`. Any wider claim fails certification rule GK-K-CERT-012. | GK-ADR-042, GK-K-CERT-012, GK-REQ-0153 | GK-L-TST-008 | blocked on GK-ADR-042 |
+
+### GK-N-EP-004 — Managed bridge
+
+Trace: GK-REQ-0037, GK-ADR-022, GK-E-SVC-020, GK-B-CMP-009, GK-D-PAT-003.
+Proving tests: GK-L-TST-022, GK-L-NEG-011.
+
+#### GK-N-FEAT-007 — Mediated traffic
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-013 | Mediate configured stdio, private-network, or non-MCP traffic. Apply the shared-engine decision before the mediated call proceeds. Map the mediated request to the draft GIC. Add no MCP method. Label enforcement only for traffic this bridge actually mediated on a controlled path. Keep the bridge claim separate from the gateway claim. | Mediated stdio and non-MCP calls reach the same GIC decision values as the other paths. An unmediated call is not included in that mediated success record. Certification does not treat gateway routing and the bridge as one enforcement strength. | GK-REQ-0037, GK-D-PAT-003, GK-E-SVC-020, GK-K-CERT-006 | GK-L-TST-022 | ready to build for mediation behaviour. Credential establishment remains blocked. |
+| GK-N-STY-049 | When the bridge mediates MCP stdio, use newline-delimited JSON-RPC and `notifications/cancelled`. Do not add an HTTP header layer. Do not treat HTTP authorization as the stdio credential model. | stdio transcript shows the transport rules of the named revision and no HTTP header requirement. | GK-REQ-0037, GK-REQ-0153, draft artefact C | GK-L-TST-009 | ready to build for the transport. GK-N-STY-015 remains blocked. |
+
+#### GK-N-FEAT-008 — Unmediated calls and credentials
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-014 | Detect a local call that the bridge did not mediate. Deny it by a host or bypass control, or report it as uncovered. The bridge report does not describe that call as intercepted. | Bridge certification expects denial or an uncovered-path report for the unmediated call. | GK-REQ-0037, GK-A-AC-005, GK-C-FLOW-021, GK-K-CERT-004 | GK-L-NEG-011 | ready to build |
+| GK-N-STY-015 | Establish bridge credentials for stdio and other non-HTTP paths after the credential model is approved. Until then, do not implement HTTP bearer-token rules as if stdio required them, and do not certify bridge security strength. | Credential design is approved before implementation is accepted. Adjacent secrets tests may still confirm that a retrieved secret is not logged. Those tests do not approve the bridge credential model. | GK-REQ-0037, GK-REQ-0167, GK-ADR-037, GK-E-SVC-020, GK-K-ADP-004 | Draft artefact K secrets certification tests, which do not settle GK-ADR-037 | blocked on GK-ADR-037 |
+
+### GK-N-EP-005 — REST and events
+
+Trace: GK-REQ-0038, GK-REQ-0039, GK-REQ-0060, GK-ADR-033, GK-E-SVC-017, GK-E-SVC-018, GK-E-SVC-019.
+Proving tests: GK-L-TST-018, GK-L-TST-019, GK-L-NEG-010.
+
+#### GK-N-FEAT-009 — REST decision API
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-016 | Accept the draft GIC decision request over REST and return the draft decision response. Authenticate the caller. Reject an unsupported contract version. Label the path `sdk-integrated` with `enforcementClaim` of `none`, unless a separate controlled path is the path that executed the call. An SDK is not required to obtain the decision. | A client with no GateKeeper SDK obtains a decision. The inventory label is SDK-integrated. A runtime-enforced label fails the test. | GK-REQ-0038, GK-D-PAT-004, GK-ADR-033, GK-K-CERT-007 | GK-L-TST-018, GK-L-TST-019 | ready to build against the draft contract |
+| GK-N-STY-050 | Publish an optional language SDK only as a convenience wrapper over REST and draft contract `0.1.0`. The SDK sends the same request objects and returns the same decision response. A client may skip the SDK. Do not mandate an SDK language. An interoperability claim cites the official SDK and the revision actually tested. Java remains Tier 2. A Java 2026-07-28 claim cites the tested SDK version and the limits in draft artefact K. | Governance succeeds with the SDK absent. Any published SDK compatibility row names the revision and SDK version that were tested. No client is required to adopt the SDK. | GK-REQ-0038, GK-ADR-033, GK-E-SVC-018, GK-K section 5.1 | GK-L-TST-018, GK-L-TST-020, GK-L-TST-021 | ready to build as an optional package. No SDK language is mandatory. |
+
+#### GK-N-FEAT-010 — Event and webhook telemetry
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-017 | Publish lifecycle, decision, approval, policy, and incident events. Each event carries a correlation identifier and an event identifier. Label the path `observability-only` with `enforcementClaim` of `none`. Store a missing prior decision as a missing decision. Do not store it as `ALLOW`. | Event records are labelled observability-only. A missing decision is not stored as `ALLOW`. A runtime-prevention label fails the test. | GK-REQ-0039, GK-D-PAT-005, GK-A-AC-007 | GK-A-AC-007, GK-L-NEG-010 | ready to build |
+| GK-N-STY-018 | Enforce the telemetry-only duration once the time limit is set. Until then, telemetry-only remains transitional and is not a steady production state, and no duration is written into acceptance. | Duration acceptance can run only after the limit exists. | GK-REQ-0039, GK-ADR-043, GK-A-AC-009 | GK-A-AC-009 | blocked on the unset telemetry time limit |
+
+### GK-N-EP-006 — Identity
+
+Trace: GK-REQ-0074, GK-REQ-0061, GK-ADR-004, GK-ADR-011, GK-E-SVC-004, GK-F-CTL-001.
+Proving tests: GK-L-TST-016, GK-L-NEG-002, GK-L-NEG-008.
+
+#### GK-N-FEAT-011 — Tenant-scoped identity
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-019 | Validate human, agent, client, server, and workload identity. Bind each identity to a tenant. Carry tenant, human subject where applicable, agent identity, client identity, workload identity, delegated authority, and authentication context in the draft principal. Reject a missing or invalid identity. Deny use of one tenant’s identity against another tenant’s records. | Identity failure produces `INDETERMINATE` or `DENY`. Cross-tenant identity use is denied. | GK-REQ-0074, GK-REQ-0061, GK-F-CTL-001, GK-ADR-011 | GK-L-TST-016, GK-L-NEG-001, GK-L-NEG-008 | ready to build |
+
+#### GK-N-FEAT-012 — Downstream credentials
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-020 | On a controlled path, obtain the downstream credential from a separately managed secret reference. Do not place the secret value in the GIC, in default evidence, or in configuration files. A retrieval failure fails the dependent check closed. | Non-passthrough test passes. Secret value is absent from logs and default evidence. Retrieval failure does not produce `ALLOW`. | GK-ADR-004, GK-REQ-0196, GK-K-ADP-004 | GK-L-NEG-002, draft artefact K secrets certification tests | ready to build for the non-passthrough and secret-reference rules. Key ownership remains open and is not selected here. |
+| GK-N-STY-021 | Implement the approved token exchange and proof-of-possession mechanism after GK-ADR-041 is approved. Until then, keep non-passthrough and do not name an exchange protocol as selected. | Exchange tests cite the approved mechanism. | GK-REQ-0144, GK-REQ-0044, GK-ADR-041, GK-K-ADP-001 | No exchange test is final while GK-ADR-041 remains proposed. GK-L-NEG-002 still proves non-passthrough. | blocked on GK-ADR-041 |
+
+### GK-N-EP-007 — Policy
+
+Trace: GK-REQ-0082, GK-REQ-0099, GK-ADR-005, GK-ADR-018, GK-E-SVC-006, GK-E-SVC-007, GK-E-SVC-016, GK-F-CTL-002.
+Proving tests: GK-L-TST-013, GK-L-TST-014, GK-L-TST-036.
+
+#### GK-N-FEAT-013 — Deterministic policy
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-022 | Evaluate deterministic policy for the final allow, deny, HITL, quarantine, or indeterminate result. A mandatory rule overrides a risk score. An LLM recommendation that disagrees with policy does not change the privileged result. Record the policy version on the decision. | Policy-correctness records show the mandatory rule and the policy version. The LLM record is advice. | GK-REQ-0082, GK-REQ-0086, GK-ADR-005, GK-F-NEG-003, GK-F-NEG-004 | GK-L-TST-013, GK-L-TST-014 | ready to build. Engine-specific syntax stays blocked under GK-N-STY-003. |
+
+#### GK-N-FEAT-014 — Signed bundles
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-023 | Publish a signed, versioned policy and manifest bundle. An enforcement point activates the bundle only after signature and version checks pass. A failed check leaves the previous valid bundle in use only while that previous bundle’s own checks pass. A call does not proceed on an unverified bundle. After activation, decisions use the new policy version. | Activation record shows the failed bundle was not activated. A later decision cites the activated version. | GK-REQ-0099, GK-ADR-018, GK-E-SVC-016 | GK-L-TST-015, GK-L-TST-036 | ready to build |
+| GK-N-STY-024 | Continue a disconnected enforcement point on the last trusted revocation information only after the offline revocation design is approved. Until then, fail closed when bundle status or revocation status cannot be established. Do not state a disconnected duration. | Offline revocation acceptance waits for GK-ADR-040. A network-interruption test can still show that an unknown status does not produce `ALLOW`. | GK-REQ-0197, GK-ADR-040, GK-ADR-023, draft artefact I section 4 | GK-L-TST-035 | blocked on GK-ADR-040 |
+
+### GK-N-EP-008 — Risk
+
+Trace: GK-REQ-0084, GK-REQ-0086, GK-E-SVC-008, GK-F-CTL-003.
+Proving tests: GK-L-TST-013, GK-L-TST-045.
+
+#### GK-N-FEAT-015 — Contextual risk
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-025 | Assess contextual risk from the draft request context and attach the assessment to the decision. Configurable weights may route a higher-risk action to review. A mandatory rule wins over the score. The score is recorded and is not the only input. | Routing record shows the review path for the higher-risk case. A prohibited action is denied even when the score is lower. | GK-REQ-0084, GK-REQ-0086, GK-F-CTL-003 | GK-L-TST-013, GK-L-TST-045 | ready to build. Numeric risk thresholds that would encode the enforcement threshold are not invented. |
+
+### GK-N-EP-009 — Manifests
+
+Trace: GK-REQ-0087, GK-REQ-0110, GK-REQ-0111, GK-REQ-0112, GK-ADR-007, GK-E-SVC-009, GK-F-CTL-004.
+Proving tests: registry field review from GK-REQ-0087, GK-L-TST-029, GK-L-NEG-004.
+
+#### GK-N-FEAT-016 — Registry and runtime comparison
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-026 | Store a versioned tool baseline for each registered server and tool: server identity, publisher or source provenance, tool name, description, input schema, output schema where present, annotations, declared behaviour, version, permissions, risk classification, and approval history. Store a digest reference with `algorithmStatus` and `canonicalisationRule` set to `proposed`. Treat annotations as untrusted unless they come from a trusted server. | Registry field review finds those fields. The stored digest is not described as an approved algorithm. | GK-REQ-0087, GK-F-CTL-004, draft artefact G | Registry field review named by GK-REQ-0087 | ready to build for stored fields. Digest computation remains blocked. |
+| GK-N-STY-027 | On a controlled path, compare the tool definition used at invocation with the approved baseline. A mismatch does not execute the tool. Record a digest match, when one exists, as integrity against the baseline. A match does not certify that the tool is safe. | Mismatch produces denial or quarantine and no execution. Certification review rejects a hash match offered as safety proof. | GK-REQ-0111, GK-REQ-0112, GK-ADR-007, GK-C-FLOW-016 | GK-L-NEG-004, GK-L-TST-029 | ready to build for the mismatch rule. Named digest acceptance stays blocked. |
+| GK-N-STY-028 | Compute the approved manifest digest after canonicalisation and the algorithm are chosen. The digest covers server identity, tool name, description, input schema, output schema where present, annotations, declared permissions, and manifest version. Include key-reorder stability. | Digest tests in GK-L-DIG pass only after approval. | GK-REQ-0110, GK-ADR-038, draft artefact D section 5 | GK-L-DIG-005, GK-L-DIG-007 | blocked on GK-ADR-038 |
+
+### GK-N-EP-010 — HITL
+
+Trace: GK-REQ-0105, GK-REQ-0106, GK-REQ-0107, GK-REQ-0108, GK-ADR-006, GK-E-SVC-010, GK-F-CTL-005.
+Proving tests: GK-L-TST-046, GK-L-TST-047, GK-L-NEG-003.
+
+#### GK-N-FEAT-017 — Transaction-bound approval
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-029 | Bind an approval to approval identifier, agent, user or delegation context, tool, target, operation, policy version, risk assessment, expiry, execution window, approver identity, authority, decision, rationale, replay protection, and transaction. On a controlled path, pause before downstream `tools/call` until a valid approval exists. Record maker-checker, escalation, delegation, and revocation on the approval. Product HITL is a GateKeeper approval record. It is not MCP elicitation. | Pause record shows no downstream call before the bound approval. An expired or revoked approval does not authorise execution. | GK-REQ-0105, GK-REQ-0106, GK-REQ-0108, GK-C-FLOW-014 | GK-L-TST-027, GK-L-TST-046, GK-L-TST-047 | ready to build for the binding fields that do not need the digest algorithm. Parameter-digest binding remains blocked. |
+| GK-N-STY-030 | Invalidate an approval when a bound parameter or bound context changes. Set approval status to `invalidated`. The changed call does not execute under the old approval. This story proves the invalidation rule. It does not approve a named hash. | Invalidation record shows the old approval was not reused. | GK-REQ-0107, GK-ADR-006, GK-C-FLOW-015, GK-D-NEG-003 | GK-L-NEG-003 | ready to build for the invalidation rule |
+| GK-N-STY-031 | Bind approval to the approved parameter digest and reject a null digest. The parameter digest covers the fields named in draft artefact D. Approval binding and enforcement use the same canonical form. | Digest binding tests become final only after the algorithm is chosen. A null digest is already rejected by the draft contract rule, and that rejection does not select the algorithm. | GK-REQ-0105, GK-D-NEG-009, GK-ADR-038 | GK-L-DIG-002, GK-L-DIG-003, GK-L-DIG-004 | blocked on GK-ADR-038 |
+
+### GK-N-EP-011 — Data governance
+
+Trace: GK-REQ-0097, GK-REQ-0064, GK-REQ-0196, GK-ADR-014, GK-E-SVC-011, GK-F-CTL-006.
+Proving tests: GK-L-TST-012, GK-F-NEG-009, draft artefact K DLP certification tests.
+
+#### GK-N-FEAT-018 — Classification and egress
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-032 | On a controlled path, evaluate data classification, sensitivity labels, data-flow direction, and egress before execution. Read those fields from the draft GIC data context. A missing required data context returns `INDETERMINATE` or `DENY`. A prohibited egress or restricted-data action is denied. Default evidence omits sensitive payloads. A DLP product is optional. DLP unavailability does not default a mandatory data check to `ALLOW`. | Data-context negative record shows the decision is not `ALLOW`. A prohibited egress case on a controlled path is denied. A DLP finding on a query or telemetry path is not labelled runtime prevention. | GK-REQ-0097, GK-REQ-0064, GK-F-CTL-006, GK-F-NEG-009, GK-K-ADP-006 | GK-L-TST-012, GK-F-NEG-009, draft artefact K DLP certification tests | ready to build for classification and egress checks. Residency region rules remain blocked. |
+| GK-N-STY-033 | Apply residency rules to a named region set for control-plane metadata and evidence. Region selection is allowed by the baseline. No region is named in this backlog. | Residency acceptance cannot pass until regions are chosen. | GK-G-OPEN-003, GK-REQ-0196 | Residency review after regions are named. No region test is final while GK-G-OPEN-003 is open. | blocked on residency |
+
+### GK-N-EP-012 — Assurance
+
+Trace: GK-REQ-0129, GK-REQ-0130, GK-REQ-0113, GK-ADR-025, GK-E-SVC-012, GK-F-CTL-007.
+Proving tests: GK-L-TST-049, GK-A-AC-026.
+
+#### GK-N-FEAT-019 — Minimum behaviour assurance
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-034 | Keep an approved behaviour baseline for each agent: business purpose, model or provider metadata where available, tools, permissions, data categories, autonomy, and expected execution patterns. Detect an unapproved tool, a new server connection, a manifest change, or a permission change, and record a defined response. Advanced analytics are optional and do not remove this baseline. A detection on an uncontrolled path is reported. It is not described as stopped unless a controlled path or bypass control actually stopped it. | Drift test produces an assurance finding for the unapproved tool or the changed manifest or permission. The test passes when optional analytics are absent. | GK-REQ-0113, GK-REQ-0129, GK-REQ-0130, GK-A-AC-026, GK-ADR-025 | GK-L-TST-049, GK-A-AC-026 | ready to build |
+
+### GK-N-EP-013 — Evidence
+
+Trace: GK-REQ-0124, GK-REQ-0125, GK-REQ-0126, GK-REQ-0128, GK-ADR-014, GK-ADR-024, GK-E-SVC-013, GK-E-SVC-014, draft artefact G.
+Proving tests: GK-L-TST-043, GK-L-TST-048, GK-L-NEG-005, GK-L-NEG-006.
+
+#### GK-N-FEAT-020 — Capture and integrity
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-035 | Capture request, decision, approval, execution, and verification references, timestamps, outcome status, and integrity metadata for traffic the path handled. Default evidence omits full prompts and payloads. Store tenant scope on every evidence record. | Minimisation sample contains no complete prompt or sensitive payload. A governed call on a controlled path has request, decision, and execution references. | GK-REQ-0065, GK-REQ-0124, GK-ADR-014, draft artefact G section 5 | GK-L-TST-043, GK-L-TST-048 | ready to build |
+| GK-N-STY-036 | Hash-chain events and sign checkpoints so an independent verifier can check the chain. Store chain fields. If a record is altered, set integrity state to `tamper-detected` and leave history unchanged. The chain digest algorithm is not selected. Stored fields may exist while GK-ADR-038 remains proposed. A pass that treats the algorithm as approved fails. | Tamper test produces an independent verification failure. History is not rewritten. Algorithm-specific chain proof stays open. | GK-REQ-0124, GK-REQ-0125, GK-ADR-024, GK-G-FAIL-002, GK-G-FAIL-007, GK-G-OPEN-005 | GK-L-TST-039, GK-L-TST-040, GK-L-NEG-005 | ready to build for capture of chain fields and tamper reporting. Final digest proof remains blocked on GK-ADR-038. |
+| GK-N-STY-037 | If required evidence handoff fails, set outcome status to `evidence-handoff-failed` and do not report successful governed execution. Retry with the same event identifier. | Handoff-failure record shows the failed outcome and no successful governed execution. | GK-REQ-0124, GK-C-FLOW-017, GK-D-NEG-005 | GK-L-TST-041, GK-L-NEG-006 | ready to build for the failure rule. The custody acknowledgement point remains blocked. |
+
+#### GK-N-FEAT-021 — Custody, retention, and keys
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-038 | Place custody behind a boundary the producing runtime cannot rewrite, and define the acknowledgement point after which an acknowledged event is not lost. Until GK-ADR-032 is approved, do not lock the custody split or the acknowledgement point. | Custody and durability tests become final after the custody decision. GK-L-TST-042 records that the acknowledgement point remains proposed. | GK-REQ-0128, GK-ADR-032, GK-E-SVC-014 | GK-L-TST-038, GK-L-TST-042 | blocked on GK-ADR-032 |
+| GK-N-STY-039 | Apply retention periods, key ownership, and residency to evidence stores. Encryption and a retention lock remain required. The period, the owner, and the region are not chosen in this backlog. A deployment that cannot retention-lock evidence is not described as meeting the evidence requirement. | Duration, owner, and region acceptance cannot pass while those inputs are open. The retention-lock claim can still be reviewed. | GK-REQ-0126, GK-G-OPEN-001, GK-G-OPEN-002, GK-G-OPEN-003 | GK-L-TST-044 for the lock claim only | blocked on retention, key ownership, and residency |
+
+### GK-N-EP-014 — Inventory
+
+Trace: GK-REQ-0025, GK-REQ-0026, GK-ADR-021, GK-E-SVC-005, GK-B-CMP-013.
+Proving tests: GK-L-TST-051, GK-A-AC-002.
+
+#### GK-N-FEAT-022 — Mode and coverage register
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-040 | Record each onboarded path with exactly one of `advisory`, `sdk-integrated`, `gateway-enforced`, or `observability-only`, plus the integration pattern and uncovered paths. Observability-only remains its own mode. A path is `gateway-enforced` only when the execution path is controlled. | Inventory extract shows one mode per path. Observability-only is present and is not collapsed into advisory. | GK-REQ-0025, GK-A-AC-002, GK-ADR-021 | GK-L-TST-051, GK-A-AC-002 | ready to build |
+| GK-N-STY-041 | Classify a named production action, data class, or autonomy level as requiring or not requiring a controlled path. Do not invent the threshold. | Classification cannot pass until the threshold exists. | GK-REQ-0169, GK-ADR-036, GK-A-AC-010 | GK-A-AC-010 | blocked on the enforcement threshold |
+
+### GK-N-EP-015 — Enterprise adapters
+
+Trace: GK-REQ-0115, GK-REQ-0116, GK-ADR-016, GK-E-SVC-021, draft artefact K.
+Proving tests: GK-L-TST-024, draft artefact K adapter certification tests.
+
+#### GK-N-FEAT-023 — Optional adapter contracts
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-042 | Provide optional adapters for identity, SIEM, ITSM, secrets, GRC, and DLP. Use least-privilege, tenant-scoped credentials. Map each adapter to the draft GIC. Do not require a named vendor product. Basic governance succeeds when a vendor adapter is absent. Adapter success is not runtime enforcement. | Governance works with the vendor adapter absent. Each adapter record carries `enforcementClaim` of `none`. | GK-REQ-0115, GK-REQ-0116, GK-ADR-016, GK-K-ADP-001 to GK-K-ADP-006, GK-K-CERT-008 | GK-L-TST-024 | ready to build |
+| GK-N-STY-043 | Record adapter or webhook delivery failure. Leave the original decision unchanged. A SIEM alert, an ITSM approval state, or a GRC acceptance does not change a decision to `ALLOW` and does not certify an asset. Do not log secret values. | SIEM certification shows receipt or a recorded delivery failure, and the decision is unchanged. Secrets certification shows the secret value is absent from logs. | GK-REQ-0116, GK-E-NEG-015, GK-ADR-019, GK-K-ADP-002, GK-K-ADP-003, GK-K-ADP-004, GK-K-ADP-005 | Draft artefact K certification tests for SIEM delivery failure, ITSM unavailability, secrets non-logging, and GRC unavailability | ready to build |
+
+### GK-N-EP-016 — Deployment patterns
+
+Trace: GK-REQ-0008, GK-REQ-0049, GK-ADR-026, GK-ADR-029, GK-ADR-039, GK-E-DU-001 to GK-E-DU-003, draft artefact I.
+Proving tests: GK-L-TST-023, GK-A-AC-021, GK-L-TST-035.
+
+#### GK-N-FEAT-024 — Deployable packages
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-044 | Package the control plane, the gateway, and the bridge so they can be deployed independently. Support container, Kubernetes, and VM placement, and a desktop or on-premises host for the bridge. Kubernetes is a supported option. A client without Kubernetes uses the container or VM package. A starter deployment with no gateway is not runtime-enforced. Pod, node, and VM logs are not the evidence store. | Deployment review shows the placement options and no Kubernetes requirement. Starter profile GK-I-PRF-001 is not labelled gateway-enforced. | GK-REQ-0008, GK-ADR-026, GK-ADR-029, GK-I-PAT-005, GK-I-PAT-006, GK-I-PRF-001 | GK-L-TST-023, GK-A-AC-021 | ready to build |
+| GK-N-STY-045 | For SaaS and public-cloud hosting, client-side components use outbound connectivity to the control plane. Inbound internet access into the client network is not required. A SaaS control plane with no customer-side enforcement point is not gateway enforcement of client tool traffic. | Hosting record labels a SaaS-only starter as not gateway-enforced. | GK-REQ-0008, GK-REQ-0193, GK-ADR-039, GK-I-HST-001, GK-I-PAT-001 | GK-L-TST-023, GK-A-AC-021 | ready to build |
+| GK-N-STY-052 | Support private cloud, hybrid, on-premises, restricted-network, and multi-region placement as draft artefact I patterns GK-I-PAT-002, GK-I-PAT-003, GK-I-PAT-004, GK-I-PAT-007, and GK-I-PAT-008. Each pattern uses the same contracts. A site or region that cannot complete a mandatory check fails closed for its controlled path. Placement does not create an estate-wide enforcement claim. No region is named. Offline revocation duration stays unset. | Hosting review covers each named pattern. A failed site or region does not receive `ALLOW` because another site or region succeeded. Residency naming stays open. | GK-REQ-0008, GK-I-PAT-002, GK-I-PAT-003, GK-I-PAT-004, GK-I-PAT-007, GK-I-PAT-008 | GK-L-TST-023, GK-L-TST-035 | ready to build for placement and fail-closed behaviour. GK-N-STY-024 and GK-N-STY-033 remain blocked. |
+
+#### GK-N-FEAT-025 — Capacity and disconnected operation
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-046 | Size and load-test gateway, policy, and evidence services against stated workload inputs and the unvalidated planning targets in draft artefact J. Do not invent throughput, concurrency, tenant count, payload size, evidence volume, instance capacity, HITL volume, or query volume. | Load tests remain blocked until GK-J-CAP-001 to GK-J-CAP-009 have the missing inputs. | GK-REQ-0157, GK-J-CAP-001 to GK-J-CAP-009, GK-J-SLO-001 to GK-J-SLO-006 | GK-L-LOAD-001 to GK-L-LOAD-006 | blocked on missing capacity inputs |
+
+### GK-N-EP-017 — Certification
+
+Trace: GK-REQ-0153, GK-REQ-0201, GK-ADR-019, GK-ADR-022, draft artefacts K and L.
+Proving tests: GK-L-NEG-010, GK-L-NEG-011, GK-K-CERT-001 to GK-K-CERT-012.
+
+#### GK-N-FEAT-026 — Certification execution
+
+| Story | Build intent | Acceptance | Trace | Test | Status |
+| --- | --- | --- | --- | --- | --- |
+| GK-N-STY-047 | Run certification for each pattern by independent quality engineering. Record pattern, mode, contract version, uncovered paths, and, where MCP is used, the protocol revision and the SDK revision actually tested. Fail a claim of universal interception. Fail a runtime-enforced label on a query, SDK, or telemetry path. Include the unmediated bridge call. Do not certify gateway-routed MCP and a managed bridge as one enforcement strength. Do not claim a method outside `tools/list` and `tools/call` as enforced. A hash match is not tool-safety certification. No certification has been run. | Certification rules GK-K-CERT-001 to GK-K-CERT-012 pass for the pattern under test. Protocol conformance for the named MCP revision passes where the pattern uses MCP. | GK-REQ-0153, GK-REQ-0201, GK-ADR-019, GK-ADR-022, GK-K-CERT-001 to GK-K-CERT-012 | GK-L-TST-001, GK-L-TST-005, GK-L-NEG-010, GK-L-NEG-011, GK-L-TST-010 | ready to build as a test activity. Blocked stories stay outside a passed certification claim. |
+
+---
+
+## 3. Dependencies
+
+| Dependency | Affects | Status |
+| --- | --- | --- |
+| Draft contract `0.1.0` | GK-N-STY-001, GK-N-STY-006, GK-N-STY-007, GK-N-STY-016, GK-N-STY-035, GK-N-STY-050 | Draft. Not approved. |
+| GK-N-STY-001 shared decision | Gateway, bridge, REST, HITL, and evidence stories | Required before those paths can return a decision. |
+| GK-N-STY-004 and GK-N-STY-005 | GK-N-STY-006, GK-N-STY-048 | Dual-era server behaviour before query tools and gateway era handling. |
+| GK-N-STY-019 | GK-N-STY-008, GK-N-STY-010, GK-N-STY-016 | Identity before a controlled or REST decision. |
+| GK-N-STY-023 | GK-N-STY-008, GK-N-STY-013 | Activated bundle before local enforcement. |
+| GK-N-STY-027 | GK-N-STY-008, GK-N-STY-013 | Manifest comparison on a controlled path. |
+| GK-N-STY-029 and GK-N-STY-030 | GK-N-STY-008 when the decision is `REQUIRE_HITL` | Pause and invalidation before execution. |
+| GK-N-STY-035 and GK-N-STY-037 | Controlled-path completion stories | Evidence capture and handoff-failure rule. Custody acknowledgement stays blocked. |
+| GK-ADR-027 | All build stories | Core language and stack unselected. Stories do not name a core language. |
+| GK-ADR-035 | GK-N-STY-003 | Blocked for engine-specific build. |
+| GK-ADR-036 | GK-N-STY-041 | Blocked. |
+| GK-ADR-037 | GK-N-STY-015 | Blocked. |
+| GK-ADR-038 | GK-N-STY-028, GK-N-STY-031, and final digest proof for GK-N-STY-036 | Blocked for algorithm-specific acceptance. |
+| GK-ADR-040 | GK-N-STY-024 | Blocked. |
+| GK-ADR-041 | GK-N-STY-021 | Blocked. |
+| GK-ADR-042 | GK-N-STY-012, and any wider claim in GK-N-STY-047 | Blocked. |
+| GK-ADR-032 | GK-N-STY-038 | Blocked. |
+| Telemetry time limit | GK-N-STY-018 | Blocked. |
+| Retention, key ownership, residency | GK-N-STY-033, GK-N-STY-039 | Blocked. |
+| Capacity inputs | GK-N-STY-046 | Blocked. |
+| Programme gates in draft artefact M | Release of completed stories | GK-M-GATE-001 to GK-M-GATE-010 have not passed. |
+
+---
+
+## 4. Open questions, risks, and approval gate
+
+| ID | Question |
+| --- | --- |
+| GK-N-OQ-001 | Select the core stack, if a stack must be named before build. GK-ADR-027 leaves it unselected. |
+| GK-N-OQ-002 | Approve the blocked decisions and missing inputs listed in section 3. |
+| GK-N-OQ-003 | Approve product tool names before they are treated as locked interface names. |
+| GK-N-OQ-004 | Approve draft artefacts B through M before this backlog is treated as an approved build baseline. |
+| GK-N-OQ-005 | Draft artefact L has no dedicated identifier for unsupported contract-version rejection. GK-N-STY-007 uses GK-D-NEG-004 until a test identifier is added to the test strategy. |
+
+| Risk | Why it remains |
+| --- | --- |
+| A blocked story is built by inventing the missing decision | Blocked status is explicit. Definition of Done rejects that completion. |
+| A query, SDK, or telemetry story is marked runtime-enforced | Definition of Done requires the honest label. |
+| An MCP story invents a method or applies one era’s session rules to the other | Definition of Done requires protocol conformance for both revisions. |
+| Core language is read as a client mandate | The core stack is unselected and is not a client requirement. |
+| Gateway and bridge are certified as one enforcement strength | GK-N-STY-047 and GK-K-CERT-006 require separate claims. |
+| Digest fields are treated as an approved algorithm | GK-N-STY-028, GK-N-STY-031, and final proof for GK-N-STY-036 stay blocked. |
+
+**Gate:** Artefact N approval.
+**Approver:** Engineering lead, with quality engineering and enterprise architect concurrence.
+**Exit criteria:** Epics, features, stories, dependencies, acceptance criteria, and Definition of Done are present. Every required area is covered. Each epic and story traces to a requirement, an artefact identifier, and a test. Blocked items remain blocked. Definition of Done includes honest labels, fail-closed tests, evidence integrity, and MCP conformance where the story touches MCP. No code, no client mandate, and no invented MCP method.
+**Current state:** Draft. Gate not passed.
+**Next artefact after this gate:** O. Not produced in this task.
+
+---
+
+## 5. Decisions left unlocked
+
+GK-ADR-032, GK-ADR-035, GK-ADR-036, GK-ADR-037, GK-ADR-038, GK-ADR-040, GK-ADR-041, and GK-ADR-042 remain proposed. Retention, key ownership, residency, telemetry time limit, capacity inputs, and the core stack remain open. Earlier draft artefacts are not approved.
