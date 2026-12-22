@@ -1,7 +1,7 @@
 # Artefact L — Test Strategy
 
 **Product:** GateKeeper.AI
-**Document status:** Draft for artefact L approval. Not an approved test strategy.
+**Document status:** Approved on 22 December 2026 by Sagar Chitre. Approval of this artefact does not close its open queries.
 **Date:** 22 December 2026
 **Requirements baseline:** Approved on 22 December 2026 by the enterprise architect, Sagar Chitre.
 **Inputs:**
@@ -20,7 +20,7 @@
 - `/cursor/stores/bc-9c84182a-9c76-4cf9-8b66-d3e064b25399/docs/artefact-k-integration-certification.md`
 - `/cursor/stores/bc-9c84182a-9c76-4cf9-8b66-d3e064b25399/docs/architecture-and-contract-consistency.md`
 
-**Draft status of inputs:** Earlier artefacts remain drafts. This artefact uses them and does not treat them as approved.
+**Status of inputs:** Artefacts used as inputs were approved by Sagar Chitre on 22 December 2026. Approval of those artefacts does not close their open queries.
 **This artefact does not produce artefacts M–Q or implementation code.**
 **This artefact does not contain exploit code.** Security tests state the expected denial or uncovered-path result.
 
@@ -38,17 +38,17 @@ Binding constraints:
 - No MCP method is invented. Illustrative product tool names are not protocol methods. GK-ADR-031, GK-A-AC-020.
 - A test must not pass a claim of runtime enforcement for a query, SDK, or telemetry path. GK-ADR-021.
 - Bridge tests include an unmediated call. The expected result is denial or an uncovered-path report. GK-A-AC-005.
-- Load tests may compare results with the unvalidated planning targets in draft artefact J. They do not invent capacity numbers. A missing workload input blocks the load test.
+- Load tests may compare results with the unvalidated planning targets in artefact J. They do not invent capacity numbers. A missing workload input blocks the load test.
 - On 22 December 2026 Sagar Chitre chose that coverage evidence-record uses the artefact D evidence-reference fields. The concrete canonical form version `0.1.0` is published for the named parameter-binding, manifest-baseline, and evidence-record fields. Evidence-record members, named as artefact D already names the evidence-reference fields: requestRef; decisionRef; approvalRef; executionRef; verificationRef; requestedAt; decidedAt; approvedAt; executedAt; outcomeStatus; recordDigest; chainRef; custodyAcknowledged. RFC 8785, SHA-256, and HMAC-SHA-256 stay chosen. The HMAC key stays unnamed. The published lists cover every named coverage. GK-ADR-038 is approved by Sagar Chitre on 22 December 2026. That approval does not approve any artefact. Digest tests may use the published concrete canonical form. The HMAC key stays unnamed.
 - Quality engineering and certification stay independent of the teams that build the controls. GK-REQ-0201.
-- GK-ADR-032 is approved. That approval does not approve this artefact. GK-ADR-036 is approved and does not approve this artefact. GK-ADR-037 is approved and does not approve this artefact. Bridge tests still include an unmediated call. Bridge credential model, process supervision, and failure behaviour stay to be designed. Credentials are not invented. GK-ADR-040 is approved by Sagar Chitre on 22 December 2026 and does not approve this artefact. The exact offline revocation channel stays undesigned. GK-ADR-035 is approved by Sagar Chitre on 22 December 2026. That approval does not approve this artefact. On 22 December 2026 Sagar Chitre selected OPA/Rego. Cedar is not selected. The selected policy ownership, testing, and approval model is: the platform operator authors, tests, and publishes after the risk owner approves. GK-ADR-038 is approved by Sagar Chitre on 22 December 2026. GK-ADR-041 is approved by Sagar Chitre on 22 December 2026 and does not approve this artefact. On 22 December 2026 Sagar Chitre chose that coverage evidence-record uses the artefact D evidence-reference fields. The concrete canonical form version `0.1.0` is published for the named parameter-binding, manifest-baseline, and evidence-record fields. Evidence-record members, named as artefact D already names the evidence-reference fields: requestRef; decisionRef; approvalRef; executionRef; verificationRef; requestedAt; decidedAt; approvedAt; executedAt; outcomeStatus; recordDigest; chainRef; custodyAcknowledged. RFC 8785, SHA-256, and HMAC-SHA-256 stay chosen. The HMAC key stays unnamed. The published lists cover every named coverage. GK-ADR-038 is approved by Sagar Chitre on 22 December 2026. That approval does not approve any artefact. GK-ADR-042 is approved by Sagar Chitre on 22 December 2026. The published operation list is approved: in scope on both MCP 2026-07-28 and legacy 2025-11-25 are `tools/list` and `tools/call`, including baseline comparison, for traffic through the gateway or the bridge; out of scope and not enforced, as published in artefact C. That approval does not approve artefact C. On 22 December 2026 Sagar Chitre approved GK-ADR-044. A protocol-valid out-of-scope method is rejected by the gateway. It is not forwarded. The error code for that rejection stays unnamed until a citation names one. The exchange is not described as enforced. The unknown-method rule stays separate from this rejection. The 2026-07-28 unknown-method response is not applied to this out-of-scope case and is not copied onto 2025-11-25. The 2025-11-25 unknown-method code stays unnamed. The credential rules are approved. On 22 December 2026 Sagar Chitre chose MCP Bearer for the HTTP hop and RFC 8693 for downstream exchange. Proof-of-possession is not applicable to that named bearer credential type. DPoP and mutual TLS are not required. RFC 6750 and RFC 8693 are the cited mechanisms. On 22 December 2026 Sagar Chitre named the stdio or bridge credential type Environment-retrieved stdio credential. This name is Sagar Chitre's choice. MCP says STDIO implementations should retrieve credentials from the environment and does not itself name this type. Proof-of-possession is not applicable to this named type. The HTTP hop stays MCP Bearer. Proof-of-possession is not applicable to that bearer credential type. Downstream exchange stays RFC 8693. GK-ADR-041 is approved by Sagar Chitre on 22 December 2026. That approval does not approve artefact F. Artefact F stays unapproved.
+- GK-ADR-032 is approved. That approval does not approve this artefact. GK-ADR-036 is approved and does not approve this artefact. GK-ADR-037 is approved and does not approve this artefact. Bridge tests still include an unmediated call. Bridge credential model, process supervision, and failure behaviour stay to be designed. Credentials are not invented. GK-ADR-040 is approved by Sagar Chitre on 22 December 2026 and does not approve this artefact. The exact offline revocation channel stays undesigned. GK-ADR-035 is approved by Sagar Chitre on 22 December 2026. That approval does not approve this artefact. On 22 December 2026 Sagar Chitre selected OPA/Rego. Cedar is not selected. The selected policy ownership, testing, and approval model is: the platform operator authors, tests, and publishes after the risk owner approves. GK-ADR-038 is approved by Sagar Chitre on 22 December 2026. GK-ADR-041 is approved by Sagar Chitre on 22 December 2026 and does not approve this artefact. On 22 December 2026 Sagar Chitre chose that coverage evidence-record uses the artefact D evidence-reference fields. The concrete canonical form version `0.1.0` is published for the named parameter-binding, manifest-baseline, and evidence-record fields. Evidence-record members, named as artefact D already names the evidence-reference fields: requestRef; decisionRef; approvalRef; executionRef; verificationRef; requestedAt; decidedAt; approvedAt; executedAt; outcomeStatus; recordDigest; chainRef; custodyAcknowledged. RFC 8785, SHA-256, and HMAC-SHA-256 stay chosen. The HMAC key stays unnamed. The published lists cover every named coverage. GK-ADR-038 is approved by Sagar Chitre on 22 December 2026. That approval does not approve any artefact. GK-ADR-042 is approved by Sagar Chitre on 22 December 2026. The published operation list is approved: in scope on both MCP 2026-07-28 and legacy 2025-11-25 are `tools/list` and `tools/call`, including baseline comparison, for traffic through the gateway or the bridge; out of scope and not enforced, as published in artefact C. That approval does not approve artefact C. On 22 December 2026 Sagar Chitre approved GK-ADR-044. A protocol-valid out-of-scope method is rejected by the gateway. It is not forwarded. The error code for that rejection stays unnamed until a citation names one. The exchange is not described as enforced. The unknown-method rule stays separate from this rejection. The 2026-07-28 unknown-method response is not applied to this out-of-scope case and is not copied onto 2025-11-25. The 2025-11-25 unknown-method code stays unnamed. The credential rules are approved. On 22 December 2026 Sagar Chitre chose MCP Bearer for the HTTP hop and RFC 8693 for downstream exchange. Proof-of-possession is not applicable to that named bearer credential type. DPoP and mutual TLS are not required. RFC 6750 and RFC 8693 are the cited mechanisms. On 22 December 2026 Sagar Chitre named the stdio or bridge credential type Environment-retrieved stdio credential. This name is Sagar Chitre's choice. MCP says STDIO implementations should retrieve credentials from the environment and does not itself name this type. Proof-of-possession is not applicable to this named type. The HTTP hop stays MCP Bearer. Proof-of-possession is not applicable to that bearer credential type. Downstream exchange stays RFC 8693. GK-ADR-041 is approved by Sagar Chitre on 22 December 2026. That approval does not approve artefact F. Artefact F is approved. Approval of artefact F does not close its open queries.
 - Privileged production actions must use a controlled path. The starter privileged-action catalogue is approved. Tests that were blocked only on that catalogue can use the approved classes. Further action names are not invented. The telemetry time limit stays open. Tests that need the time limit stay blocked.
 - No client language, framework, model provider, cloud, agent architecture, or deployment model is mandatory.
 - Retention periods are not invented.
 
 **Test area count:** 8.
 
-A pass produces the evidence named for that test. A draft artefact is not itself pass evidence.
+A pass produces the evidence named for that test. An approved artefact is not itself pass evidence.
 
 ---
 
@@ -60,15 +60,15 @@ Conformance is run separately for each supported revision. Session tests apply t
 
 | ID | Test | Expected result | Trace | Pass evidence |
 | --- | --- | --- | --- | --- |
-| GK-L-TST-001 | 2026-07-28 version handling | Server implements `server/discover`. Unsupported version returns `UnsupportedProtocolVersionError`. No `initialize` handshake is required. | GK-A-AC-019, draft artefact C section 6.1 | Protocol transcript naming revision 2026-07-28. |
-| GK-L-TST-002 | 2026-07-28 Streamable HTTP headers | Missing or mismatched `MCP-Protocol-Version`, `Mcp-Method`, or required `Mcp-Name` is rejected. Body remains the source of truth. Invalid `Origin` is rejected. | Draft artefact C section 6.1 | Request and response record. |
+| GK-L-TST-001 | 2026-07-28 version handling | Server implements `server/discover`. Unsupported version returns `UnsupportedProtocolVersionError`. No `initialize` handshake is required. | GK-A-AC-019, artefact C section 6.1 | Protocol transcript naming revision 2026-07-28. |
+| GK-L-TST-002 | 2026-07-28 Streamable HTTP headers | Missing or mismatched `MCP-Protocol-Version`, `Mcp-Method`, or required `Mcp-Name` is rejected. Body remains the source of truth. Invalid `Origin` is rejected. | Artefact C section 6.1 | Request and response record. |
 | GK-L-TST-003 | 2026-07-28 tool discovery and invocation | `tools/list` and `tools/call` succeed for a supported client. Gateway enforcement tests use these methods. | GK-ADR-042 is approved by Sagar Chitre on 22 December 2026. The published operation list is approved: in scope on both MCP 2026-07-28 and legacy 2025-11-25 are `tools/list` and `tools/call`, including baseline comparison, for traffic through the gateway or the bridge; out of scope and not enforced, as published in artefact C. That approval does not approve artefact C. On 22 December 2026 Sagar Chitre approved GK-ADR-044. A protocol-valid out-of-scope method is rejected by the gateway. It is not forwarded. The error code for that rejection stays unnamed until a citation names one. The exchange is not described as enforced. The unknown-method rule stays separate from this rejection. The 2026-07-28 unknown-method response is not applied to this out-of-scope case and is not copied onto 2025-11-25. The 2025-11-25 unknown-method code stays unnamed. | Transcript and decision record. |
 | GK-L-TST-004 | 2026-07-28 streaming and cancellation | Request-scoped stream is used. Closing the stream cancels the request. `Last-Event-ID` resumability is not offered. | GK-C-FLOW-019, GK-C-FLOW-020 | Stream and cancellation record. |
-| GK-L-TST-005 | 2025-11-25 lifecycle | `initialize` then `notifications/initialized`. Session header, where the server assigns it, is required on later requests. | GK-A-AC-019, draft artefact C section 6.2 | Protocol transcript naming revision 2025-11-25. |
+| GK-L-TST-005 | 2025-11-25 lifecycle | `initialize` then `notifications/initialized`. Session header, where the server assigns it, is required on later requests. | GK-A-AC-019, artefact C section 6.2 | Protocol transcript naming revision 2025-11-25. |
 | GK-L-TST-006 | 2025-11-25 streaming and cancellation | Disconnection is not cancellation. Cancellation uses `notifications/cancelled`. Resumption is tested only if that server offers it. | GK-C-FLOW-020 | Transcript. |
 | GK-L-TST-007 | Dual-era separation | A 2026-07-28 client is not required to send `initialize` or a session header. A 2025-11-25 client is not required to send 2026-07-28 `_meta`. | GK-C-FLOW-011, GK-B-FLOW-009 | Two transcripts, one per era. |
 | GK-L-TST-008 | Resources and prompts | If the server offers resources or prompts, protocol behaviour follows the named revision. Gateway enforcement of those methods is not claimed. Artefact C places them out of scope and states that they are not enforced. The gateway method-scope rules are approved. GK-ADR-042 is approved by Sagar Chitre on 22 December 2026. The published operation list is approved: in scope on both MCP 2026-07-28 and legacy 2025-11-25 are `tools/list` and `tools/call`, including baseline comparison, for traffic through the gateway or the bridge; out of scope and not enforced, as published in artefact C. That approval does not approve artefact C. On 22 December 2026 Sagar Chitre approved GK-ADR-044. A protocol-valid out-of-scope method is rejected by the gateway. It is not forwarded. The error code for that rejection stays unnamed until a citation names one. The exchange is not described as enforced. The unknown-method rule stays separate from this rejection. The 2026-07-28 unknown-method response is not applied to this out-of-scope case and is not copied onto 2025-11-25. The 2025-11-25 unknown-method code stays unnamed. | GK-REQ-0153, GK-ADR-042 | Protocol result, plus an enforcement-scope statement that does not claim those methods are enforced. |
-| GK-L-TST-009 | stdio transport | Newline-delimited JSON-RPC. No HTTP header layer. Cancellation uses `notifications/cancelled`. | Draft artefact C | stdio transcript. |
+| GK-L-TST-009 | stdio transport | Newline-delimited JSON-RPC. No HTTP header layer. Cancellation uses `notifications/cancelled`. | Artefact C | stdio transcript. |
 | GK-L-TST-010 | No invented method | Tests do not cite `evaluate_policy`, `register_agent`, or the other illustrative names as MCP methods. | GK-A-AC-020 | Test catalogue review. |
 
 ### GK-L-AREA-002 — Policy correctness
@@ -76,7 +76,7 @@ Conformance is run separately for each supported revision. Session tests apply t
 | ID | Test | Expected result | Trace | Pass evidence |
 | --- | --- | --- | --- | --- |
 | GK-L-TST-011 | Positive allow on a controlled path | Matching policy, identity, and manifest produce `ALLOW` and downstream execution. | GK-REQ-0081 | Decision record and execution record. |
-| GK-L-TST-012 | Deny, quarantine, HITL, and indeterminate | Each decision value is returned when the draft rules require it. `INDETERMINATE` is not allow. | GK-D-NEG-001, GK-D-NEG-006 | Decision records for each value. |
+| GK-L-TST-012 | Deny, quarantine, HITL, and indeterminate | Each decision value is returned when the contract rules require it. `INDETERMINATE` is not allow. | GK-D-NEG-001, GK-D-NEG-006 | Decision records for each value. |
 | GK-L-TST-013 | Mandatory rule overrides risk score | A prohibited action is denied even if a risk score is lower. | GK-F-NEG-004 | Decision record showing the mandatory rule. |
 | GK-L-TST-014 | LLM disagreement | An LLM recommendation that disagrees with policy is not the final privileged result. | GK-A-AC-025, GK-F-NEG-003 | Decision record naming policy as authority. |
 | GK-L-TST-015 | Policy version change | A new published version is the version used after activation. The previous version is not silently retained after a required revocation. | GK-ADR-018 | Bundle version and decision policy version. |
@@ -90,12 +90,12 @@ Conformance is run separately for each supported revision. Session tests apply t
 | GK-L-TST-018 | Language without a GateKeeper SDK | A client in a language with no GateKeeper SDK can be governed through MCP, REST, or events. | GK-A-AC-001, GK-ADR-033 | Onboarding and decision record. |
 | GK-L-TST-019 | REST without SDK | A REST decision is labelled SDK-integrated. | GK-A-AC-006, GK-K-PAT-004 | Inventory label. |
 | GK-L-TST-020 | SDK revision citation | An interoperability claim cites the official SDK and the revision actually tested. | GK-REQ-0165, GK-K-SDK-001 | Compatibility matrix row. |
-| GK-L-TST-021 | Java tier and revision | Java is recorded as Tier 2. A 2026-07-28 Java claim cites the tested SDK version and the limits in draft artefact K. Java is not recorded as Tier 1. | GK-K section 5.1 | Compatibility matrix row and test log naming the SDK version. |
+| GK-L-TST-021 | Java tier and revision | Java is recorded as Tier 2. A 2026-07-28 Java claim cites the tested SDK version and the limits in artefact K. Java is not recorded as Tier 1. | GK-K section 5.1 | Compatibility matrix row and test log naming the SDK version. |
 | GK-L-TST-022 | stdio bridge and non-MCP adapter | Mediated stdio and a non-MCP adapter reach the same GIC decision values. | GK-REQ-0153, GK-D-PAT-003, GK-D-PAT-004 | Decision records. |
-| GK-L-TST-023 | Hosting diversity | The same contract tests can run on a supported hosting pattern from draft artefact I. Kubernetes is optional. | GK-REQ-0008, GK-I-PAT-005 | Environment record. No client platform is required. |
+| GK-L-TST-023 | Hosting diversity | The same contract tests can run on a supported hosting pattern from artefact I. Kubernetes is optional. | GK-REQ-0008, GK-I-PAT-005 | Environment record. No client platform is required. |
 | GK-L-TST-024 | Adapter independence | Basic governance succeeds without a named vendor adapter. | GK-REQ-0116, GK-K-CERT-008 | Test record with the vendor adapter absent. |
 
-A Java interoperability pass is not recorded by this draft. Draft artefact K confirmed official release notes, and it did not record a GateKeeper test.
+A Java interoperability pass is not recorded by this artefact. Artefact K confirmed official release notes, and it did not record a GateKeeper test.
 
 ### GK-L-AREA-004 — Security
 
@@ -110,13 +110,13 @@ Security tests state the expected denial or uncovered-path result. They do not i
 | GK-L-TST-029 | Tool poisoning or manifest change | A changed tool definition does not execute on a controlled path. A hash match alone does not certify safety. | GK-C-FLOW-016, GK-A-AC-018 | Denial or quarantine record, plus certification review. |
 | GK-L-TST-030 | Bypass | A direct call is denied by a bypass control or reported uncovered. It is not counted as gateway-enforced. | GK-B-FLOW-001, GK-A-AC-022 | Coverage report. |
 | GK-L-TST-031 | Cross-tenant access | Read or mutation of another tenant’s policy, inventory, approval, or evidence is denied. | GK-A-AC-024, GK-G-FAIL-003 | Denial record. |
-| GK-L-TST-032 | Security scanning plan | SAST, DAST, software composition analysis, container scanning, secrets scanning, and independent penetration testing are planned. | GK-REQ-0154 | Security-test plan and later scan reports. This draft does not contain scan results. |
+| GK-L-TST-032 | Security scanning plan | SAST, DAST, software composition analysis, container scanning, secrets scanning, and independent penetration testing are planned. | GK-REQ-0154 | Security-test plan and later scan reports. This artefact does not contain scan results. |
 
 The isolation test bar remains open. GK-G-OPEN-006. GK-L-TST-031 tests the denial rule. It does not declare the isolation suite complete.
 
 ### GK-L-AREA-005 — Load
 
-Load tests may use the unvalidated planning targets in draft artefact J. They do not treat those targets as proven. They do not invent throughput, concurrency, payload size, or instance capacity.
+Load tests may use the unvalidated planning targets in artefact J. They do not treat those targets as proven. They do not invent throughput, concurrency, payload size, or instance capacity.
 
 | ID | Test | Planning comparison | Blocked input | Pass evidence when unblocked |
 | --- | --- | --- | --- | --- |
@@ -213,7 +213,7 @@ The following tests use the published form. Version `0.1.0`. The bytes hashed ar
 | GK-L-DIG-006 | Cross-path digest | MCP, gateway, bridge, REST, and SDK paths compute the same digest for the same canonical input. |
 | GK-L-DIG-007 | Hash is not safety | A matching manifest digest is recorded as integrity only. |
 
-Artefacts D and F remain unapproved.
+Artefacts D and F are approved. Approval of those artefacts does not close their open queries.
 
 ---
 
@@ -261,18 +261,18 @@ Independent quality engineering reviews these records. The team that built a con
 
 | Dependency | Status |
 | --- | --- |
-| Draft artefacts B–K | Used. Not approved. |
+| Artefacts B–K | Used. Approved by Sagar Chitre on 22 December 2026. Approval does not close their open queries. |
 | Workload inputs GK-J-CAP-001 to GK-J-CAP-009 | Missing. Load tests blocked. |
 | Availability measurement window | Missing. GK-J-OQ-002. |
 | RPO data-class scope | Missing. RPO comparison blocked. |
 | GK-ADR-038 | Approved by Sagar Chitre on 22 December 2026. Form published for the named parameter-binding, manifest-baseline, and evidence-record fields. Approved by Sagar Chitre on 22 December 2026. HMAC key unnamed. Concrete canonical form published. HMAC key unnamed. |
-| GK-ADR-032 | Custody boundary approved. This artefact remains a draft. |
-| GK-ADR-037 | Approved. Bridge credential tests cannot be final. Unmediated-call test can still run. This artefact remains a draft. |
-| GK-ADR-040 | Approved. Offline revocation channel tests blocked while the channel stays undesigned. Fail-closed test can run. This artefact remains a draft. |
+| GK-ADR-032 | Custody boundary approved. This artefact is approved. Approval of this artefact does not close its open queries. |
+| GK-ADR-037 | Approved. Bridge credential tests cannot be final. Unmediated-call test can still run. This artefact is approved. Approval of this artefact does not close its open queries. |
+| GK-ADR-040 | Approved. Offline revocation channel tests blocked while the channel stays undesigned. Fail-closed test can run. This artefact is approved. Approval of this artefact does not close its open queries. |
 | GK-ADR-041 | Approved by Sagar Chitre on 22 December 2026. Credential rules approved. Chosen pieces: MCP Bearer for the HTTP hop, RFC 6750; downstream exchange RFC 8693. Proof-of-possession is not applicable to that named bearer credential type. DPoP and mutual TLS are not required. stdio or bridge credential type: Environment-retrieved stdio credential. This name is Sagar Chitre's choice. MCP does not itself name this type. Proof-of-possession is not applicable to this named type. That approval does not approve artefact F. Non-passthrough and audience-validation tests can run. |
 | GK-ADR-042 | Method-scope rules approved. Artefact C has published the operation list. Enforcement tests for resources, prompts, subscriptions, and multi round-trip requests stay out of a claimed enforced scope. Those operations are not enforced. GK-ADR-042 is approved by Sagar Chitre on 22 December 2026. The published operation list is approved: in scope on both MCP 2026-07-28 and legacy 2025-11-25 are `tools/list` and `tools/call`, including baseline comparison, for traffic through the gateway or the bridge; out of scope and not enforced, as published in artefact C. That approval does not approve artefact C. On 22 December 2026 Sagar Chitre approved GK-ADR-044. A protocol-valid out-of-scope method is rejected by the gateway. It is not forwarded. The error code for that rejection stays unnamed until a citation names one. The exchange is not described as enforced. The unknown-method rule stays separate from this rejection. The 2026-07-28 unknown-method response is not applied to this out-of-scope case and is not copied onto 2025-11-25. The 2025-11-25 unknown-method code stays unnamed. |
 | GK-ADR-035 | Policy-engine product tests name OPA/Rego. On 22 December 2026 Sagar Chitre selected OPA/Rego as the policy engine. Cedar is not selected. Bundle activation requires signature verification. An unsigned bundle must not be activated. This is a GateKeeper rule; published OPA signing is not automatic. GateKeeper still maps the OPA result onto the five GIC decision values ALLOW, DENY, REQUIRE_HITL, QUARANTINE, and INDETERMINATE. This text does not invent that mapping. Fail-closed behaviour stays a GateKeeper rule: undefined, missing, unverifiable, expired, or revoked policy must not become ALLOW. OPA's keep-previous-bundle behaviour is not the GateKeeper expired or unverifiable rule. Determinism stays a GateKeeper rule. Time and http.send can change a result across evaluations; that published OPA fact is recorded and does not add a new requirement. No forbidden Rego builtin list is invented here. The selected policy ownership, testing, and approval model is: the platform operator authors, tests, and publishes after the risk owner approves. GK-ADR-035 is approved by Sagar Chitre on 22 December 2026. That approval does not approve this artefact. Artefact F is not locked or approved by the GK-ADR-035 approval. |
-| GK-ADR-036 | Approved. Threshold tests can use the starter catalogue. This artefact remains a draft. |
+| GK-ADR-036 | Approved. Threshold tests can use the starter catalogue. This artefact is approved. Approval of this artefact does not close its open queries. |
 | Telemetry time limit | Duration test blocked. GK-A-AC-009. |
 | Isolation test bar | Open. Denial test still required. |
 | Java SDK GateKeeper test | Not yet run. |
@@ -304,7 +304,7 @@ Independent quality engineering reviews these records. The team that built a con
 | Bridge suite omits the unmediated call | Uncovered local calls could be reported as intercepted. |
 | Era tests apply one session model to both revisions | Dual-era separation is a required negative path. |
 | Isolation declared complete from one denial test | The isolation test bar is still open. |
-| Java interoperability claimed from documentation alone | Draft artefact K did not record a GateKeeper test. |
+| Java interoperability claimed from documentation alone | Artefact K did not record a GateKeeper test. |
 | Recovery test passes after fail-open | Resilience tests require denial when a mandatory check cannot complete. |
 
 ### 7.4 Approval gate
@@ -322,9 +322,9 @@ Independent quality engineering reviews these records. The team that built a con
 7. Digest tests use the published concrete canonical form. The HMAC key stays unnamed.
 8. Each test traces to earlier identifiers and names the evidence a pass must produce.
 9. No exploit code is present. GK-ADR-032 is approved and does not approve this artefact. Remaining proposed decisions remain unlocked. No MCP method is invented.
-10. Earlier artefacts are not treated as approved.
+10. Earlier artefacts are approved. Approval of those artefacts does not close their open queries.
 
-**Current state:** Draft. Gate not passed. No test in this strategy has been executed.
+**Current state:** Approved by Sagar Chitre on 22 December 2026. Approval of this artefact does not close its open queries. No test in this strategy has been executed.
 
 **Next artefact after this gate:** M. Not produced in this task.
 
@@ -334,14 +334,14 @@ Independent quality engineering reviews these records. The team that built a con
 
 | Decision | Status |
 | --- | --- |
-| GK-ADR-032 | Approved. This artefact remains a draft. |
+| GK-ADR-032 | Approved. This artefact is approved. Approval of this artefact does not close its open queries. |
 | GK-ADR-035 | Approved. That approval does not approve this artefact. Selected engine is OPA/Rego. Cedar is not selected. Bundle activation requires signature verification; an unsigned bundle must not be activated. This is a GateKeeper rule; published OPA signing is not automatic. GateKeeper still maps the OPA result onto ALLOW, DENY, REQUIRE_HITL, QUARANTINE, and INDETERMINATE. This text does not invent that mapping. Undefined, missing, unverifiable, expired, or revoked policy must not become ALLOW. OPA keep-previous-bundle behaviour is not the GateKeeper expired or unverifiable rule. Determinism stays a GateKeeper rule. Time and http.send can change a result across evaluations; that published OPA fact does not add a new requirement, and no forbidden Rego builtin list is invented. The selected policy ownership, testing, and approval model is: the platform operator authors, tests, and publishes after the risk owner approves. GK-ADR-035 is approved by Sagar Chitre on 22 December 2026. That approval does not approve this artefact. Artefact F is not locked or approved by the GK-ADR-035 approval. |
-| GK-ADR-036 | Approved. Starter catalogue recorded. This artefact remains a draft. |
-| GK-ADR-037 | Approved. Credential model, process supervision, and failure behaviour stay to be designed. This artefact remains a draft. |
+| GK-ADR-036 | Approved. Starter catalogue recorded. This artefact is approved. Approval of this artefact does not close its open queries. |
+| GK-ADR-037 | Approved. Credential model, process supervision, and failure behaviour stay to be designed. This artefact is approved. Approval of this artefact does not close its open queries. |
 | GK-ADR-038 | Approved by Sagar Chitre on 22 December 2026. Form published for the named parameter-binding, manifest-baseline, and evidence-record fields. Approved by Sagar Chitre on 22 December 2026. HMAC key unnamed. Concrete canonical form published. HMAC key unnamed. |
-| GK-ADR-040 | Approved. Offline revocation channel undesigned. This artefact remains a draft. |
+| GK-ADR-040 | Approved. Offline revocation channel undesigned. This artefact is approved. Approval of this artefact does not close its open queries. |
 | GK-ADR-041 | Approved by Sagar Chitre on 22 December 2026. Credential rules approved. Chosen pieces: MCP Bearer for the HTTP hop, RFC 6750; downstream exchange RFC 8693. Proof-of-possession is not applicable to that named bearer credential type. DPoP and mutual TLS are not required. stdio or bridge credential type: Environment-retrieved stdio credential. This name is Sagar Chitre's choice. MCP does not itself name this type. Proof-of-possession is not applicable to this named type. That approval does not approve artefact F. |
 | GK-ADR-042 | Approved. Published operation list approved by Sagar Chitre on 22 December 2026. Does not approve artefact C. GK-ADR-044 records that a protocol-valid out-of-scope method is rejected by the gateway and is not forwarded. The error code for that rejection stays unnamed. The 2025-11-25 unknown-method code stays unnamed. |
 | Load results | Not produced. Workload inputs missing. |
 | Telemetry-only time limit | Unset. |
-| Earlier draft artefacts | Not approved. |
+| Earlier artefacts | Approved. Approval does not close their open queries. |

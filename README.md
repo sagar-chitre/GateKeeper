@@ -2,7 +2,7 @@
 
 AI Governance Platform
 
-GateKeeper is an AI governance platform. The drafts also call the product GateKeeper.AI. It gives enterprises one place to govern AI agents and AI-enabled applications that different teams build with different languages, frameworks, model providers, clouds, agent architectures, and deployment models.
+GateKeeper is an AI governance platform. The artefacts also call the product GateKeeper.AI. It gives enterprises one place to govern AI agents and AI-enabled applications that different teams build with different languages, frameworks, model providers, clouds, agent architectures, and deployment models.
 
 ## The problem
 
@@ -65,7 +65,7 @@ If required evidence cannot be recorded durably, the outcome is not reported as 
 
 ## What is decided
 
-The requirements baseline and the architectural decisions in `architectural-decisions.md` were approved by the enterprise architect, Sagar Chitre, on 22 December 2026. That file records 44 approved decisions and none still proposed. Approving those decisions does not approve the later architecture drafts.
+The requirements baseline and the architectural decisions in `architectural-decisions.md` were approved by the enterprise architect, Sagar Chitre, on 22 December 2026. That file records 44 approved decisions and none still proposed. Approving those decisions does not approve the later architecture artefacts. Artefacts A through Q were approved separately by Sagar Chitre on 22 December 2026. Approval of an artefact does not close its open queries.
 
 Among the decided points:
 
@@ -79,17 +79,84 @@ Among the decided points:
 - Runtime evidence capture is separate from control-plane evidence custody.
 - Digest rules use a deterministic canonical form. A hash of raw JSON is not acceptable.
 
+## Architecture diagram
+
+This diagram shows only what the approved architectural decisions and artefacts A through Q already decide. Open queries stay open.
+
+```mermaid
+flowchart TB
+  subgraph clients [Clients]
+    Client[Client]
+    SDK[Language SDK]
+  end
+
+  subgraph patterns [Five integration patterns]
+    Native[Native MCP client or server]
+    GatewayRouted[MCP Gateway-routed execution]
+    BridgePattern[Managed bridge or sidecar]
+    RestSdk[REST API and language SDK]
+    EventTelemetry[Event or webhook telemetry]
+  end
+
+  Client --> Native
+  Client --> GatewayRouted
+  Client --> BridgePattern
+  Client --> RestSdk
+  SDK --> RestSdk
+  Client --> EventTelemetry
+
+  subgraph control [Control plane]
+    GovMCP[Governance MCP Server]
+    REST[REST API]
+    Events[Event or webhook]
+    subgraph engine [Shared governance intelligence engine]
+      OPA[OPA/Rego policy decision]
+    end
+  end
+
+  subgraph data [Runtime data plane]
+    Gateway[MCP Gateway]
+    Bridge[Managed bridge]
+  end
+
+  subgraph custody [Evidence custody]
+    Capture[Runtime capture]
+    Custody[Evidence custody]
+  end
+
+  FailClosed[Fail-closed rule: if identity, audience, scope, policy, or manifest checks cannot complete, the governed action is not allowed]
+
+  Native -->|advisory query| GovMCP
+  GatewayRouted -->|routed MCP| Gateway
+  BridgePattern -->|mediated traffic| Bridge
+  RestSdk --> REST
+  EventTelemetry --> Events
+
+  GovMCP --> OPA
+  REST --> OPA
+  Gateway --> OPA
+  Bridge --> OPA
+
+  OPA --> FailClosed
+
+  Gateway -->|durable handoff| Capture
+  Bridge -->|durable handoff| Capture
+  Events --> Capture
+  Capture --> Custody
+```
+
 ## What the repository contains
 
-This repository currently holds the architecture source and drafts. It does not contain implementation code.
+This repository currently holds the architecture source, the architecture diagram, and the approved artefacts A through Q. It does not contain implementation code.
 
 | File | What it is |
 | --- | --- |
 | `README.md` | This overview |
+| `architecture-diagram.md` | Architecture diagram drawn from the approved decisions and artefacts A through Q |
 | `GateKeeper_AI_Architecture_and_Delivery_Blueprint_v4.docx` | Baseline blueprint used for the design |
 | `requirements-traceability-matrix.md` | Requirements traceability matrix. The requirements baseline is approved |
 | `architectural-decisions.md` | Architectural decision record. The decisions are approved |
-| `architecture-and-contract-consistency.md` | Validation report for the architecture and contract drafts. It is not an approval |
+| `architecture-and-contract-consistency.md` | Validation report for the architecture and contract artefacts. It is not an approval |
 | `artefact-a-requirements-capability-catalogue.md` | Artefact A. Requirements and capability catalogue |
 | `artefact-b-architecture.md` | Artefact B. Logical and physical architecture |
 | `artefact-c-mcp-server-gateway.md` | Artefact C. MCP server and MCP gateway design |
@@ -110,13 +177,13 @@ This repository currently holds the architecture source and drafts. It does not 
 
 ## Document status
 
-Artefacts A through Q are architecture drafts. Each one says it is a draft and is not approved. The consistency report is a validation report. It does not approve those artefacts.
+Artefacts A through Q are approved by Sagar Chitre on 22 December 2026. Approval of an artefact does not close its open queries. The consistency report is a validation report. It does not approve those artefacts.
 
-Read `architectural-decisions.md` for the decided direction, and read the artefact files for the draft designs that still need their own approval.
+Read `architectural-decisions.md` for the decided direction, and read the artefact files for the approved designs. Open items named in those files stay open.
 
 ## Still open
 
-The drafts name these items as still open. They are not filled in here.
+The approved artefacts name these items as still open. They are not filled in here.
 
 - The time limit for transitional telemetry-only onboarding is unset.
 - Bridge credential model, process supervision, and failure behaviour stay to be designed.

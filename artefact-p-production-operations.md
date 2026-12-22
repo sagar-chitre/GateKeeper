@@ -1,13 +1,13 @@
 # Artefact P — Production Operations
 
 **Product:** GateKeeper.AI
-**Document status:** Draft for artefact P approval. Not an approved operations model.
+**Document status:** Approved on 22 December 2026 by Sagar Chitre. Approval of this artefact does not close its open queries.
 **Date:** 22 December 2026
 **Requirements baseline:** Approved on 22 December 2026 by the enterprise architect, Sagar Chitre.
-**Inputs:** Draft artefacts, the requirements matrix, and the decision records under `/cursor/stores/bc-9c84182a-9c76-4cf9-8b66-d3e064b25399/docs/`, including artefacts I, J, and O.
-**Draft status of inputs:** Earlier artefacts remain drafts. This operations model uses them and does not treat them as approved.
+**Inputs:** Approved artefacts, the requirements matrix, and the decision records under `/cursor/stores/bc-9c84182a-9c76-4cf9-8b66-d3e064b25399/docs/`, including artefacts I, J, and O.
+**Status of inputs:** Artefacts used as inputs were approved by Sagar Chitre on 22 December 2026. Approval of those artefacts does not close their open queries.
 **This artefact does not produce artefact Q or implementation code.**
-**This artefact does not replace draft artefact J.** Where J already defines a runbook, this artefact references that runbook and states the operations process around it.
+**This artefact does not replace artefact J.** Where J already defines a runbook, this artefact references that runbook and states the operations process around it.
 
 Identifiers: `GK-P-SUP`, `GK-P-INC`, `GK-P-CHG`, `GK-P-UPG`, `GK-P-DEC`, `GK-P-RUN`, `GK-P-OQ`.
 
@@ -27,14 +27,14 @@ It also covers the requirements traced to P:
 
 Binding constraints:
 
-- Roles are those in draft artefact O: GK-O-ROLE-001 to GK-O-ROLE-012. This artefact does not invent people.
+- Roles are those in artefact O: GK-O-ROLE-001 to GK-O-ROLE-012. This artefact does not invent people.
 - Four governance modes stay distinct: advisory, SDK-integrated, gateway-enforced, and observability-only. A query, SDK, or telemetry path is not runtime enforcement. GK-ADR-021.
 - Incident and change procedures keep fail-closed behaviour, honest labels, and evidence integrity. GK-ADR-023, GK-ADR-024.
 - A failed upgrade does not allow traffic that a mandatory check cannot verify.
-- Blueprint section 12 figures in draft artefact J remain unvalidated planning targets. They are not measured SLOs.
+- Blueprint section 12 figures in artefact J remain unvalidated planning targets. They are not measured SLOs.
 - GK-ADR-032 is approved. That approval does not approve this artefact.
 - Open items stay open: telemetry time limit, HMAC key, bridge credentials, disconnected revocation, retention, key ownership, residency, the exact storage product, and missing capacity inputs. The digest rules are approved. The credential rules are approved. The gateway method-scope rules are approved.
-- GK-ADR-037 is approved and does not approve this artefact. Bridge credential model, process supervision, and failure behaviour stay to be designed. Credentials are not invented. GK-ADR-040 is approved by Sagar Chitre on 22 December 2026 and does not approve this artefact. The exact offline revocation channel stays undesigned. GK-ADR-035 is approved by Sagar Chitre on 22 December 2026. That approval does not approve this artefact. On 22 December 2026 Sagar Chitre selected OPA/Rego. Cedar is not selected. The selected policy ownership, testing, and approval model is: the platform operator authors, tests, and publishes after the risk owner approves. GK-ADR-038 is approved by Sagar Chitre on 22 December 2026. GK-ADR-041 is approved by Sagar Chitre on 22 December 2026 and does not approve this artefact. On 22 December 2026 Sagar Chitre chose that coverage evidence-record uses the artefact D evidence-reference fields. The concrete canonical form version `0.1.0` is published for the named parameter-binding, manifest-baseline, and evidence-record fields. Evidence-record members, named as artefact D already names the evidence-reference fields: requestRef; decisionRef; approvalRef; executionRef; verificationRef; requestedAt; decidedAt; approvedAt; executedAt; outcomeStatus; recordDigest; chainRef; custodyAcknowledged. RFC 8785, SHA-256, and HMAC-SHA-256 stay chosen. The HMAC key stays unnamed. The published lists cover every named coverage. GK-ADR-038 is approved by Sagar Chitre on 22 December 2026. That approval does not approve any artefact. GK-ADR-042 is approved by Sagar Chitre on 22 December 2026. The published operation list is approved: in scope on both MCP 2026-07-28 and legacy 2025-11-25 are `tools/list` and `tools/call`, including baseline comparison, for traffic through the gateway or the bridge; out of scope and not enforced, as published in artefact C. That approval does not approve artefact C. On 22 December 2026 Sagar Chitre approved GK-ADR-044. A protocol-valid out-of-scope method is rejected by the gateway. It is not forwarded. The error code for that rejection stays unnamed until a citation names one. The exchange is not described as enforced. The unknown-method rule stays separate from this rejection. The 2026-07-28 unknown-method response is not applied to this out-of-scope case and is not copied onto 2025-11-25. The 2025-11-25 unknown-method code stays unnamed. The credential rules are approved. On 22 December 2026 Sagar Chitre chose MCP Bearer for the HTTP hop and RFC 8693 for downstream exchange. Proof-of-possession is not applicable to that named bearer credential type. DPoP and mutual TLS are not required. RFC 6750 and RFC 8693 are the cited mechanisms. On 22 December 2026 Sagar Chitre named the stdio or bridge credential type Environment-retrieved stdio credential. This name is Sagar Chitre's choice. MCP says STDIO implementations should retrieve credentials from the environment and does not itself name this type. Proof-of-possession is not applicable to this named type. The HTTP hop stays MCP Bearer. Proof-of-possession is not applicable to that bearer credential type. Downstream exchange stays RFC 8693. GK-ADR-041 is approved by Sagar Chitre on 22 December 2026. That approval does not approve artefact F. Artefact F stays unapproved. GK-ADR-036 is approved and does not approve this artefact.
+- GK-ADR-037 is approved and does not approve this artefact. Bridge credential model, process supervision, and failure behaviour stay to be designed. Credentials are not invented. GK-ADR-040 is approved by Sagar Chitre on 22 December 2026 and does not approve this artefact. The exact offline revocation channel stays undesigned. GK-ADR-035 is approved by Sagar Chitre on 22 December 2026. That approval does not approve this artefact. On 22 December 2026 Sagar Chitre selected OPA/Rego. Cedar is not selected. The selected policy ownership, testing, and approval model is: the platform operator authors, tests, and publishes after the risk owner approves. GK-ADR-038 is approved by Sagar Chitre on 22 December 2026. GK-ADR-041 is approved by Sagar Chitre on 22 December 2026 and does not approve this artefact. On 22 December 2026 Sagar Chitre chose that coverage evidence-record uses the artefact D evidence-reference fields. The concrete canonical form version `0.1.0` is published for the named parameter-binding, manifest-baseline, and evidence-record fields. Evidence-record members, named as artefact D already names the evidence-reference fields: requestRef; decisionRef; approvalRef; executionRef; verificationRef; requestedAt; decidedAt; approvedAt; executedAt; outcomeStatus; recordDigest; chainRef; custodyAcknowledged. RFC 8785, SHA-256, and HMAC-SHA-256 stay chosen. The HMAC key stays unnamed. The published lists cover every named coverage. GK-ADR-038 is approved by Sagar Chitre on 22 December 2026. That approval does not approve any artefact. GK-ADR-042 is approved by Sagar Chitre on 22 December 2026. The published operation list is approved: in scope on both MCP 2026-07-28 and legacy 2025-11-25 are `tools/list` and `tools/call`, including baseline comparison, for traffic through the gateway or the bridge; out of scope and not enforced, as published in artefact C. That approval does not approve artefact C. On 22 December 2026 Sagar Chitre approved GK-ADR-044. A protocol-valid out-of-scope method is rejected by the gateway. It is not forwarded. The error code for that rejection stays unnamed until a citation names one. The exchange is not described as enforced. The unknown-method rule stays separate from this rejection. The 2026-07-28 unknown-method response is not applied to this out-of-scope case and is not copied onto 2025-11-25. The 2025-11-25 unknown-method code stays unnamed. The credential rules are approved. On 22 December 2026 Sagar Chitre chose MCP Bearer for the HTTP hop and RFC 8693 for downstream exchange. Proof-of-possession is not applicable to that named bearer credential type. DPoP and mutual TLS are not required. RFC 6750 and RFC 8693 are the cited mechanisms. On 22 December 2026 Sagar Chitre named the stdio or bridge credential type Environment-retrieved stdio credential. This name is Sagar Chitre's choice. MCP says STDIO implementations should retrieve credentials from the environment and does not itself name this type. Proof-of-possession is not applicable to this named type. The HTTP hop stays MCP Bearer. Proof-of-possession is not applicable to that bearer credential type. Downstream exchange stays RFC 8693. GK-ADR-041 is approved by Sagar Chitre on 22 December 2026. That approval does not approve artefact F. Artefact F is approved. Approval of artefact F does not close its open queries. GK-ADR-036 is approved and does not approve this artefact.
 - No client language, framework, model provider, cloud, agent architecture, or deployment model is mandatory. GK-ADR-010.
 - No MCP method is invented. Product incident reporting may use a proposed product tool invoked by `tools/call`. That name is not an MCP method. GK-ADR-031.
 - Retention periods are not invented. Decommissioning does not set a deletion date.
@@ -57,7 +57,7 @@ The provider owns a defined product lifecycle for SaaS and for client-hosted dep
 
 L1 does not change a policy, a mode label, or an evidence record. L2 does not certify its own change. Independent quality engineering remains independent of the team that builds the control. GK-REQ-0201.
 
-Hosting changes who operates the infrastructure. It does not change the five support levels. Draft artefact I, GK-I-HST-001 to GK-I-HST-004. Draft artefact O section 4.
+Hosting changes who operates the infrastructure. It does not change the five support levels. Artefact I, GK-I-HST-001 to GK-I-HST-004. Artefact O section 4.
 
 | Hosting model | Who operates infrastructure | Who supplies product fixes and supported artefacts | Enforcement note |
 | --- | --- | --- | --- |
@@ -71,16 +71,16 @@ Hosting changes who operates the infrastructure. It does not change the five sup
 | Item | Operations rule | Limit |
 | --- | --- | --- |
 | Signed artefacts | Release artefacts are signed. Provenance is verified before deployment. | Signing-key ownership stays open. GK-G-OPEN-002. |
-| SBOM | Each release publishes a software bill of materials. | No SBOM has been produced. This draft does not contain one. |
+| SBOM | Each release publishes a software bill of materials. | No SBOM has been produced. This artefact does not contain one. |
 | Vulnerability remediation | Scan dependencies, images, and build artefacts. Operate disclosure and coordinated remediation. Separate routine releases, security hotfixes, and breaking changes. | Severity-based remediation times are not numbered. This artefact does not invent them. |
-| Compatibility matrices | Publish tested compatibility for the Governance Integration Contract, MCP revisions, gateway and bundle versions, SDKs, and adapters. | A compatibility claim cites the revision and SDK version actually tested. Java remains Tier 2. Draft artefact K. |
+| Compatibility matrices | Publish tested compatibility for the Governance Integration Contract, MCP revisions, gateway and bundle versions, SDKs, and adapters. | A compatibility claim cites the revision and SDK version actually tested. Java remains Tier 2. Artefact K. |
 | Rollback | A failed release rolls back or forward-fixes. See section 5. | Rollback does not fail open. |
 | Offline updates | Disconnected environments receive offline signed update bundles, with signature verification and release provenance. | Disconnected-mode degraded behaviour is approved. GK-ADR-040. Offline revocation channel undesigned. |
 | Support levels | The five levels in this section. | Support-window length is not set. |
 | Pricing constraint | Do not price solely by registered agents if that discourages discovery. | Commercial packaging is artefact Q. Not produced here. Discovery method remains open. GK-REQ-0138. |
 | Sizing | Quantify resource requirements only after workload assumptions are stated. | GK-J-CAP-001 to GK-J-CAP-009 are unset. No instance count, throughput, or memory figure is stated. |
 
-Blueprint section 12 figures remain unvalidated planning targets in draft J: gateway availability 99.95 percent, control-plane availability 99.9 percent, local policy p95 below 20 ms, non-HITL gateway overhead p95 below 50 ms excluding downstream latency, policy propagation below 60 seconds, RPO 5 minutes, and RTO 60 minutes. Operations does not present those figures as measured SLOs. Evidence durability, that no acknowledged event is lost, remains an accepted requirement. The custody boundary is approved. GK-REQ-0128, GK-ADR-032.
+Blueprint section 12 figures remain unvalidated planning targets in artefact J: gateway availability 99.95 percent, control-plane availability 99.9 percent, local policy p95 below 20 ms, non-HITL gateway overhead p95 below 50 ms excluding downstream latency, policy propagation below 60 seconds, RPO 5 minutes, and RTO 60 minutes. Operations does not present those figures as measured SLOs. Evidence durability, that no acknowledged event is lost, remains an accepted requirement. The custody boundary is approved. GK-REQ-0128, GK-ADR-032.
 
 ---
 
@@ -88,9 +88,9 @@ Blueprint section 12 figures remain unvalidated planning targets in draft J: gat
 
 An incident is recorded before a recovery action is treated as complete. The incident record includes tenant, affected path, mode, pattern, correlation identifier, and whether the path was controlled.
 
-Incident response uses the runbooks already defined in draft artefact J. This section does not replace those runbooks.
+Incident response uses the runbooks already defined in artefact J. This section does not replace those runbooks.
 
-| Incident class | Draft J runbook | Operations process around the runbook |
+| Incident class | Artefact J runbook | Operations process around the runbook |
 | --- | --- | --- |
 | Mandatory check unavailable | GK-J-RUN-001 | L2 opens the incident. The controlled path stays closed. L2 restores the missing dependency. Re-evaluation happens only after the check can complete. Security architect is consulted if the outage is treated as a possible control failure. |
 | Gateway or bridge failure | GK-J-RUN-002 | L2 marks the path unavailable and confirms whether traffic is failing closed or bypassing. Uncovered paths are reported. The gateway-enforced label is restored only after bypass controls are rechecked. A query, SDK check, or telemetry event is not used as a replacement enforcement point. |
@@ -104,7 +104,7 @@ Incident response uses the runbooks already defined in draft artefact J. This se
 1. Detect or receive the report. A product incident report, if offered, is a product extension invoked by `tools/call`. It is not an MCP method.
 2. L1 triages access and known issues. Anything that affects a control, a label, or evidence moves to L2.
 3. L2 records the incident, the path, the mode, and whether traffic still reaches a controlled point.
-4. Apply the matching draft J runbook. Do not convert a failed mandatory check into `ALLOW`.
+4. Apply the matching artefact J runbook. Do not convert a failed mandatory check into `ALLOW`.
 5. If the incident is a suspected compromise, key issue, or vulnerability, security response leads containment. L2 coordinates tenant communication.
 6. Restore service only after the mandatory checks for that path can complete.
 7. Record the honest label after recovery. A restored query or SDK path remains advisory or SDK-integrated. Gateway-enforced status returns only for traffic that again reaches a controlled path and cannot bypass it.
@@ -124,7 +124,7 @@ A change is a release, a configuration change, a policy publication, a certifica
 | Routine product release | Product governance approves the release. | Separate from security hotfixes and from breaking contract or protocol changes. Publish release notes and the compatibility matrix. |
 | Security hotfix | Security architect approves containment and the fix scope. Product governance records the release. | Emergency patch follows the same fail-closed rule as a routine upgrade. |
 | Breaking Governance Integration Contract or protocol change | Enterprise architect approves. | Breaking contract changes require a major version and a migration period. GK-REQ-0068. Supported MCP revisions remain 2026-07-28 and dual-era 2025-11-25. GK-ADR-030. |
-| Policy publication | Risk owner approves. The author does not publish alone. Draft artefact O. | Activate only a signed, versioned bundle after signature and version checks. GK-ADR-018. |
+| Policy publication | Risk owner approves. The author does not publish alone. Artefact O. | Activate only a signed, versioned bundle after signature and version checks. GK-ADR-018. |
 | Tenant configuration | Client accountable for tenant policy. Platform operator applies the change on SaaS. | An upgrade does not overwrite tenant configuration or policy with product defaults. GK-REQ-0207. |
 | Customer-side gateway or bridge change | Client accountable for the customer-side unit. | A change does not create a gateway-enforced label for traffic the unit does not receive. |
 
@@ -140,7 +140,7 @@ A change is a release, a configuration change, a policy publication, a certifica
 8. Confirm evidence capture still records the path that handled the traffic. A failed evidence handoff is handled by GK-J-RUN-003.
 9. Record the resulting mode labels. A change that removes a gateway returns the affected path to advisory, SDK-integrated, or observability-only. It does not remain gateway-enforced.
 
-Policy changes may tighten controls. They must not override a mandatory enterprise control unless a governed exception is approved under draft artefact O. An exception cannot weaken fail-closed behaviour, tenant isolation, honest labels, or evidence integrity.
+Policy changes may tighten controls. They must not override a mandatory enterprise control unless a governed exception is approved under artefact O. An exception cannot weaken fail-closed behaviour, tenant isolation, honest labels, or evidence integrity.
 
 ---
 
@@ -159,7 +159,7 @@ The provider operates infrastructure, availability, backups, monitoring, vulnera
 | Fail | Automated rollback. If rollback cannot restore a verifiable mandatory check, the affected controlled path fails closed. |
 | Notify | Notify the client of a material change. The notice period is not set. |
 
-Backup frequency is not set. Draft artefact J, GK-J-OQ-004. Provider operation of backups does not select retention duration, key ownership, or residency.
+Backup frequency is not set. Artefact J, GK-J-OQ-004. Provider operation of backups does not select retention duration, key ownership, or residency.
 
 ### 5.2 Client-hosted upgrades — GK-REQ-0204
 
@@ -187,7 +187,7 @@ Compatibility rules that upgrades must preserve:
 
 | Component | Rule |
 | --- | --- |
-| Governance Integration Contract | Semantic versioning. Additive changes are compatible. Breaking changes need a major version and a migration period. Draft contract `0.1.0` is not approved. |
+| Governance Integration Contract | Semantic versioning. Additive changes are compatible. Breaking changes need a major version and a migration period. Artefact D is approved. Approval of artefact D does not close open queries that still name contract `0.1.0`. |
 | MCP endpoint | Support 2026-07-28 and dual-era 2025-11-25. Do not apply one era’s session rules to the other. No invented method. |
 | Gateway | Remain compatible with the activated bundle and manifest schema. Reject an unsupported critical version safely. Enforcement claim stays limited to `tools/list` and `tools/call` under approved GK-ADR-042. The gateway method-scope rules are approved. Artefact C has published the in-scope and out-of-scope operation list. The published list is approved by Sagar Chitre on 22 December 2026. |
 | SDKs and adapters | Independently versioned. An SDK upgrade is not required for every server-side release. Absence of an SDK does not block governance. |
@@ -196,15 +196,15 @@ Compatibility rules that upgrades must preserve:
 
 ### 5.4 Section 30 runbook additions
 
-Blueprint section 30 asks for operational runbooks for upgrade, rollback, key rotation, outage, incident, and disaster recovery. Those additions do not replace artefacts A–Q. Draft artefact J already contains outage, incident-related, and disaster-recovery runbooks. This section states the operations procedure for the items J does not already own, and marks each limit.
+Blueprint section 30 asks for operational runbooks for upgrade, rollback, key rotation, outage, incident, and disaster recovery. Those additions do not replace artefacts A–Q. Artefact J already contains outage, incident-related, and disaster-recovery runbooks. This section states the operations procedure for the items J does not already own, and marks each limit.
 
 | Section 30 topic | Where the procedure lives | Status |
 | --- | --- | --- |
-| Outage | Draft J, GK-J-RUN-001 and GK-J-RUN-002. Operations process in section 3 of this artefact. | Procedure stated. J is not replaced. |
-| Incident | Section 3 of this artefact, using GK-J-RUN-001 to GK-J-RUN-005. | Procedure stated in this draft. Not approved. |
-| Disaster recovery | Draft J, GK-J-RUN-006. Operations process in section 7 of this artefact. | Procedure stated. RPO and RTO remain unvalidated. RPO data-class scope is missing. |
-| Upgrade | Sections 5.1, 5.2, and 5.3 of this artefact. | Procedure stated in this draft. Not approved. No upgrade has been run. |
-| Rollback | GK-P-RUN-001 below. | Procedure stated in this draft. Not approved. |
+| Outage | Artefact J, GK-J-RUN-001 and GK-J-RUN-002. Operations process in section 3 of this artefact. | Procedure stated. J is not replaced. |
+| Incident | Section 3 of this artefact, using GK-J-RUN-001 to GK-J-RUN-005. | Procedure stated in approved artefact P. Approval of this artefact does not close its open queries. |
+| Disaster recovery | Artefact J, GK-J-RUN-006. Operations process in section 7 of this artefact. | Procedure stated. RPO and RTO remain unvalidated. RPO data-class scope is missing. |
+| Upgrade | Sections 5.1, 5.2, and 5.3 of this artefact. | Procedure stated in approved artefact P. Approval of this artefact does not close its open queries. No upgrade has been run. |
+| Rollback | GK-P-RUN-001 below. | Procedure stated in approved artefact P. Approval of this artefact does not close its open queries. |
 | Key rotation | GK-P-RUN-002 below. | Procedure stated, with key ownership left open. |
 
 #### GK-P-RUN-001 — Rollback
@@ -229,7 +229,7 @@ Section 30 documents outside these procedures are not claimed finished. Hosting 
 
 ## 6. SaaS and client-hosted maintenance split
 
-This section reconciles GK-REQ-0204 and GK-REQ-0207 with draft artefacts I and O.
+This section reconciles GK-REQ-0204 and GK-REQ-0207 with artefacts I and O.
 
 For SaaS:
 
@@ -255,7 +255,7 @@ Restricted or disconnected operation may use offline signed updates. GK-ADR-040 
 
 ## 7. Disaster recovery operations
 
-Draft artefact J defines GK-J-RUN-006. Operations around that runbook:
+Artefact J defines GK-J-RUN-006. Operations around that runbook:
 
 1. Platform operator declares the recovery and records the affected hosting model and tenants.
 2. Restore from the last recoverable state. Backup frequency remains unset.
@@ -274,11 +274,11 @@ Decommissioning covers an asset, a tool baseline, a tenant integration, and a pr
 
 ### 8.1 Asset retirement — GK-P-DEC-001
 
-1. Agent business owner requests retirement. Platform operator records lifecycle status Retired. Draft artefact O, GK-O-LIFE-008.
+1. Agent business owner requests retirement. Platform operator records lifecycle status Retired. Artefact O, GK-O-LIFE-008.
 2. Controlled gateway and bridge paths stop new execution for that asset. An uncontrolled path is reported as uncovered. Retirement is not described as stopping a path that was never controlled.
 3. Inventory keeps the owner, mode, pattern, and uncovered-path record for the retained history. Version history retention duration is not set. GK-G-OPEN-001.
 4. Evidence for past governed calls remains subject to the evidence integrity bar. Deletion before an approved retention period is not performed, because the period is open.
-5. Credentials for the retired asset are revoked. The credential rules are approved. On 22 December 2026 Sagar Chitre chose MCP Bearer for the HTTP hop and RFC 8693 for downstream exchange. Proof-of-possession is not applicable to that named bearer credential type. DPoP and mutual TLS are not required. RFC 6750 and RFC 8693 are the cited mechanisms. On 22 December 2026 Sagar Chitre named the stdio or bridge credential type Environment-retrieved stdio credential. This name is Sagar Chitre's choice. MCP says STDIO implementations should retrieve credentials from the environment and does not itself name this type. Proof-of-possession is not applicable to this named type. The HTTP hop stays MCP Bearer. Proof-of-possession is not applicable to that bearer credential type. Downstream exchange stays RFC 8693. GK-ADR-041 is approved by Sagar Chitre on 22 December 2026. That approval does not approve artefact F. Artefact F stays unapproved. Non-passthrough still applies until retirement completes.
+5. Credentials for the retired asset are revoked. The credential rules are approved. On 22 December 2026 Sagar Chitre chose MCP Bearer for the HTTP hop and RFC 8693 for downstream exchange. Proof-of-possession is not applicable to that named bearer credential type. DPoP and mutual TLS are not required. RFC 6750 and RFC 8693 are the cited mechanisms. On 22 December 2026 Sagar Chitre named the stdio or bridge credential type Environment-retrieved stdio credential. This name is Sagar Chitre's choice. MCP says STDIO implementations should retrieve credentials from the environment and does not itself name this type. Proof-of-possession is not applicable to this named type. The HTTP hop stays MCP Bearer. Proof-of-possession is not applicable to that bearer credential type. Downstream exchange stays RFC 8693. GK-ADR-041 is approved by Sagar Chitre on 22 December 2026. That approval does not approve artefact F. Artefact F is approved. Approval of artefact F does not close its open queries. Non-passthrough still applies until retirement completes.
 6. Certification for the retired asset is not carried forward as current certification.
 
 ### 8.2 Tool and server decommissioning — GK-P-DEC-002
@@ -289,7 +289,7 @@ MCP server or tool owner requests withdrawal of a baseline. Platform operator re
 
 Product governance approves deprecation. The compatibility matrix records the deprecated contract, SDK, adapter, or package version and the migration period. A deprecated version inside its support window may remain pinned. After the window, an unsupported critical version is rejected safely. The support-window length is not set.
 
-Breaking removal of MCP revision 2025-11-25 is not authorised by this draft. Dual-era support remains the approved protocol baseline. GK-ADR-030.
+Breaking removal of MCP revision 2025-11-25 is not authorised by this artefact. Dual-era support remains the approved protocol baseline. GK-ADR-030.
 
 ### 8.4 Tenant or deployment decommissioning — GK-P-DEC-004
 
@@ -318,7 +318,7 @@ Breaking removal of MCP revision 2025-11-25 is not authorised by this draft. Dua
 
 | Risk | Why it remains |
 | --- | --- |
-| A failed upgrade is recovered by allowing unverified traffic | GK-P-UPG-001 and the draft J runbooks forbid that recovery. |
+| A failed upgrade is recovered by allowing unverified traffic | GK-P-UPG-001 and the artefact J runbooks forbid that recovery. |
 | A query, SDK, or telemetry path is used as fallback enforcement during an outage | GK-J-RUN-002 and the incident process forbid that substitution. |
 | An upgrade overwrites tenant policy with product defaults | SaaS and client-hosted upgrade rules require tenant state to be preserved. |
 | Section 12 figures are reported as measured SLOs | This artefact keeps them as unvalidated planning targets. |
@@ -328,12 +328,12 @@ Breaking removal of MCP revision 2025-11-25 is not authorised by this draft. Dua
 
 **Gate:** Artefact P approval.
 **Approver:** Platform operator, with security architect and enterprise architect concurrence.
-**Exit criteria:** Support model, incident response, change management, version upgrades, and decommissioning are present. GK-REQ-0188, GK-REQ-0198, GK-REQ-0204, and GK-REQ-0207 are covered. Five support levels are named. Draft J runbooks are referenced and not replaced. Fail-closed behaviour, honest labels, and evidence integrity are preserved through incident, change, upgrade, and decommissioning. Section 12 figures are not presented as measured SLOs. Open decisions stay open. No sizing number is invented. No code.
-**Current state:** Draft. Gate not passed.
+**Exit criteria:** Support model, incident response, change management, version upgrades, and decommissioning are present. GK-REQ-0188, GK-REQ-0198, GK-REQ-0204, and GK-REQ-0207 are covered. Five support levels are named. Artefact J runbooks are referenced and not replaced. Fail-closed behaviour, honest labels, and evidence integrity are preserved through incident, change, upgrade, and decommissioning. Section 12 figures are not presented as measured SLOs. Open decisions stay open. No sizing number is invented. No code.
+**Current state:** Approved by Sagar Chitre on 22 December 2026. Approval of this artefact does not close its open queries.
 **Next artefact after this gate:** Q. Not produced in this task.
 
 ---
 
 ## 10. Decisions left unlocked
 
-GK-ADR-032 is approved. That approval does not approve this artefact. GK-ADR-036 is approved and does not approve this artefact. GK-ADR-037 is approved and does not approve this artefact. Bridge credential model, process supervision, and failure behaviour stay to be designed. Credentials are not invented. GK-ADR-040 is approved by Sagar Chitre on 22 December 2026 and does not approve this artefact. The exact offline revocation channel stays undesigned. GK-ADR-035 is approved by Sagar Chitre on 22 December 2026. That approval does not approve this artefact. On 22 December 2026 Sagar Chitre selected OPA/Rego. Cedar is not selected. The selected policy ownership, testing, and approval model is: the platform operator authors, tests, and publishes after the risk owner approves. GK-ADR-038 is approved by Sagar Chitre on 22 December 2026. GK-ADR-041 is approved by Sagar Chitre on 22 December 2026 and does not approve any artefact. On 22 December 2026 Sagar Chitre chose that coverage evidence-record uses the artefact D evidence-reference fields. The concrete canonical form version `0.1.0` is published for the named parameter-binding, manifest-baseline, and evidence-record fields. Evidence-record members, named as artefact D already names the evidence-reference fields: requestRef; decisionRef; approvalRef; executionRef; verificationRef; requestedAt; decidedAt; approvedAt; executedAt; outcomeStatus; recordDigest; chainRef; custodyAcknowledged. RFC 8785, SHA-256, and HMAC-SHA-256 stay chosen. The HMAC key stays unnamed. The published lists cover every named coverage. GK-ADR-038 is approved by Sagar Chitre on 22 December 2026. That approval does not approve any artefact. GK-ADR-042 is approved by Sagar Chitre on 22 December 2026. The published operation list is approved: in scope on both MCP 2026-07-28 and legacy 2025-11-25 are `tools/list` and `tools/call`, including baseline comparison, for traffic through the gateway or the bridge; out of scope and not enforced, as published in artefact C. That approval does not approve artefact C. On 22 December 2026 Sagar Chitre approved GK-ADR-044. A protocol-valid out-of-scope method is rejected by the gateway. It is not forwarded. The error code for that rejection stays unnamed until a citation names one. The exchange is not described as enforced. The unknown-method rule stays separate from this rejection. The 2026-07-28 unknown-method response is not applied to this out-of-scope case and is not copied onto 2025-11-25. The 2025-11-25 unknown-method code stays unnamed. The credential rules are approved. On 22 December 2026 Sagar Chitre chose MCP Bearer for the HTTP hop and RFC 8693 for downstream exchange. Proof-of-possession is not applicable to that named bearer credential type. DPoP and mutual TLS are not required. RFC 6750 and RFC 8693 are the cited mechanisms. On 22 December 2026 Sagar Chitre named the stdio or bridge credential type Environment-retrieved stdio credential. This name is Sagar Chitre's choice. MCP says STDIO implementations should retrieve credentials from the environment and does not itself name this type. Proof-of-possession is not applicable to this named type. The HTTP hop stays MCP Bearer. Proof-of-possession is not applicable to that bearer credential type. Downstream exchange stays RFC 8693. GK-ADR-041 is approved by Sagar Chitre on 22 December 2026. That approval does not approve artefact F. Artefact F stays unapproved. Retention, key ownership, residency, the exact storage product, telemetry time limit, capacity inputs, support-window length, backup frequency, remediation times, and the core stack remain open. Earlier draft artefacts are not approved.
+GK-ADR-032 is approved. That approval does not approve this artefact. GK-ADR-036 is approved and does not approve this artefact. GK-ADR-037 is approved and does not approve this artefact. Bridge credential model, process supervision, and failure behaviour stay to be designed. Credentials are not invented. GK-ADR-040 is approved by Sagar Chitre on 22 December 2026 and does not approve this artefact. The exact offline revocation channel stays undesigned. GK-ADR-035 is approved by Sagar Chitre on 22 December 2026. That approval does not approve this artefact. On 22 December 2026 Sagar Chitre selected OPA/Rego. Cedar is not selected. The selected policy ownership, testing, and approval model is: the platform operator authors, tests, and publishes after the risk owner approves. GK-ADR-038 is approved by Sagar Chitre on 22 December 2026. GK-ADR-041 is approved by Sagar Chitre on 22 December 2026 and does not approve any artefact. On 22 December 2026 Sagar Chitre chose that coverage evidence-record uses the artefact D evidence-reference fields. The concrete canonical form version `0.1.0` is published for the named parameter-binding, manifest-baseline, and evidence-record fields. Evidence-record members, named as artefact D already names the evidence-reference fields: requestRef; decisionRef; approvalRef; executionRef; verificationRef; requestedAt; decidedAt; approvedAt; executedAt; outcomeStatus; recordDigest; chainRef; custodyAcknowledged. RFC 8785, SHA-256, and HMAC-SHA-256 stay chosen. The HMAC key stays unnamed. The published lists cover every named coverage. GK-ADR-038 is approved by Sagar Chitre on 22 December 2026. That approval does not approve any artefact. GK-ADR-042 is approved by Sagar Chitre on 22 December 2026. The published operation list is approved: in scope on both MCP 2026-07-28 and legacy 2025-11-25 are `tools/list` and `tools/call`, including baseline comparison, for traffic through the gateway or the bridge; out of scope and not enforced, as published in artefact C. That approval does not approve artefact C. On 22 December 2026 Sagar Chitre approved GK-ADR-044. A protocol-valid out-of-scope method is rejected by the gateway. It is not forwarded. The error code for that rejection stays unnamed until a citation names one. The exchange is not described as enforced. The unknown-method rule stays separate from this rejection. The 2026-07-28 unknown-method response is not applied to this out-of-scope case and is not copied onto 2025-11-25. The 2025-11-25 unknown-method code stays unnamed. The credential rules are approved. On 22 December 2026 Sagar Chitre chose MCP Bearer for the HTTP hop and RFC 8693 for downstream exchange. Proof-of-possession is not applicable to that named bearer credential type. DPoP and mutual TLS are not required. RFC 6750 and RFC 8693 are the cited mechanisms. On 22 December 2026 Sagar Chitre named the stdio or bridge credential type Environment-retrieved stdio credential. This name is Sagar Chitre's choice. MCP says STDIO implementations should retrieve credentials from the environment and does not itself name this type. Proof-of-possession is not applicable to this named type. The HTTP hop stays MCP Bearer. Proof-of-possession is not applicable to that bearer credential type. Downstream exchange stays RFC 8693. GK-ADR-041 is approved by Sagar Chitre on 22 December 2026. That approval does not approve artefact F. Artefact F is approved. Approval of artefact F does not close its open queries. Retention, key ownership, residency, the exact storage product, telemetry time limit, capacity inputs, support-window length, backup frequency, remediation times, and the core stack remain open. Earlier artefacts are approved. Approval of those artefacts does not close their open queries.
