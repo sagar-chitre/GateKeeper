@@ -153,5 +153,6 @@ Leftover: HMAC key, key owner, and key store stay unnamed. Digest proof that nee
 | Blueprint cover | Version 1.4, 22 December 2026. Kept. |
 | Blueprint footer | Version 2.0. Left uncorrected. See L-01. |
 | CLI draft | Drafted for review on 24 December 2026. Not approved. |
-| Open queries | Stay open. |
+| Open queries | Stay open, except the audit retention default recorded later on 24 December 2026 in `audit-retention-reference.md` and GK-ADR-045. |
+| Audit retention | Default 7 years, configurable, then archive. Recorded after this review. |
 | Tests, certifications, gates | None claimed. |

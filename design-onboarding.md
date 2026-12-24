@@ -5,7 +5,7 @@
 **Document status:** Review completed by the enterprise architect on 22 December 2026. Open queries stay open.
 **Date:** 22 December 2026
 **Inputs:** Blueprint v4 sections 3.3, 25, and 25.1; artefacts A, K, L, and O; `GK-REQ-0054`; `GK-REQ-0055`.
-**This guide does not invent client endpoints, credentials, regions, or retention periods. No conformance test has been run.**
+**This guide does not invent client endpoints, credentials, or regions. The default audit retention period is 7 years and is configurable. No conformance test has been run.**
 
 Identifiers: `GK-ONB`, `GK-SAMP`, `GK-CONF`.
 
@@ -23,7 +23,7 @@ The journey adopts blueprint section 3.3 and section 25. Both apply. `GK-REQ-005
 | 4 | GK-ONB-004 | Connect identity through the approved enterprise identity process. HTTP paths use the approved credential rules. stdio uses Environment-retrieved stdio credential. Bridge credential model, process supervision, and failure behaviour stay undesigned. | Credentials are not invented. |
 | 5 | GK-ONB-005 | Connect to the Governance MCP endpoint, route downstream MCP through the gateway, or place a managed bridge in front of local stdio. | A query is advisory. Gateway enforcement applies only to traffic that reaches the gateway. |
 | 6 | GK-ONB-006 | Discover or receive declared tools, canonicalise manifests, assess provenance and permissions, and approve the required versions. | A hash match is not proof of safety. |
-| 7 | GK-ONB-007 | Select a policy pack, data classification, risk tier, approval rules, and enforcement mode. Retention is selected only when a retention period has been decided. | Retention period stays open. |
+| 7 | GK-ONB-007 | Select a policy pack, data classification, risk tier, approval rules, and enforcement mode. Retention uses the default audit period of 7 years unless a different period is configured. | The period is configurable. After that period, audit files are archived. |
 | 8 | GK-ONB-008 | Run conformance checks in a non-production governance environment. | No conformance test has been run. |
 | 9 | GK-ONB-009 | Obtain asset-owner, security, architecture, and risk or compliance approval according to client policy. | Approved and Certified stay distinct. `GK-ADR-019`. |
 | 10 | GK-ONB-010 | Activate production: publish the signed policy bundle, enable approved routes, and monitor coverage. | Runtime evidence confirms whether enforcement is gateway-backed, SDK-backed, advisory, or observability-only. |
@@ -47,7 +47,7 @@ The developer portal is specified in `design-portal-and-dashboard.md`. This guid
 
 ## 3. Sample configuration approach
 
-A sample configuration is a shape. Client-specific values stay blank. The sample does not contain a real endpoint, credential, tenant name, region, or retention period.
+A sample configuration is a shape. Client-specific values stay blank. The sample does not contain a real endpoint, credential, tenant name, or region. The default audit retention period is 7 years and is configurable.
 
 ### GK-SAMP-001 — Native MCP query
 
@@ -147,7 +147,7 @@ Independent quality engineering runs certification. The building team does not c
 - Telemetry-only time limit.
 - Bridge credential model, process supervision, and failure behaviour.
 - HMAC key.
-- Retention period.
+- Archive storage product. How long archived audit files are kept after archive is not set.
 - Offline revocation channel.
 - Recertification interval.
 - Client-specific endpoints and credentials.
@@ -163,4 +163,4 @@ Review completed by the enterprise architect on 22 December 2026. No conformance
 | Telemetry-only duration criterion | Implementation-blocked | The time limit is unset. `GK-A-AC-009` stays blocked. |
 | Bridge credential steps | Implementation-blocked | Bridge credential model, process supervision, and failure behaviour stay undesigned. |
 | Conformance pack definition | Implementation ready as a test list marked not run | A passed result stays blocked. No test has been run. Digest proof stays blocked on the unnamed HMAC key. The unmediated bridge case stays blocked on bridge credentials. |
-| Discovery, retention, offline revocation, and recertification | Implementation-blocked | Discovery method, retention period, offline revocation channel, and recertification interval are not set. |
+| Discovery, retention, offline revocation, and recertification | Implementation-blocked | Discovery method, offline revocation channel, and recertification interval are not set. Audit retention default is 7 years, configurable, then archive. |

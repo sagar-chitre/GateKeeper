@@ -510,7 +510,7 @@ No control in this artefact requires the client to adopt a particular language, 
 | GK-F-OQ-008 | Approve disconnected control behaviour. Closed for degraded behaviour. GK-ADR-040 approved on 22 December 2026 by the enterprise architect. The exact offline revocation channel stays undesigned. |
 | GK-F-OQ-009 | GK-ADR-042 is approved by the enterprise architect on 22 December 2026. The published operation list is approved: in scope on both MCP 2026-07-28 and legacy 2025-11-25 are `tools/list` and `tools/call`, including baseline comparison, for traffic through the gateway or the bridge; out of scope and not enforced, as published in artefact C. That approval does not approve artefact C. On 22 December 2026 the enterprise architect approved GK-ADR-044. A protocol-valid out-of-scope method is rejected by the gateway. It is not forwarded. The error code for that rejection stays unnamed until a citation names one. The exchange is not described as enforced. The unknown-method rule stays separate from this rejection. The 2026-07-28 unknown-method response is not applied to this out-of-scope case and is not copied onto 2025-11-25. The 2025-11-25 unknown-method code stays unnamed. |
 | GK-F-OQ-010 | Approve artefact C product tool names. |
-| GK-F-OQ-011 | Decide evidence retention periods before artefact G is locked. GK-ADR-014. |
+| GK-F-OQ-011 | Audit retention default recorded on 24 December 2026: 7 years, configurable, then archive. GK-ADR-045. Other retention periods stay open where the records are not audit files. |
 
 ### 14.3 Risks
 

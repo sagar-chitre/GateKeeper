@@ -58,7 +58,7 @@
 | --- | --- |
 | HMAC key, key owner, and key store | No source names them. Not invented. |
 | Bridge credential model, process supervision, and failure behaviour | `GK-ADR-037` leaves them undesigned. Credentials not invented. |
-| Retention period, key ownership, residency, storage product | No source sets them. Not invented. |
+| Key ownership, residency, storage product, and archive storage product | No source sets them. Not invented. Audit retention default is 7 years, configurable, then archive. |
 | Telemetry-only time limit | `GK-ADR-043` leaves it unset. |
 | Gateway error codes for out-of-scope rejection and 2025-11-25 unknown method | No citation names them. |
 | Proposed Governance MCP tool names | Still proposed. `GK-ADR-031`. |
@@ -85,6 +85,6 @@ Review completed by the enterprise architect on 22 December 2026.
 
 Implementation ready, where the design itself is complete: portal modules and dashboard display rules; rate-limit and action-budget control rules without numeric values; output validation when an approved schema exists; non-goals, agent patterns, governance domains, policy-pack lifecycle, Control Mapping, and change classes; onboarding steps, blank samples, and the client guide; optional adapter designs; hosting reference descriptions, network views, and the sizing methodology.
 
-Implementation-blocked: numeric rates, budgets, thresholds, and cost budgets; measure baselines and results; discovery method; telemetry time limit; bridge credentials; HMAC key; retention, key ownership, residency, and storage product; unnamed error codes; isolation test bar; workload and sizing numbers; programme dates and budget; portal URL, release name, and publication date; output validation when no output schema is available; conformance results; adapter certification; offline revocation channel; recertification interval; support window; severity times; SBOM; reconciled gate model. No test has been run. No adapter is certified. No gate has passed.
+Implementation-blocked: numeric rates, budgets, thresholds, and cost budgets; measure baselines and results; discovery method; telemetry time limit; bridge credentials; HMAC key; key ownership, residency, storage product, and archive storage product; unnamed error codes; isolation test bar; workload and sizing numbers; programme dates and budget; portal URL, release name, and publication date; output validation when no output schema is available; conformance results; adapter certification; offline revocation channel; recertification interval; support window; severity times; SBOM; reconciled gate model. No test has been run. No adapter is certified. No gate has passed.
 
 CLI draft, 24 December 2026, not approved: `design-cli.md` covers inventory, policy, approvals, audit, incidents, reporting, and administration. Proposed commands, each proposed for review on 24 December 2026 and not approved: `inventory`, `policy`, `approvals`, `audit`, `incidents`, `reporting`, `administration`. Those command groups are drafted for review. They are not implementation ready as an approved design. Flags, executable name, CLI credential type, CLI transport binding, and CLI error codes stay implementation-blocked. Existing open queries stay open.

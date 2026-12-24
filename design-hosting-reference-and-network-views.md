@@ -134,7 +134,7 @@ The profiles remain `GK-I-PRF-001` to `GK-I-PRF-004`. They are packaging choices
 Sizing method, with no numbers:
 
 1. State the workload inputs artefact J names as missing: throughput, concurrency, tenant count, payload size, evidence volume, HITL volume, and query volume. `GK-J-CAP-001` to `GK-J-CAP-009`.
-2. State retention only after a retention period is decided.
+2. State the configured audit retention period. The default is 7 years. After that period, audit files are archived.
 3. State the availability target as the unvalidated section 12 planning target, and measure it only after a measurement window exists.
 4. Size the control plane, gateway, and evidence path separately, because they scale independently. `GK-REQ-0159`.
 5. Do not publish a CPU, memory, or instance count before those inputs exist.

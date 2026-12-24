@@ -155,9 +155,9 @@ Each group names the portal capability it covers, the proposed command, the cont
 
 - **Proposed command:** `audit`. Proposed for review on 24 December 2026. Not approved.
 - **Covers:** Portal capability “audit”. Blueprint section 4. Module `GK-PORTAL-008`. Evidence fields in `GK-G-ENT-011` and the artefact D evidence-reference fields.
-- **Operations:** Search recorded events. Show integrity verification result, retention state, and controlled export. Show retention period, key ownership, residency, and storage product as unset.
+- **Operations:** Search recorded events. Show integrity verification result, retention state, and controlled export. Show the default audit retention period of 7 years, or the configured period, and show archive after that period. Show key ownership, residency, and storage product as unset.
 - **Digest:** A matching manifest hash is shown as integrity evidence. It is not shown as proof that the tool is safe. `GK-ADR-007`. Digest proof that needs the unnamed HMAC key is shown as incomplete.
-- **Does not:** Show full prompts or payloads by default. `GK-ADR-014`. Invent a retention period, key owner, region, or storage product.
+- **Does not:** Show full prompts or payloads by default. `GK-ADR-014`. Invent a key owner, region, or storage product. The default audit retention period is 7 years and is configurable.
 - **Custody:** Runtime capture stays separate from control-plane evidence custody. `GK-ADR-032`. The CLI does not rewrite evidence history.
 
 ### GK-CLI-005 — Incidents
@@ -187,7 +187,7 @@ Each group names the portal capability it covers, the proposed command, the cont
   - Record an integration registration: pattern, mode, contract version, and uncovered paths.
   - Distribute an already approved, signed policy bundle. The CLI does not activate an unsigned bundle.
   - Show residency, key ownership, and retention as open until those values are decided.
-- **Branding:** Fields named by artefact O section 7 may be recorded when a client supplies them. No client name, logo, region, or retention period is invented.
+- **Branding:** Fields named by artefact O section 7 may be recorded when a client supplies them. No client name, logo, or region is invented. The default audit retention period is 7 years and is configurable.
 - **Limit:** A CLI administration command is not isolation. Authorisation is enforced by the control-plane services. `GK-ADR-011`.
 - **Fail closed:** A timed-out or unauthenticated administration mutation does not apply a partial privileged change. Artefact E, `GK-E-SVC-001`.
 
@@ -226,7 +226,7 @@ The CLI does not add operations that the portal and the approved control plane d
 - Baselines and results for `GK-Q-OUT-001` to `GK-Q-OUT-012`.
 - Isolation test bar.
 - HMAC key, key owner, and key store.
-- Retention period, key ownership, residency, and storage product.
+- Key ownership, residency, and storage product. Audit retention default is 7 years, configurable, then archive.
 - Telemetry-only time limit.
 - Bridge credential model, process supervision, and failure behaviour.
 - Offline revocation channel.

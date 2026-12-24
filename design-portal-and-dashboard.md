@@ -22,7 +22,7 @@ Constraints that stay in force:
 - The product is judged by discovered, governed, and enforced activity, not by the number of agents registered in the portal. Blueprint section 22. `GK-REQ-0012`.
 - Coverage is reported against discovered activity. Blueprint section 18.
 - Section 11 recommends React + TypeScript for the portal. That recommendation is adopted here as the design basis for the portal implementation. It is not rewritten into a mandatory stack. `GK-ADR-027` still treats section 11 as a recommendation, not a selected stack, and still forbids a client technology mandate.
-- No baseline, result, price, region, retention period, or date is invented. Artefact Q records that no section 18 measure has a recorded baseline or a recorded result.
+- No baseline, result, price, region, or date is invented. The default audit retention period is 7 years and is configurable. Artefact Q records that no section 18 measure has a recorded baseline or a recorded result.
 
 The governance portal is the experience host. Dashboards, the approval centre, the admin console, and the developer portal are surfaces inside that experience. They call control-plane services. They do not execute downstream tools. `GK-E-SVC-001`, `GK-B-CMP-001`.
 
@@ -121,7 +121,7 @@ Blueprint section 17 is the module list. Each module states what the screen show
 - **Shows:** Searchable events, integrity verification result, retention state, and controlled export. Evidence fields are those in `GK-G-ENT-011` and the artefact D evidence-reference fields.
 - **Users:** Compliance auditor, platform operator.
 - **Presents:** `GK-Q-OUT-008` evidence completeness, as missing until measured. Default view does not show full prompts or payloads. `GK-ADR-014`.
-- **Open display:** Retention period, key ownership, residency, and the exact storage product stay open. The screen shows those items as unset. It does not invent them.
+- **Open display:** The default audit retention period is 7 years and is configurable. After that period, audit files are archived. Key ownership, residency, and the exact storage product stay open. The archive storage product stays unnamed. The screen shows the default audit retention period of 7 years, or the configured period, and shows archive after that period. It shows key ownership, residency, and storage product as unset. It does not invent those open values.
 
 ### GK-PORTAL-009 — Incident centre
 
@@ -135,7 +135,7 @@ Blueprint section 17 is the module list. Each module states what the screen show
 - **Shows:** Tenant, organisational scope, roles, integrations, configuration, and policy distribution. Artefact O section 7 names configuration, policy packs, integration profiles, and branding, including client name, roles, organisational hierarchy, and report templates.
 - **Users:** Platform operator. The client remains accountable for tenant policy.
 - **Presents:** Hosting model, integration pattern, governance mode, contract version, and uncovered paths for each registration. `GK-G-ENT-004`.
-- **Does not show:** A client name, logo, region, or retention period that the sources do not state.
+- **Does not show:** A client name, logo, or region that the sources do not state. The default audit retention period is 7 years and is configurable.
 
 **Module count:** 10.
 
@@ -214,7 +214,7 @@ It does not issue a runtime-enforced label. It does not require a client languag
 - Discovery method for coverage denominators.
 - Baselines and results for `GK-Q-OUT-001` to `GK-Q-OUT-012`.
 - Isolation test bar.
-- Retention period, key ownership, residency, and storage product.
+- Key ownership, residency, and storage product. Audit retention default is 7 years, configurable, then archive.
 
 ## 9. Implementation readiness
 

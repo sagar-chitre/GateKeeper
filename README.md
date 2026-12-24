@@ -14,13 +14,14 @@ Read the files in this order. Later files depend on earlier ones. Open queries s
 2. `acronyms.md`, for the short names used in the other files.
 3. `GateKeeper_AI_Architecture_and_Delivery_Blueprint_v4.docx`, the baseline source used for the design.
 4. `requirements-traceability-matrix.md`, for the approved requirements baseline.
-5. `architectural-decisions.md`, for the 44 approved decisions. None remain proposed.
-6. `artefact-a-requirements-capability-catalogue.md` through `artefact-q-business-case.md`, in letter order. Each artefact is approved. Approval does not close its open queries.
-7. `architecture-and-contract-consistency.md`, a validation report. It does not approve those artefacts.
-8. `architecture-diagram.md`, the published architecture view.
-9. `missing-design-index.md`, then `design-portal-and-dashboard.md`, `design-runtime-controls.md`, `design-governance-catalogue.md`, `design-onboarding.md`, `design-enterprise-adapters.md`, and `design-hosting-reference-and-network-views.md`. Review of those design files was completed by the enterprise architect on 22 December 2026.
-10. `consistency-and-adversarial-review.md`, the consistency audit of 24 December 2026. It does not approve the CLI draft.
-11. `design-cli.md` last. It was drafted for review on 24 December 2026 and is not approved.
+5. `architectural-decisions.md`, for the 44 decisions approved on 22 December 2026, and for GK-ADR-045 recorded on 24 December 2026. None remain proposed.
+6. `audit-retention-reference.md`, for the audit files, the default 7-year retention, the configurable period, and archive after that period.
+7. `artefact-a-requirements-capability-catalogue.md` through `artefact-q-business-case.md`, in letter order. Each artefact is approved. Approval does not close its open queries.
+8. `architecture-and-contract-consistency.md`, a validation report. It does not approve those artefacts.
+9. `architecture-diagram.md`, the published architecture view.
+10. `missing-design-index.md`, then `design-portal-and-dashboard.md`, `design-runtime-controls.md`, `design-governance-catalogue.md`, `design-onboarding.md`, `design-enterprise-adapters.md`, and `design-hosting-reference-and-network-views.md`. Review of those design files was completed by the enterprise architect on 22 December 2026.
+11. `consistency-and-adversarial-review.md`, the consistency audit of 24 December 2026. It does not approve the CLI draft.
+12. `design-cli.md` last. It was drafted for review on 24 December 2026 and is not approved.
 
 ## What the platform can do
 
@@ -33,7 +34,7 @@ It can:
 - Answer a question about those rules. An answer is advice.
 - Stop or pause an action when that action actually goes through a path the platform controls.
 - Ask a person to approve one exact action. If the action later changes, that approval no longer counts.
-- Keep a record that another person can check later.
+- Keep an audit record of governed actions that another person can check later. The default retention for those audit files is 7 years. The period is configurable. After that period, the audit files are archived.
 - Let teams keep the languages, tools, model providers, and clouds they already use.
 - Work alongside the identity, logging, risk, secrets, and data-loss systems the organisation already has.
 
@@ -120,9 +121,11 @@ Every production governed path produces append-only, tamper-evident evidence tha
 
 If required evidence cannot be recorded durably, the outcome is not reported as a successful governed execution. Default evidence stores metadata and references. Full prompts and payloads are not stored by default. A matching manifest hash is integrity evidence. It is not proof that a tool is safe.
 
+The default audit retention period is 7 years. The period is configurable. After that period, audit files are archived. The reference is `audit-retention-reference.md`. Key ownership, residency, the evidence storage product, and the archive storage product stay open.
+
 ## Decisions already taken
 
-The requirements baseline and the architectural decisions in `architectural-decisions.md` were approved by the enterprise architect on 22 December 2026. That file records 44 approved decisions and none still proposed. Approving those decisions does not approve the later architecture artefacts. Artefacts A through Q were approved separately by the enterprise architect on 22 December 2026. Approval of an artefact does not close its open queries.
+The requirements baseline and the architectural decisions in `architectural-decisions.md` were approved by the enterprise architect on 22 December 2026. That file records 44 decisions approved on 22 December 2026 and none still proposed. On 24 December 2026 GK-ADR-045 recorded the default audit retention period as 7 years, configurable, with archive after that period. Approving those decisions does not approve the later architecture artefacts. Artefacts A through Q were approved separately by the enterprise architect on 22 December 2026. Approval of an artefact does not close its open queries.
 
 A later reader may take up a choice that is still open. The approved decisions below stay the recorded choices unless a later approval changes them. Open queries stay open. Items that stay open are listed later in this file and are not filled in here.
 
@@ -157,7 +160,7 @@ A later reader may take up a choice that is still open. The approved decisions b
 - GK-ADR-029: A starter deployment without a gateway is not runtime-enforced.
 - GK-ADR-030: The platform supports MCP revision 2026-07-28 and dual-era revision 2025-11-25.
 - GK-ADR-031: Illustrative governance tool names are product extensions. They are not MCP protocol methods. Proposed names in artefact C are not frozen.
-- GK-ADR-032: Runtime components capture evidence and hand it off. Custody sits behind controls the producing runtime cannot use to rewrite history. Retention period, key ownership, residency, and the exact storage product stay open.
+- GK-ADR-032: Runtime components capture evidence and hand it off. Custody sits behind controls the producing runtime cannot use to rewrite history. Key ownership, residency, and the exact storage product stay open.
 - GK-ADR-033: Any language may be governed through MCP, REST, or events. Absence of a platform SDK is not a reason to refuse governance.
 - GK-ADR-034: The uploaded blueprint, sections 1–31, is the baseline content. Cover and footer version strings are recorded as document-control defects.
 - GK-ADR-035: The selected policy engine is OPA/Rego. Cedar is not selected. An unsigned bundle must not be activated. The platform operator authors, tests, and publishes after the risk owner approves.
@@ -170,6 +173,7 @@ A later reader may take up a choice that is still open. The approved decisions b
 - GK-ADR-042: Gateway enforcement covers `tools/list` and `tools/call`, including baseline comparison, for traffic through the gateway or the bridge. Other published MCP operations are out of scope and are not enforced. The 2025-11-25 unknown-method code stays unnamed.
 - GK-ADR-043: Telemetry-only onboarding is transitional only and is labelled monitoring, never enforcement. The time limit stays unset.
 - GK-ADR-044: A protocol-valid out-of-scope method is rejected by the gateway and is not forwarded. The error code stays unnamed until a citation names one.
+- GK-ADR-045: The default audit retention period is 7 years. The period is configurable. After that period, audit files are archived. The archive storage product stays unnamed.
 
 ## Architecture diagram
 
@@ -264,6 +268,7 @@ This repository currently holds the architecture source, the architecture diagra
 | `GateKeeper_AI_Architecture_and_Delivery_Blueprint_v4.docx` | Baseline blueprint used for the design. Saved cover Version 1.4. Footer still Version 2.0 |
 | `requirements-traceability-matrix.md` | Requirements traceability matrix. The requirements baseline is approved |
 | `architectural-decisions.md` | Architectural decision record. The decisions are approved |
+| `audit-retention-reference.md` | Audit files, default 7-year retention, configurable period, and archive after that period. Recorded on 24 December 2026 |
 | `architecture-and-contract-consistency.md` | Validation report for the architecture and contract artefacts. It is not an approval |
 | `artefact-a-requirements-capability-catalogue.md` | Artefact A. Requirements and capability catalogue |
 | `artefact-b-architecture.md` | Artefact B. Logical and physical architecture |
@@ -310,7 +315,9 @@ The approved artefacts name these items as still open. They are not filled in he
 - The time limit for transitional telemetry-only onboarding is unset.
 - Bridge credential model, process supervision, and failure behaviour stay to be designed.
 - The HMAC key, key owner, and key store stay unnamed.
-- Retention period, key ownership, residency, and the exact storage product stay open.
+- Key ownership, residency, and the exact storage product stay open.
+- The archive storage product stays unnamed. How long archived audit files are kept after archive is not set.
+- Retention periods for inventory, policy, manifests, and runtime events stay open where those records are not audit files.
 - The exact offline revocation channel stays undesigned.
 - The error code for rejecting a protocol-valid out-of-scope method stays unnamed until a citation names one.
 - The 2025-11-25 unknown-method code stays unnamed.

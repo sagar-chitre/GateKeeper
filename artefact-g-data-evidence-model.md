@@ -36,8 +36,9 @@ Binding constraints:
 - Evidence is append-only, tamper-evident, and independently verifiable. GK-ADR-024.
 - An acknowledged evidence event is not lost. GK-REQ-0128.
 - Default evidence stores metadata and references. Prompts and payloads are not stored by default. GK-ADR-014.
-- Retention periods, key ownership, and residency regions are not invented. They are recorded as open decisions.
-- The capture and custody boundary is shown and approved. GK-ADR-032. That approval does not approve this artefact. Retention period, key ownership, residency, and the exact storage product stay open.
+- On 24 December 2026 the default audit retention period was set to 7 years. The period is configurable. After that period, audit files are archived. GK-ADR-045. The reference is `audit-retention-reference.md`.
+- Key ownership and residency regions are not invented. They stay open. Retention periods for inventory, policy, manifests, and runtime events stay open where those records are not audit files.
+- The capture and custody boundary is shown and approved. GK-ADR-032. That approval does not approve this artefact. Key ownership, residency, and the exact storage product stay open. The archive storage product stays unnamed.
 - Digest fields may be stored. Chosen pieces: RFC 8785, SHA-256 from NIST FIPS 180-4, HMAC from NIST FIPS 198-1 using SHA-256. HMAC key unnamed. On 22 December 2026 the enterprise architect chose that coverage evidence-record uses the artefact D evidence-reference fields. The concrete canonical form version `0.1.0` is published for the named parameter-binding, manifest-baseline, and evidence-record fields. Evidence-record members, named as artefact D already names the evidence-reference fields: requestRef; decisionRef; approvalRef; executionRef; verificationRef; requestedAt; decidedAt; approvedAt; executedAt; outcomeStatus; recordDigest; chainRef; custodyAcknowledged. RFC 8785, SHA-256, and HMAC-SHA-256 stay chosen. The HMAC key stays unnamed. The published lists cover every named coverage. GK-ADR-038 is approved by the enterprise architect on 22 December 2026. That approval does not approve any artefact.
 - GK-ADR-032 is approved. GK-ADR-036 is approved and does not approve this artefact. GK-ADR-037 is approved and does not approve this artefact. Bridge credential model, process supervision, and failure behaviour stay to be designed. Credentials are not invented. GK-ADR-040 is approved by the enterprise architect on 22 December 2026 and does not approve this artefact. The exact offline revocation channel stays undesigned. GK-ADR-035 is approved by the enterprise architect on 22 December 2026. That approval does not approve this artefact. On 22 December 2026 the enterprise architect selected OPA/Rego. Cedar is not selected. The selected policy ownership, testing, and approval model is: the platform operator authors, tests, and publishes after the risk owner approves. GK-ADR-038 is approved by the enterprise architect on 22 December 2026. GK-ADR-041 is approved by the enterprise architect on 22 December 2026 and does not approve any artefact. On 22 December 2026 the enterprise architect chose that coverage evidence-record uses the artefact D evidence-reference fields. The concrete canonical form version `0.1.0` is published for the named parameter-binding, manifest-baseline, and evidence-record fields. Evidence-record members, named as artefact D already names the evidence-reference fields: requestRef; decisionRef; approvalRef; executionRef; verificationRef; requestedAt; decidedAt; approvedAt; executedAt; outcomeStatus; recordDigest; chainRef; custodyAcknowledged. RFC 8785, SHA-256, and HMAC-SHA-256 stay chosen. The HMAC key stays unnamed. The published lists cover every named coverage. GK-ADR-038 is approved by the enterprise architect on 22 December 2026. That approval does not approve any artefact. GK-ADR-042 is approved by the enterprise architect on 22 December 2026. The published operation list is approved: in scope on both MCP 2026-07-28 and legacy 2025-11-25 are `tools/list` and `tools/call`, including baseline comparison, for traffic through the gateway or the bridge; out of scope and not enforced, as published in artefact C. That approval does not approve artefact C. On 22 December 2026 the enterprise architect approved GK-ADR-044. A protocol-valid out-of-scope method is rejected by the gateway. It is not forwarded. The error code for that rejection stays unnamed until a citation names one. The exchange is not described as enforced. The unknown-method rule stays separate from this rejection. The 2026-07-28 unknown-method response is not applied to this out-of-scope case and is not copied onto 2025-11-25. The 2025-11-25 unknown-method code stays unnamed. The credential rules are approved. On 22 December 2026 the enterprise architect chose MCP Bearer for the HTTP hop and RFC 8693 for downstream exchange. Proof-of-possession is not applicable to that named bearer credential type. DPoP and mutual TLS are not required. RFC 6750 and RFC 8693 are the cited mechanisms. On 22 December 2026 the enterprise architect named the stdio or bridge credential type Environment-retrieved stdio credential. This name is the enterprise architect's choice. MCP says STDIO implementations should retrieve credentials from the environment and does not itself name this type. Proof-of-possession is not applicable to this named type. The HTTP hop stays MCP Bearer. Proof-of-possession is not applicable to that bearer credential type. Downstream exchange stays RFC 8693. GK-ADR-041 is approved by the enterprise architect on 22 December 2026. That approval does not approve artefact F. Artefact F is approved. Approval of artefact F does not close its open queries.
 - Privileged production actions must use a controlled path. The starter privileged-action catalogue is approved. The telemetry-only time limit and artefact C product tool names stay open.
@@ -55,7 +56,7 @@ Logical separation, not a mandated product:
 
 Blueprint section 10 recommends relational storage, event streaming, and immutable object storage. Those are logical separations. A deployment may choose products that meet the constraints. GK-ADR-010, GK-ADR-027.
 
-This artefact is approved. GK-ADR-032 is approved. That approval does not approve artefact G. Artefact G still requires its own approval gate. Retention period, key ownership, residency, and the exact storage product stay open.
+This artefact is approved. GK-ADR-032 is approved. That approval does not approve artefact G. Artefact G still requires its own approval gate. On 24 December 2026 the default audit retention period was set to 7 years, configurable, with archive after that period. Key ownership, residency, and the exact storage product stay open. The archive storage product stays unnamed.
 
 ---
 
@@ -240,7 +241,7 @@ A changed bound parameter sets status to `invalidated`. A null digest is not sto
 | `eventDigest` | Digest reference. Algorithm approved. HMAC key unnamed. |
 | `checkpointRef` | Signed checkpoint reference |
 | `storageRef` | Integrity-store reference |
-| `retentionState` | `locked`, `hold`, or `unable-to-lock` |
+| `retentionState` | `locked`, `hold`, `unable-to-lock`, or `archived` |
 | `integrityState` | `intact`, `tamper-detected`, or `unverified` |
 | `payloadMode` | `metadata-only`, `redacted`, or `selected-payload` |
 | `acknowledgedAt` | Set only when custody acknowledgement occurs. Durable handoff precedes acknowledgement of the governed outcome. GK-ADR-032 approved. This artefact is approved. Approval of this artefact does not close its open queries. |
@@ -332,7 +333,7 @@ Approved:
 5. Where policy requires evidence for a governed outcome, the outcome is not acknowledged as successful until the handoff is durable.
 6. An acknowledged event is not lost.
 
-GK-ADR-032 is approved. Runtime components hand evidence off durably before acknowledging the governed outcome where policy requires evidence. This section records that boundary. Artefact G is approved. Approval of this artefact does not close its open queries. Retention period, key ownership, residency, and the exact storage product stay open.
+GK-ADR-032 is approved. Runtime components hand evidence off durably before acknowledging the governed outcome where policy requires evidence. This section records that boundary. Artefact G is approved. Approval of this artefact does not close its open queries. On 24 December 2026 the default audit retention period was set to 7 years, configurable, with archive after that period. Key ownership, residency, and the exact storage product stay open. The archive storage product stays unnamed.
 
 ```mermaid
 flowchart LR
@@ -365,20 +366,20 @@ A verifier recomputes the tenant chain, checks checkpoint signatures, and report
 
 ## 6. Retention model
 
-Retention lock is required for evidence that claims the integrity bar. The duration of retention is not decided.
+Retention lock is required for evidence that claims the integrity bar. On 24 December 2026 the default audit retention period was set to 7 years. The period is configurable. After that period, audit files are archived. GK-ADR-045. The reference is `audit-retention-reference.md`.
 
 | Data class | Retention rule in this artefact | Open item |
 | --- | --- | --- |
-| Evidence | Retention-locked for the integrity bar. Period not set. | GK-G-OPEN-001 |
-| Approvals and decisions | Kept for correlation with evidence. Period not set. | GK-G-OPEN-001 |
+| Evidence | Retention-locked for the integrity bar. Default 7 years, configurable. Archive after the period. | Archive storage product unnamed. |
+| Approvals and decisions | Kept for correlation with evidence. Default 7 years, configurable. Archive after the period. | Archive storage product unnamed. |
 | Inventory, policy, manifests | Version history retained. Period not set. | GK-G-OPEN-001 |
 | Runtime events | May be shorter than evidence if the evidence record remains. Period not set. | GK-G-OPEN-001 |
-| Payload captures | Only if explicitly configured. Period not set. | GK-G-OPEN-001 |
+| Payload captures | Only if explicitly configured. When captured as evidence, default 7 years, configurable, then archive. | Archive storage product unnamed when the capture is an audit file. |
 | Telemetry-only monitoring | Transitional. Time limit unset. | GK-ADR-043 |
 
 If a deployment cannot retention-lock evidence, that deployment must not be described as meeting the evidence requirement. GK-REQ-0122.
 
-Deletion before the approved retention period is not designed, because the period is open. A legal hold, if later required, is not invented here.
+Deletion before the configured audit retention period is not performed. After that period, audit files are archived. A legal hold, if later required, is not invented here. How long an archived audit file is kept after archive is not set. The archive storage product stays unnamed.
 
 Key ownership and residency:
 
@@ -431,7 +432,7 @@ Artefact C is the approved protocol source for MCP revisions stored on an integr
 
 | ID | Item | Status |
 | --- | --- | --- |
-| GK-G-OPEN-001 | Retention periods for evidence, decisions, approvals, inventory, events, and payload captures | Open. Not invented. |
+| GK-G-OPEN-001 | Retention periods. Audit files: default 7 years, configurable, then archive. Inventory, policy, manifests, and runtime events: period stays open where those records are not audit files. | Audit default recorded on 24 December 2026. GK-ADR-045. Other periods stay open. |
 | GK-G-OPEN-002 | Evidence key ownership, including whether client-managed keys are the default | Open. Managed keys and rotation remain required. |
 | GK-G-OPEN-003 | Residency regions for control-plane metadata and evidence | Open. Region selection is allowed and not numbered. |
 | GK-G-OPEN-004 | Evidence custody boundary and acknowledgement point | Approved. GK-ADR-032. Artefact G is approved. Approval of artefact G does not close its open queries. |
@@ -451,7 +452,7 @@ Artefact C is the approved protocol source for MCP revisions stored on an integr
 | GK-ADR-035 | Policy records name the selected engine. Selected engine is OPA/Rego. Cedar is not selected. Bundle activation requires signature verification; an unsigned bundle must not be activated. This is a GateKeeper rule; published OPA signing is not automatic. GateKeeper still maps the OPA result onto ALLOW, DENY, REQUIRE_HITL, QUARANTINE, and INDETERMINATE. This text does not invent that mapping. Undefined, missing, unverifiable, expired, or revoked policy must not become ALLOW. OPA keep-previous-bundle behaviour is not the GateKeeper expired or unverifiable rule. Determinism stays a GateKeeper rule. Time and http.send can change a result across evaluations; that published OPA fact does not add a new requirement, and no forbidden Rego builtin list is invented. The selected policy ownership, testing, and approval model is: the platform operator authors, tests, and publishes after the risk owner approves. GK-ADR-035 is approved by the enterprise architect on 22 December 2026. That approval does not approve this artefact. Artefact F is not locked or approved by the GK-ADR-035 approval. |
 | GK-ADR-037 | Approved. Bridge registrations do not lock a credential model. This artefact is approved. Approval of this artefact does not close its open queries. |
 | GK-ADR-038 | Approved by the enterprise architect on 22 December 2026. Digest fields stored. Chosen pieces: RFC 8785, SHA-256 from NIST FIPS 180-4, HMAC from NIST FIPS 198-1 using SHA-256. HMAC key unnamed. Concrete canonical form published for the named parameter-binding, manifest-baseline, and evidence-record fields. Evidence-record field list is the artefact D evidence-reference fields. GK-ADR-038 is approved by the enterprise architect on 22 December 2026. |
-| GK-ADR-040 | Approved. Disconnected-mode degraded behaviour recorded. Offline revocation channel undesigned. Retention periods stay open. This artefact is approved. Approval of this artefact does not close its open queries. |
+| GK-ADR-040 | Approved. Disconnected-mode degraded behaviour recorded. Offline revocation channel undesigned. Audit retention default recorded under GK-ADR-045. Other retention periods stay open. This artefact is approved. Approval of this artefact does not close its open queries. |
 | GK-ADR-041 | Identity records do not select token exchange. Approved by the enterprise architect on 22 December 2026. Credential rules approved. Chosen pieces: MCP Bearer for the HTTP hop, RFC 6750; downstream exchange RFC 8693. Proof-of-possession is not applicable to that named bearer credential type. DPoP and mutual TLS are not required. stdio or bridge credential type: Environment-retrieved stdio credential. This name is the enterprise architect's choice. MCP does not itself name this type. Proof-of-possession is not applicable to this named type. That approval does not approve artefact F. |
 | GK-ADR-042 | Execution events do not expand gateway method scope. Approved. Published operation list approved by the enterprise architect on 22 December 2026. Does not approve artefact C. GK-ADR-044 records that a protocol-valid out-of-scope method is rejected by the gateway and is not forwarded. The error code for that rejection stays unnamed. The 2025-11-25 unknown-method code stays unnamed. |
 
@@ -460,7 +461,7 @@ Artefact C is the approved protocol source for MCP revisions stored on an integr
 | Risk | Response |
 | --- | --- |
 | Local logs treated as evidence | Section 5.2. Boundary approved. This artefact is approved. Approval of this artefact does not close its open queries. |
-| Retention period invented | Section 6 and GK-G-OPEN-001. |
+| Retention period invented beyond the recorded audit default | Section 6, GK-ADR-045, and GK-G-OPEN-001. |
 | Key ownership or residency invented | GK-G-OPEN-002 and GK-G-OPEN-003. |
 | Integrity sold as optional | Section 5.1. |
 | Cross-tenant evidence read | Section 2 and GK-G-FAIL-003. |
@@ -477,7 +478,7 @@ Artefact C is the approved protocol source for MCP revisions stored on an integr
 2. Tenant isolation is explicit.
 3. Evidence is append-only, tamper-evident, and independently verifiable. Acknowledged evidence is not lost.
 4. Default evidence minimises prompts and payloads.
-5. Retention periods, key ownership, and residency are either decided or explicitly left open. This artefact leaves them open. Approval of this artefact does not close its open queries.
+5. Retention periods, key ownership, and residency are either decided or explicitly left open. On 24 December 2026 the audit retention default was recorded. Key ownership, residency, and non-audit retention periods stay open. Approval of this artefact does not close its open queries.
 6. The custody boundary is approved or explicitly left proposed. GK-ADR-032 is approved. That approval does not approve this artefact.
 7. Failure cases in section 7 are present.
 8. GK-ADR-032 is approved and does not approve this artefact. GK-ADR-036 is approved and does not approve this artefact. GK-ADR-037 is approved and does not approve this artefact. GK-ADR-040 is approved and does not approve this artefact. The exact offline revocation channel stays undesigned. GK-ADR-035 is approved by the enterprise architect on 22 December 2026. That approval does not approve this artefact. On 22 December 2026 the enterprise architect selected OPA/Rego. Cedar is not selected. The selected policy ownership, testing, and approval model is: the platform operator authors, tests, and publishes after the risk owner approves. GK-ADR-038 is approved by the enterprise architect on 22 December 2026 and does not approve this artefact. GK-ADR-041 is approved by the enterprise architect on 22 December 2026 and does not approve this artefact. On 22 December 2026 the enterprise architect chose that coverage evidence-record uses the artefact D evidence-reference fields. The concrete canonical form version `0.1.0` is published for the named parameter-binding, manifest-baseline, and evidence-record fields. Evidence-record members, named as artefact D already names the evidence-reference fields: requestRef; decisionRef; approvalRef; executionRef; verificationRef; requestedAt; decidedAt; approvedAt; executedAt; outcomeStatus; recordDigest; chainRef; custodyAcknowledged. RFC 8785, SHA-256, and HMAC-SHA-256 stay chosen. The HMAC key stays unnamed. The published lists cover every named coverage. GK-ADR-038 is approved by the enterprise architect on 22 December 2026. That approval does not approve any artefact. That approval does not approve this artefact. GK-ADR-042 is approved by the enterprise architect on 22 December 2026. The published operation list is approved: in scope on both MCP 2026-07-28 and legacy 2025-11-25 are `tools/list` and `tools/call`, including baseline comparison, for traffic through the gateway or the bridge; out of scope and not enforced, as published in artefact C. That approval does not approve artefact C. On 22 December 2026 the enterprise architect approved GK-ADR-044. A protocol-valid out-of-scope method is rejected by the gateway. It is not forwarded. The error code for that rejection stays unnamed until a citation names one. The exchange is not described as enforced. The unknown-method rule stays separate from this rejection. The 2026-07-28 unknown-method response is not applied to this out-of-scope case and is not copied onto 2025-11-25. The 2025-11-25 unknown-method code stays unnamed. The credential rules are approved. On 22 December 2026 the enterprise architect chose MCP Bearer for the HTTP hop and RFC 8693 for downstream exchange. Proof-of-possession is not applicable to that named bearer credential type. DPoP and mutual TLS are not required. RFC 6750 and RFC 8693 are the cited mechanisms. On 22 December 2026 the enterprise architect named the stdio or bridge credential type Environment-retrieved stdio credential. This name is the enterprise architect's choice. MCP says STDIO implementations should retrieve credentials from the environment and does not itself name this type. Proof-of-possession is not applicable to this named type. The HTTP hop stays MCP Bearer. Proof-of-possession is not applicable to that bearer credential type. Downstream exchange stays RFC 8693. GK-ADR-041 is approved by the enterprise architect on 22 December 2026. That approval does not approve artefact F. Artefact F is approved. Approval of artefact F does not close its open queries.
@@ -502,7 +503,8 @@ Artefact C is the approved protocol source for MCP revisions stored on an integr
 | GK-ADR-040 | Approved. Offline revocation channel undesigned. This artefact is approved. Approval of this artefact does not close its open queries. |
 | GK-ADR-041 | Approved by the enterprise architect on 22 December 2026. Credential rules approved. Chosen pieces: MCP Bearer for the HTTP hop, RFC 6750; downstream exchange RFC 8693. Proof-of-possession is not applicable to that named bearer credential type. DPoP and mutual TLS are not required. stdio or bridge credential type: Environment-retrieved stdio credential. This name is the enterprise architect's choice. MCP does not itself name this type. Proof-of-possession is not applicable to this named type. That approval does not approve artefact F. |
 | GK-ADR-042 | Approved. Published operation list approved by the enterprise architect on 22 December 2026. Does not approve artefact C. GK-ADR-044 records that a protocol-valid out-of-scope method is rejected by the gateway and is not forwarded. The error code for that rejection stays unnamed. The 2025-11-25 unknown-method code stays unnamed. |
-| Retention periods | Open. |
+| Audit retention | Default 7 years, configurable, then archive. GK-ADR-045. |
+| Other retention periods | Open where the records are not audit files. |
 | Evidence key ownership | Open. |
 | Residency regions | Open. |
 | Telemetry-only time limit | Unset. |
@@ -531,4 +533,4 @@ Artefact C is the approved protocol source for MCP revisions stored on an integr
 | `mappingAuthor` | Author role |
 | `mappingStatus` | `unassessed`, `assessed-applicable`, `assessed-not-applicable`, or `gap` |
 
-Mapping rules stay those in artefact O, `GK-O-MAP-001`. No framework is assessed. A completed framework assessment stays implementation-blocked. Retention period, key ownership, residency, and the exact storage product stay open. The fuller statement is `design-governance-catalogue.md`.
+Mapping rules stay those in artefact O, `GK-O-MAP-001`. No framework is assessed. A completed framework assessment stays implementation-blocked. The default audit retention period is 7 years, configurable, with archive after that period. Key ownership, residency, and the exact storage product stay open. The archive storage product stays unnamed. The fuller statement is `design-governance-catalogue.md`.
