@@ -223,7 +223,7 @@ No section 15 exit and no section 29 proof is omitted.
 | GK-M-DEP-003 | Protocol conformance for both MCP revisions | Integration readiness and runtime enforcement readiness | Tests defined in artefact L. Not run. |
 | GK-M-DEP-004 | Bypass-control evidence or declared uncovered paths | Runtime enforcement readiness | Required. GK-ADR-008. |
 | GK-M-DEP-005 | Workload inputs | Capacity claims, load-test completion, and sizing | Missing. GK-J-CAP-001 to GK-J-CAP-009. |
-| GK-M-DEP-006 | GK-ADR-038 | Final digest tests and final HITL or manifest binding proof | Proposed. Form published for the named parameter-binding, manifest-baseline, and evidence-record fields. Approved by Sagar Chitre on 22 December 2026. HMAC key unnamed. |
+| GK-M-DEP-006 | GK-ADR-038 | Final digest tests and final HITL or manifest binding proof | Approved by Sagar Chitre on 22 December 2026. Form published for the named parameter-binding, manifest-baseline, and evidence-record fields. HMAC key unnamed. |
 | GK-M-DEP-007 | GK-ADR-032 | Final evidence acknowledgement proof | Approved. Evidence integrity itself remains required. This artefact is approved. Approval of this artefact does not close its open queries. |
 | GK-M-DEP-008 | GK-ADR-037 | Final bridge credential certification | Approved. Credential model stays to be designed. Unmediated-call test still required. |
 | GK-M-DEP-009 | GK-ADR-040 | Disconnected operational proof | Approved. Disconnected-mode degraded behaviour locked. Offline revocation channel undesigned. Fail-closed constraint still applies. This artefact is approved. Approval of this artefact does not close its open queries. |

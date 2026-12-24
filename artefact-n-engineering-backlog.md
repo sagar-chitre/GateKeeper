@@ -10,7 +10,7 @@
 
 Identifiers: `GK-N-EP`, `GK-N-FEAT`, `GK-N-STY`.
 
-**Counts:** 17 epics, 26 features, 52 stories in the approved backlog. Section 6 adds further epics and stories. Review of that addition was completed by Sagar Chitre on 22 December 2026.
+**Counts:** 17 epics, 26 features, 52 stories in the approved backlog. Section 6 adds further epics and stories. Review of that addition was completed by Sagar Chitre on 22 December 2026. Section 7 adds CLI stories. That addition was drafted for review on 24 December 2026 and is not approved.
 
 ---
 
@@ -332,7 +332,7 @@ Proving tests: GK-L-NEG-010, GK-L-NEG-011, GK-K-CERT-001 to GK-K-CERT-012.
 | GK-ADR-035 | GK-N-STY-003 | GK-ADR-035 is approved. OPA/Rego and the adopted draft roles are selected. Engine-specific packaging, storage, and evaluation syntax are not named and are not invented here. |
 | GK-ADR-036 | GK-N-STY-041 | Approved. Story can use the starter catalogue. This artefact is approved. Approval of this artefact does not close its open queries. |
 | GK-ADR-037 | GK-N-STY-015 | Approved. Credential story stays blocked until the credential model is designed. This artefact is approved. Approval of this artefact does not close its open queries. |
-| GK-ADR-038 | GK-N-STY-028, GK-N-STY-031, and final digest proof for GK-N-STY-036 | Proposed. Form published for the named parameter-binding, manifest-baseline, and evidence-record fields. Approved by Sagar Chitre on 22 December 2026. HMAC key unnamed. |
+| GK-ADR-038 | GK-N-STY-028, GK-N-STY-031, and final digest proof for GK-N-STY-036 | Approved by Sagar Chitre on 22 December 2026. Form published for the named parameter-binding, manifest-baseline, and evidence-record fields. HMAC key unnamed. |
 | GK-ADR-040 | GK-N-STY-024 | Approved. Fail-closed behaviour can proceed. Offline revocation channel stays undesigned. |
 | GK-ADR-041 | GK-N-STY-021 | GK-ADR-041 approved. Artefact F is approved. Approval of artefact F does not close its open queries. Approved by Sagar Chitre on 22 December 2026. Credential rules approved. Chosen pieces: MCP Bearer for the HTTP hop, RFC 6750; downstream exchange RFC 8693. Proof-of-possession is not applicable to that named bearer credential type. DPoP and mutual TLS are not required. stdio or bridge credential type: Environment-retrieved stdio credential. This name is Sagar Chitre's choice. MCP does not itself name this type. Proof-of-possession is not applicable to this named type. That approval does not approve artefact F. |
 | GK-ADR-042 | GK-N-STY-012, and any wider claim in GK-N-STY-047 | Unblocked for the approved list. Approved. Published operation list approved by Sagar Chitre on 22 December 2026. Does not approve artefact C. GK-ADR-044 records that a protocol-valid out-of-scope method is rejected by the gateway and is not forwarded. The error code for that rejection stays unnamed. The 2025-11-25 unknown-method code stays unnamed. |
@@ -419,3 +419,24 @@ Trace: `GK-REQ-0052`, `GK-REQ-0206`, `GK-M-WS-005`, `design-portal-and-dashboard
 | GK-N-STY-065 | Provide optional adapters `GK-ADP-007` to `GK-ADP-011` for agent platforms, developer platforms, data platforms, SOAR, and vulnerability management. | Governance works with each adapter absent. No adapter is certified by this story. | implementation ready as optional adapters. Certification stays implementation-blocked. |
 
 **Addition counts:** 4 epics, 13 stories. Review of this section was completed by Sagar Chitre on 22 December 2026.
+
+---
+
+## 7. CLI backlog addition
+
+**Status of this section:** Drafted for review on 24 December 2026. Not approved. Sections 1 to 5 remain the approved backlog. Section 6 remains the portal and related addition whose review was completed on 22 December 2026. This section does not close open queries. A story that needs an unset value, an unnamed command string, or an unnamed CLI credential stays implementation-blocked.
+
+The approved backlog and section 6 had no command-line story. These stories do not name a client language. They do not lock typed command strings. CLI operations use the same control-plane decisions, identity checks, and fail-closed rules as the portal and the REST API. `GK-ADR-001`, `GK-ADR-011`, `GK-ADR-013`, `GK-ADR-023`. `GK-ADR-027` still leaves the core stack unselected. Proposed artefact C product tool names are not used as locked CLI command names. `GK-ADR-031`.
+
+### GK-N-EP-022 — Command-line interface
+
+Trace: `GK-REQ-0052`, `GK-E-SVC-001`, `GK-E-SVC-017`, `design-cli.md`.
+
+| Story | Build intent | Acceptance | Status |
+| --- | --- | --- | --- |
+| GK-N-STY-066 | Provide CLI command groups `GK-CLI-001` to `GK-CLI-007` for inventory, policy, approvals, audit, incidents, reporting, and administration. Each group uses the portal fields and control-plane services named in `design-cli.md`. | Each group is present. A cross-tenant read is denied. No group labels an uncontrolled path runtime-enforced. | drafted for review on 24 December 2026. Not approved. Proposed command names: `inventory`, `policy`, `approvals`, `audit`, `incidents`, `reporting`, `administration`. Those names are not approved. Flags stay unnamed. |
+| GK-N-STY-067 | Apply the same identity checks, fail-closed rules, and non-passthrough rule to CLI operations that the portal and REST API already use. | An unauthenticated or incomplete mandatory check does not produce `ALLOW` and does not apply a partial privileged change. A CLI result uses `enforcementClaim` of `none`. An inbound bearer token is not forwarded to a downstream resource server. | drafted for review on 24 December 2026. Not approved. CLI credential type stays unnamed. |
+| GK-N-STY-068 | Show the twelve success measures and the ten programme gates from the reporting command group. Display baseline and result as missing. Do not display a registered-agent count as success. | Each measure shows Missing for baseline and result. Each gate shows not passed. The reconciled gate model shows not approved. | drafted for review on 24 December 2026. Not approved. Measured values stay absent, so a measured result stays implementation-blocked. |
+| GK-N-STY-069 | Provide the administration commands already named for the admin console: tenant configuration, integration registration, and distribution of an already signed bundle. | An unsigned bundle is not activated from the CLI. | drafted for review on 24 December 2026. Not approved. |
+
+**CLI addition counts:** 1 epic, 4 stories. Drafted for review on 24 December 2026. Not approved.

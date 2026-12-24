@@ -5,7 +5,7 @@
 **Date:** 22 December 2026
 **Requirements baseline:** Approved on 22 December 2026 by the enterprise architect, Sagar Chitre.
 **Inputs:** `/cursor/stores/bc-9c84182a-9c76-4cf9-8b66-d3e064b25399/docs/requirements-traceability-matrix.md` and `/cursor/stores/bc-9c84182a-9c76-4cf9-8b66-d3e064b25399/docs/architectural-decisions.md`
-**Baseline content:** Uploaded blueprint v4, sections 1–31, dated 22 December 2026. Cover “Version 1.0” and footer “Version 2.0” are document-control defects. See GK-ADR-034.
+**Baseline content:** Uploaded blueprint v4, sections 1–31, dated 22 December 2026. At the 22 December 2026 approval, cover “Version 1.0” and footer “Version 2.0” were document-control defects. See GK-ADR-034. On 24 December 2026 the saved cover reads Version 1.4. The footer still reads Version 2.0.
 **This artefact does not produce artefacts B–Q, service designs, or implementation code.**
 
 Identifiers in this artefact are stable: `GK-A-PER`, `GK-A-UC`, `GK-A-CAP`, `GK-A-FR`, `GK-A-AC`.

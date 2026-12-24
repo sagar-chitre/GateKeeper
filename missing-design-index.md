@@ -1,8 +1,8 @@
 # Missing-design index
 
 **Product:** GateKeeper.AI
-**Document status:** Review completed by Sagar Chitre on 22 December 2026. Open queries stay open.
-**Date:** 22 December 2026
+**Document status:** Review completed by Sagar Chitre on 22 December 2026. Open queries stay open. The CLI rows added on 24 December 2026 are drafted for review and are not approved.
+**Date:** 22 December 2026. CLI addition dated 24 December 2026.
 **Source of gaps:** Blueprint scope comparison, and the blueprint v4 sections that comparison named.
 **Rule:** A recommendation was used only where the blueprint or an approved GateKeeper document stated one. Otherwise the item stayed open. No value was invented. Review completion does not close an open query, and it does not claim a test, a certification, or a passed gate.
 
@@ -47,6 +47,7 @@
 | Matrix rows confirmed while named evidence was missing | `C:\Users\Me\Documents\GateKeeper\requirements-traceability-matrix.md` notes, plus the evidence in artefacts A, C, F, and G | Evidence added. Status left `confirmed` because the design could be written without an invented value. Review completed. |
 | Stale programme-plan sentence that the privileged-action catalogue is still open | Artefact M correction note | Later approved `GK-ADR-036` is the governing statement. The approved sentence was not silently rewritten. Review completed. |
 | Branding and report templates | Portal administration module in `C:\Users\Me\Documents\GateKeeper\design-portal-and-dashboard.md` | Fields named by artefact O section 7. No client brand value and no template layout invented. |
+| Command-line interface for portal capabilities | `C:\Users\Me\Documents\GateKeeper\design-cli.md` | The working blueprint now names a CLI as drafted text for review on 24 December 2026. That text is not approved. No approved decision names a CLI. Drafted for review on 24 December 2026. Not approved. Uses portal capabilities and approved fail-closed, identity, non-passthrough, bypass, and HITL decisions. The CLI transport binding stays open. Proposed commands, each proposed for review on 24 December 2026 and not approved: `inventory`, `policy`, `approvals`, `audit`, `incidents`, `reporting`, `administration`. Flags, executable name, CLI credential type, CLI transport binding, and CLI error codes left open. |
 
 ---
 
@@ -72,8 +73,10 @@
 | Adapter certification for named products | No path has been certified. Designs do not claim certification. |
 | Reconciled gate model | `GK-M-OQ-001` remains open. No gate has passed. |
 | Core stack beyond the portal design basis | `GK-ADR-027` leaves section 11 unselected as a locked stack. |
+| CLI command names | Proposed for review on 24 December 2026: `inventory`, `policy`, `approvals`, `audit`, `incidents`, `reporting`, `administration`. Not approved. |
+| CLI flags, executable name, credential type, transport binding, and error codes | No source names them. `design-cli.md` was drafted for review on 24 December 2026 and is not approved. |
 
-Approved decisions were not reopened: OPA/Rego, signed bundle activation, fail-closed, the five governance modes as approved (four modes plus the runtime-enforced claim rule), and the five integration patterns.
+Approved decisions were not reopened: OPA/Rego, signed bundle activation, fail-closed, the four governance modes and the runtime-enforced claim rule, and the five integration patterns.
 
 ## Implementation readiness after review
 
@@ -82,3 +85,5 @@ Review completed by Sagar Chitre on 22 December 2026.
 Implementation ready, where the design itself is complete: portal modules and dashboard display rules; rate-limit and action-budget control rules without numeric values; output validation when an approved schema exists; non-goals, agent patterns, governance domains, policy-pack lifecycle, Control Mapping, and change classes; onboarding steps, blank samples, and the client guide; optional adapter designs; hosting reference descriptions, network views, and the sizing methodology.
 
 Implementation-blocked: numeric rates, budgets, thresholds, and cost budgets; measure baselines and results; discovery method; telemetry time limit; bridge credentials; HMAC key; retention, key ownership, residency, and storage product; unnamed error codes; isolation test bar; workload and sizing numbers; programme dates and budget; portal URL, release name, and publication date; output validation when no output schema is available; conformance results; adapter certification; offline revocation channel; recertification interval; support window; severity times; SBOM; reconciled gate model. No test has been run. No adapter is certified. No gate has passed.
+
+CLI draft, 24 December 2026, not approved: `design-cli.md` covers inventory, policy, approvals, audit, incidents, reporting, and administration. Proposed commands, each proposed for review on 24 December 2026 and not approved: `inventory`, `policy`, `approvals`, `audit`, `incidents`, `reporting`, `administration`. Those command groups are drafted for review. They are not implementation ready as an approved design. Flags, executable name, CLI credential type, CLI transport binding, and CLI error codes stay implementation-blocked. Existing open queries stay open.

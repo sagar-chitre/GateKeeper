@@ -378,7 +378,7 @@ Owner names are roles, not named people.
 - **Inputs:** Tool traffic the bridge is configured to mediate. stdio uses the MCP revision of that local server. No new MCP method is added.
 - **Outputs:** Mediated call after the shared-engine decision. Unmediated calls remain outside.
 - **Errors:** Bridge absent, bridge bypassed, decision not allow, evidence failure. If the bridge is absent or bypassed, the path is not gateway-enforced. Credential and failure behaviour stay to be designed. GK-ADR-037 approved.
-- **Authentication:** Proposed. HTTP bearer rules are not assumed for stdio.
+- **Authentication:** The stdio or bridge credential type is Environment-retrieved stdio credential. HTTP bearer rules are not assumed for stdio. The bridge credential model, process supervision, and failure behaviour stay undesigned. Credentials are not invented. GK-ADR-037, GK-ADR-041.
 - **Authorisation:** Mediated call uses the decision and a downstream credential model that is not locked.
 - **Idempotency:** Same as the gateway for a mediated call.
 - **Timeouts:** Timeout before the mediated call does not allow.
