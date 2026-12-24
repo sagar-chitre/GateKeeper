@@ -1,6 +1,7 @@
 # Consistency and adversarial review
 
 **Product:** GateKeeper.AI
+**Suggested product name:** GateKeeper.AI, also written GateKeeper. A person who clones this repository may keep any product name. Historical identifiers such as GK-ADR stay as recorded.
 **Date:** 24 December 2026
 **Status:** Review record. This file does not approve the CLI draft, close open queries, or reopen approved decisions.
 **Scope:** Naming, scope, non-goals, and numbering across the blueprint, `README.md`, `architecture-diagram.md`, `architectural-decisions.md`, artefacts A through Q, the reviewed design files, `design-cli.md`, `acronyms.md`, `missing-design-index.md`, and `requirements-traceability-matrix.md`. Adversarial checks covered bypass boundaries, token passthrough, fail-closed defaults, and HITL binding.
@@ -52,7 +53,7 @@ Blueprint extract on 24 December 2026: cover `Version 1.4 | 22 December 2026`. F
 | C-02 | `missing-design-index.md` called the approved mode model “the five governance modes as approved (four modes plus the runtime-enforced claim rule)”. Approved naming is four modes plus the claim rule. | The sentence now says four governance modes and the runtime-enforced claim rule. |
 | C-03 | README called the experience layer the governance portal only, while the draft diagram and blueprint now also show a CLI. | README now says the approved experience layer is the governance portal. The CLI remains drafted and not approved. |
 | C-04 | The draft diagram and README drawing showed `CLI --> REST` and `CLI --> GovMCP` while every CLI text left the transport binding open. That drawing invented a binding. | Those arrows were removed. The drawing places the CLI in the experience layer and does not draw a CLI transport binding. |
-| C-05 | Artefact B still recorded `GK-ADR-038` as proposed, and said Sagar Chitre kept it proposed, after that decision was approved. Artefacts M and N opened the same dependency cells with `Proposed.` | Those cells now record the approved status. The HMAC key stays unnamed. |
+| C-05 | Artefact B still recorded `GK-ADR-038` as proposed, and said the enterprise architect kept it proposed, after that decision was approved. Artefacts M and N opened the same dependency cells with `Proposed.` | Those cells now record the approved status. The HMAC key stays unnamed. |
 | C-06 | Artefact E recorded managed-bridge authentication as `Proposed.` after the credential type was named. | The cell now records Environment-retrieved stdio credential, and that the credential model, process supervision, and failure behaviour stay undesigned. |
 | C-07 | `architectural-decisions.md` section 4 still said “decisions still proposed” and “These decisions are not locked”, while the index records 44 approved and 0 proposed. | The headings now record that those decisions were approved on 22 December 2026. |
 | C-08 | Current-state citations still described the saved cover as Version 1.0 after the cover was saved as Version 1.4. | Current-state notes record cover Version 1.4. Historical C-01 and GK-ADR-034 citations of the 22 December 2026 cover Version 1.0 stay as the approval record. This does not reopen GK-ADR-034. |

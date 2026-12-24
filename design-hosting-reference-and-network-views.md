@@ -1,7 +1,8 @@
 # Hosting reference architectures and network views
 
 **Product:** GateKeeper.AI
-**Document status:** Review completed by Sagar Chitre on 22 December 2026. Open queries stay open.
+**Suggested product name:** GateKeeper.AI, also written GateKeeper. A person who clones this repository may keep any product name. Historical identifiers such as GK-ADR stay as recorded.
+**Document status:** Review completed by the enterprise architect on 22 December 2026. Open queries stay open.
 **Date:** 22 December 2026
 **Inputs:** Blueprint v4 sections 24 and 30; artefacts B, I, and O; `GK-ADR-039`; `GK-REQ-0189`; `GK-REQ-0196`.
 **No region, key owner, sizing number, or offline revocation channel is invented.**
@@ -169,7 +170,7 @@ No sizing number is stated in this design.
 
 ## 7. Implementation readiness
 
-Review completed by Sagar Chitre on 22 December 2026. No sizing number is stated. No gate has passed.
+Review completed by the enterprise architect on 22 December 2026. No sizing number is stated. No gate has passed.
 
 | Item | Readiness | Blocker, if any |
 | --- | --- | --- |

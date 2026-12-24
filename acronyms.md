@@ -1,6 +1,7 @@
 # Acronyms
 
 **Product:** GateKeeper.AI
+**Suggested product name:** GateKeeper.AI, also written GateKeeper. A person who clones this repository may keep any product name. Historical identifiers such as GK-ADR stay as recorded.
 **Date:** 24 December 2026
 **Sources:** `GateKeeper_AI_Architecture_and_Delivery_Blueprint_v4.docx`, and the approved GateKeeper documents: `architectural-decisions.md`; artefacts A through Q; `requirements-traceability-matrix.md`; `architecture-diagram.md`; `missing-design-index.md`; and the reviewed design files other than `design-cli.md`.
 **Rule:** If a GateKeeper document already expands an acronym, that expansion is used and cited. Otherwise a widely accepted standard public expansion is given and marked as a standard public term, not as a GateKeeper decision. An expansion stays open only when the acronym is ambiguous or has no standard expansion. No GateKeeper-specific meaning, key, or value is invented.

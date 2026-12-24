@@ -1,7 +1,8 @@
 # Missing-design index
 
 **Product:** GateKeeper.AI
-**Document status:** Review completed by Sagar Chitre on 22 December 2026. Open queries stay open. The CLI rows added on 24 December 2026 are drafted for review and are not approved.
+**Suggested product name:** GateKeeper.AI, also written GateKeeper. A person who clones this repository may keep any product name. Historical identifiers such as GK-ADR stay as recorded.
+**Document status:** Review completed by the enterprise architect on 22 December 2026. Open queries stay open. The CLI rows added on 24 December 2026 are drafted for review and are not approved.
 **Date:** 22 December 2026. CLI addition dated 24 December 2026.
 **Source of gaps:** Blueprint scope comparison, and the blueprint v4 sections that comparison named.
 **Rule:** A recommendation was used only where the blueprint or an approved GateKeeper document stated one. Otherwise the item stayed open. No value was invented. Review completion does not close an open query, and it does not claim a test, a certification, or a passed gate.
@@ -43,7 +44,7 @@
 | Sizing methodology | `C:\Users\Me\Documents\GateKeeper\design-hosting-reference-and-network-views.md` | Recommendation used: blueprint section 30, quantify only after workload inputs. No sizing number. |
 | Section 30 deliverable register | Artefact M section 30 traces | Locations recorded. Review completed. No gate has passed. |
 | Backlog stories for portal and the other missing capabilities | Artefact N section 6 | Review completed. Stories that need an unset rate or budget stay implementation-blocked. |
-| README and architecture diagram omit the portal | `C:\Users\Me\Documents\GateKeeper\README.md` and `C:\Users\Me\Documents\GateKeeper\architecture-diagram.md` | Published summary now includes the portal. Review completed by Sagar Chitre on 22 December 2026. |
+| README and architecture diagram omit the portal | `C:\Users\Me\Documents\GateKeeper\README.md` and `C:\Users\Me\Documents\GateKeeper\architecture-diagram.md` | Published summary now includes the portal. Review completed by the enterprise architect on 22 December 2026. |
 | Matrix rows confirmed while named evidence was missing | `C:\Users\Me\Documents\GateKeeper\requirements-traceability-matrix.md` notes, plus the evidence in artefacts A, C, F, and G | Evidence added. Status left `confirmed` because the design could be written without an invented value. Review completed. |
 | Stale programme-plan sentence that the privileged-action catalogue is still open | Artefact M correction note | Later approved `GK-ADR-036` is the governing statement. The approved sentence was not silently rewritten. Review completed. |
 | Branding and report templates | Portal administration module in `C:\Users\Me\Documents\GateKeeper\design-portal-and-dashboard.md` | Fields named by artefact O section 7. No client brand value and no template layout invented. |
@@ -80,7 +81,7 @@ Approved decisions were not reopened: OPA/Rego, signed bundle activation, fail-c
 
 ## Implementation readiness after review
 
-Review completed by Sagar Chitre on 22 December 2026.
+Review completed by the enterprise architect on 22 December 2026.
 
 Implementation ready, where the design itself is complete: portal modules and dashboard display rules; rate-limit and action-budget control rules without numeric values; output validation when an approved schema exists; non-goals, agent patterns, governance domains, policy-pack lifecycle, Control Mapping, and change classes; onboarding steps, blank samples, and the client guide; optional adapter designs; hosting reference descriptions, network views, and the sizing methodology.
 

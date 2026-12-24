@@ -1,7 +1,8 @@
 # Portal, dashboard, admin console, and developer portal
 
 **Product:** GateKeeper.AI
-**Document status:** Review completed by Sagar Chitre on 22 December 2026. Open queries stay open.
+**Suggested product name:** GateKeeper.AI, also written GateKeeper. A person who clones this repository may keep any product name. Historical identifiers such as GK-ADR stay as recorded.
+**Document status:** Review completed by the enterprise architect on 22 December 2026. Open queries stay open.
 **Date:** 22 December 2026
 **Inputs:** Blueprint v4 sections 4, 11, 15, 15.1, 17, 18, 22, 25, and 28.1; `README.md`; artefacts A, B, E, J, M, O, and Q; `architectural-decisions.md`; `requirements-traceability-matrix.md`.
 **This document does not approve any artefact, close any open query, or claim a published URL.**
@@ -217,7 +218,7 @@ It does not issue a runtime-enforced label. It does not require a client languag
 
 ## 9. Implementation readiness
 
-Review completed by Sagar Chitre on 22 December 2026. No test has been run. No programme gate has passed.
+Review completed by the enterprise architect on 22 December 2026. No test has been run. No programme gate has passed.
 
 | Item | Readiness | Blocker, if any |
 | --- | --- | --- |

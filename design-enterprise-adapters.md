@@ -1,7 +1,8 @@
 # Enterprise adapter designs for section 13 categories left undesigned
 
 **Product:** GateKeeper.AI
-**Document status:** Review completed by Sagar Chitre on 22 December 2026. Open queries stay open.
+**Suggested product name:** GateKeeper.AI, also written GateKeeper. A person who clones this repository may keep any product name. Historical identifiers such as GK-ADR stay as recorded.
+**Document status:** Review completed by the enterprise architect on 22 December 2026. Open queries stay open.
 **Date:** 22 December 2026
 **Inputs:** Blueprint v4 section 13; artefact K; `GK-REQ-0009`; `GK-REQ-0117`; `GK-ADR-016`.
 **These are adapter designs only. No adapter is certified. No named product is mandatory.**
@@ -104,7 +105,7 @@ Artefact K already designs identity, SIEM, ITSM, secrets, GRC, and DLP. This doc
 
 ## 9. Implementation readiness
 
-Review completed by Sagar Chitre on 22 December 2026. No adapter is certified.
+Review completed by the enterprise architect on 22 December 2026. No adapter is certified.
 
 | Item | Readiness | Blocker, if any |
 | --- | --- | --- |

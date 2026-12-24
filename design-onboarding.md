@@ -1,7 +1,8 @@
 # Onboarding journey, sample configurations, client onboarding guide, and conformance-test pack
 
 **Product:** GateKeeper.AI
-**Document status:** Review completed by Sagar Chitre on 22 December 2026. Open queries stay open.
+**Suggested product name:** GateKeeper.AI, also written GateKeeper. A person who clones this repository may keep any product name. Historical identifiers such as GK-ADR stay as recorded.
+**Document status:** Review completed by the enterprise architect on 22 December 2026. Open queries stay open.
 **Date:** 22 December 2026
 **Inputs:** Blueprint v4 sections 3.3, 25, and 25.1; artefacts A, K, L, and O; `GK-REQ-0054`; `GK-REQ-0055`.
 **This guide does not invent client endpoints, credentials, regions, or retention periods. No conformance test has been run.**
@@ -154,7 +155,7 @@ Independent quality engineering runs certification. The building team does not c
 
 ## 7. Implementation readiness
 
-Review completed by Sagar Chitre on 22 December 2026. No conformance test has been run.
+Review completed by the enterprise architect on 22 December 2026. No conformance test has been run.
 
 | Item | Readiness | Blocker, if any |
 | --- | --- | --- |

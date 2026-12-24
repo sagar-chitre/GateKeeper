@@ -1,7 +1,8 @@
 # Runtime controls: rate limiting, action budgets, and output validation
 
 **Product:** GateKeeper.AI
-**Document status:** Review completed by Sagar Chitre on 22 December 2026. Open queries stay open.
+**Suggested product name:** GateKeeper.AI, also written GateKeeper. A person who clones this repository may keep any product name. Historical identifiers such as GK-ADR stay as recorded.
+**Document status:** Review completed by the enterprise architect on 22 December 2026. Open queries stay open.
 **Date:** 22 December 2026
 **Inputs:** Blueprint v4 sections 4, 4.2, 6, and 7; artefact C; artefact F; artefact H; `architectural-decisions.md`.
 **This document does not invent a rate, a budget, an error code, or an HMAC key.**
@@ -114,7 +115,7 @@ Argument validation remains artefact C step 6. That step is not redesigned here.
 
 ## 8. Implementation readiness
 
-Review completed by Sagar Chitre on 22 December 2026. No test has been run.
+Review completed by the enterprise architect on 22 December 2026. No test has been run.
 
 | Item | Readiness | Blocker, if any |
 | --- | --- | --- |

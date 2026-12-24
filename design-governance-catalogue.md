@@ -1,7 +1,8 @@
 # Governance catalogue, policy packs, model governance, and Control Mapping
 
 **Product:** GateKeeper.AI
-**Document status:** Review completed by Sagar Chitre on 22 December 2026. Open queries stay open.
+**Suggested product name:** GateKeeper.AI, also written GateKeeper. A person who clones this repository may keep any product name. Historical identifiers such as GK-ADR stay as recorded.
+**Document status:** Review completed by the enterprise architect on 22 December 2026. Open queries stay open.
 **Date:** 22 December 2026
 **Inputs:** Blueprint v4 sections 1.2, 3.1, 6, 10, 14, and 26; artefacts A, F, G, and O; `architectural-decisions.md`; matrix rows `GK-REQ-0005`, `GK-REQ-0007`, `GK-REQ-0057`, `GK-REQ-0059`, `GK-REQ-0072`.
 **This document does not assess a regulatory framework and does not invent a risk threshold.**
@@ -178,7 +179,7 @@ Continuous revalidation of source, dependencies, vulnerabilities, and observed b
 
 ## 8. Implementation readiness
 
-Review completed by Sagar Chitre on 22 December 2026. No framework has been assessed.
+Review completed by the enterprise architect on 22 December 2026. No framework has been assessed.
 
 | Item | Readiness | Blocker, if any |
 | --- | --- | --- |
